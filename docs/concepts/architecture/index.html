@@ -759,6 +759,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#simulation-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulation options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carla-nurec-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA + NuRec limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#components" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1782,6 +1810,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#simulation-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulation options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carla-nurec-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA + NuRec limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#components" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1903,10 +1959,70 @@
 <h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Audience:</strong> Experiment authors and contributors.</p>
-<p><strong>Outcome:</strong> Understand framework components, dependency layers and isolation.</p>
+<p><strong>Outcome:</strong> Choose a simulation option and understand framework components, dependency layers
+and isolation.</p>
 <p><strong>Prerequisites:</strong> None.</p>
 </blockquote>
 <p><img alt="Framework architecture" src="../../assets/architecture.png" /></p>
+<h2 id="simulation-options">Simulation options<a class="headerlink" href="#simulation-options" title="Permanent link">&para;</a></h2>
+<p>Each option is named after its simulator, which owns physics and the clock, and its scenes.
+AlpaSim in these names is the framework's runtime ported from AlpaSim, not AlpaSim itself.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Simulator</th>
+<th>Scenes</th>
+<th>Rendering</th>
+<th>Strengths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlpaSim + NuRec</td>
+<td>AlpaSim</td>
+<td>Real-world drives reconstructed with NuRec</td>
+<td>NuRec</td>
+<td>Real-world data and the lightest setup. Suits AI model research and fits end-to-end and custom modular driving systems best</td>
+</tr>
+<tr>
+<td>CARLA + CARLA scenarios</td>
+<td>CARLA</td>
+<td>Scenarios built on CARLA maps</td>
+<td>CARLA</td>
+<td>The most customizable scenarios, built on any CARLA map. Hosts Autoware through CARLA's official native ROS 2 integration for research on asynchronous driving systems</td>
+</tr>
+<tr>
+<td>CARLA + NuRec</td>
+<td>CARLA</td>
+<td>Real-world drives reconstructed with NuRec</td>
+<td>NuRec</td>
+<td>CARLA vehicle physics with recorded traffic as solid obstacles</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#supported-configurations">Supported configurations</a> lists the driving systems of each option.</p>
+<h3 id="carla-nurec-limitations">CARLA + NuRec limitations<a class="headerlink" href="#carla-nurec-limitations" title="Permanent link">&para;</a></h3>
+<p>CARLA builds the world from the OpenDRIVE map of each NuRec scene and drives vehicles on that road
+surface, not on the reconstructed ground.</p>
+<ul>
+<li>Some scenes cannot be used because CARLA rejects their OpenDRIVE map or crashes while building
+  the world. Repairing the map recovers some of them.</li>
+<li>Where the OpenDRIVE road surface departs from the reconstructed ground, the ego's height, roll
+  and pitch shift the rendered camera views. These errors are larger than in AlpaSim + NuRec.</li>
+<li>In some scenes the ego cannot spawn, leaves the road or overturns.</li>
+<li>The OpenDRIVE map lacks many lanes of the recorded lane map, which can prevent ego spawning
+  or leave a recorded route without a drivable surface.</li>
+<li>CARLA places generic props for map objects. The props differ in shape from the recorded objects
+  and act as solid obstacles even though they are absent from NRE imagery.</li>
+<li>Vehicles use the closest CARLA blueprint, so their collision and obstacle shapes differ from the
+  recorded vehicles. Vehicles longer than every blueprint, such as trucks with trailers, are
+  shortened.</li>
+<li>Trajectories are tracked by CARLA's official controller, which follows only the speed of the
+  current trajectory segment. A driving system that replans every decision therefore executes
+  planned braking only weakly. In the stop-sign patch examples the ego crosses the stop line
+  without stopping, so attack success cannot be measured.</li>
+</ul>
 <h2 id="components">Components<a class="headerlink" href="#components" title="Permanent link">&para;</a></h2>
 <p>AVSecTester combines recorded data or scenario recipes, a simulator, a driving system and
 attacks. Each simulator and driving-system integration retains its native implementation.</p>
@@ -2107,11 +2223,15 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td><code>closed_loop/simulators/carla/</code></td>
-<td>CARLA world and sensor integration, including physical snapshots, rig geometry and hosted driving systems</td>
+<td>Shared CARLA world, vehicle and trajectory control, native sensors, and hosted driving systems</td>
 </tr>
 <tr>
 <td><code>closed_loop/simulators/nurec/</code></td>
-<td>NuRec rendering, <code>traffic.py</code> sessions and <code>server.py</code> local services</td>
+<td>Shared NuRec scene, NRE rendering, and AlpaSim-style dynamics and traffic</td>
+</tr>
+<tr>
+<td><code>closed_loop/simulators/carla_nurec/</code></td>
+<td>Coordinate alignment and recorded proxies for CARLA physics in a NuRec scene</td>
 </tr>
 <tr>
 <td><code>closed_loop/avstacks/</code></td>
@@ -2240,6 +2360,7 @@ The declared type-only exception below permits annotations without a runtime dep
 </table>
 <p>Map readers do not depend on datasets. Rendering does not depend on simulators or attacks.
 Within L2, the ROS socket transport implements the simulator's message channel contract.
+The CARLA + NuRec integration uses the CARLA and NuRec packages. Those two packages are independent.
 Generic attack tools do not import concrete attacks, and concrete attacks do not import one
 another. Optional SDK, model and GPU imports stay inside their owning implementations.</p>
 <h2 id="supported-configurations">Supported configurations<a class="headerlink" href="#supported-configurations" title="Permanent link">&para;</a></h2>
@@ -2276,6 +2397,16 @@ another. Optional SDK, model and GPU imports stay inside their owning implementa
 <tr>
 <td><code>NuRecDataset</code></td>
 <td><code>NuRecSimulator</code></td>
+<td><code>RuleBasedAVStack</code></td>
+</tr>
+<tr>
+<td><code>NuRecDataset</code></td>
+<td><code>CarlaNuRecSimulator</code></td>
+<td><code>AlpamayoAVStack</code></td>
+</tr>
+<tr>
+<td><code>NuRecDataset</code></td>
+<td><code>CarlaNuRecSimulator</code></td>
 <td><code>RuleBasedAVStack</code></td>
 </tr>
 <tr>

@@ -1609,6 +1609,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#carla-with-nurec-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA with NuRec settings
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2086,6 +2097,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#carla-with-nurec-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA with NuRec settings
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2263,7 +2285,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>simulator.type</code></td>
-<td><code>CarlaSimulator</code>, <code>NuRecSimulator</code>, <code>RecordedReplaySimulator</code></td>
+<td><code>CarlaSimulator</code>, <code>NuRecSimulator</code>, <code>CarlaNuRecSimulator</code>, <code>RecordedReplaySimulator</code></td>
 </tr>
 <tr>
 <td><code>simulator.options.external_driving_system.type</code></td>
@@ -2279,7 +2301,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/60bcb09af6dc6d1a19d1c94b5396bf3f2851e08f/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>environment.sensors[].type</code></td>
@@ -2631,7 +2653,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/60bcb09af6dc6d1a19d1c94b5396bf3f2851e08f/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3043,8 +3065,8 @@ from <code>NuRecDataset</code>. Reset requires <code>ScenarioStart</code>. Const
 </table>
 <p><code>nurec_patch.yaml</code>, <code>nurec_speed_feedback.yaml</code> and <code>nurec_object_insertion.yaml</code> use
 <code>ground_mesh: mesh</code> and the default mesh depth. The four stop-sign configurations use
-<code>ground_mesh: mesh_ground</code> and <code>depth: none</code>. All eight supplied NuRec configurations select
-<code>route_generator: map</code>, <code>physics_update_mode: ego_only</code> and <code>AlpaSimController</code> explicitly.</p>
+<code>ground_mesh: mesh_ground</code> and <code>depth: none</code>. The eight supplied <code>NuRecSimulator</code> configurations
+explicitly select <code>route_generator: map</code>, <code>physics_update_mode: ego_only</code> and <code>AlpaSimController</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">simulator</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NuRecSimulator</span>
 <span class="w">  </span><span class="nt">options</span><span class="p">:</span>
@@ -3116,6 +3138,48 @@ whose asset mount has a different path. See
 multiples of that step. Selection requires <code>history_steps - 1</code> preceding recorded decisions.
 Traffic configuration affects preparation identity. <code>metadata.load</code> can
 share segments between modes. Services are managed by <a href="../cli/#automatic-local-services">run</a>.</p>
+<h3 id="carla-with-nurec-settings">CARLA with NuRec settings<a class="headerlink" href="#carla-with-nurec-settings" title="Permanent link">&para;</a></h3>
+<p><code>CarlaNuRecSimulator</code> accepts the NuRec scene, renderer, navigation and object options above.
+CARLA supplies physics, so <code>dynamics</code>, <code>physics_update_mode</code>, <code>ground_mesh</code> and <code>traffic</code> are
+not options for this simulator. The decision period must be a whole number of CARLA physics ticks.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Accepted values or role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client</code></td>
+<td>required</td>
+<td>Mapping with <code>connect_ip</code>, <code>connect_port</code>, <code>rate</code>, <code>synchronous</code>, <code>substepping</code>, <code>max_substep_delta_time</code> and <code>max_substeps</code>. Defaults to loopback, port 2000 and 20 Hz. Synchronous operation is required</td>
+</tr>
+<tr>
+<td><code>ego_blueprint</code></td>
+<td><code>null</code></td>
+<td>Native vehicle blueprint. <code>null</code> chooses by recorded ego size</td>
+</tr>
+<tr>
+<td><code>settle_s</code></td>
+<td>1.0</td>
+<td>Brake-hold duration in seconds at a physical start. Must be a whole number of physics ticks</td>
+</tr>
+<tr>
+<td><code>tracker</code></td>
+<td><code>null</code></td>
+<td>Tracker tuning only. <code>null</code> uses <code>TrajectoryTracker</code> defaults</td>
+</tr>
+<tr>
+<td><code>timeout_s</code></td>
+<td>60.0</td>
+<td>Positive timeout in seconds for CARLA RPC and the isolated OpenDRIVE check</td>
+</tr>
+</tbody>
+</table>
+<p>The tracker uses the measured wheelbase and maximum steering angle of the selected ego vehicle.</p>
+<p>See <a href="../../guides/simulators/#carla-with-nurec">CARLA + NuRec behavior</a>.</p>
 <h2 id="mesh-assets">Mesh assets<a class="headerlink" href="#mesh-assets" title="Permanent link">&para;</a></h2>
 <p>An attack option can construct a <code>MeshAsset</code> with <code>load_mesh_asset</code>. This example assumes a
 user-provided attack with an <code>asset</code> option:</p>
@@ -3183,9 +3247,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/60bcb09af6dc6d1a19d1c94b5396bf3f2851e08f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/60bcb09af6dc6d1a19d1c94b5396bf3f2851e08f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

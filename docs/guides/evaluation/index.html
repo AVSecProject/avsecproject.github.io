@@ -1941,7 +1941,7 @@ Commands absent because driving was skipped are not stop commands.</p>
 <tbody>
 <tr>
 <td><code>DrivingMetrics</code></td>
-<td>Physical speed, executed actuator braking, stopping, bounding-box distance and geometric collision with actors and inserted objects</td>
+<td>Physical speed, executed actuator braking, stopping, bounding-box distance and geometric collision with actors and inserted objects, and simulator-reported collisions</td>
 </tr>
 <tr>
 <td><code>TrajectoryDeviation</code></td>
@@ -1971,17 +1971,19 @@ To distinguish the two kinds, write a custom <code>Metric</code> that reads <cod
 <code>WorldSnapshot.objects</code> separately.</p>
 <p>Ego-to-object distances are the minimum separation between the two top-down bounding boxes,
 using yaw and horizontal dimensions. Overlapping or touching boxes have zero distance and
-count as a geometric collision.
-<code>DrivingMetrics</code> marks distance and collision unavailable if ego or any other participating
-object lacks a pose or bounding-box extent, unless an overlap was recorded.</p>
+count as a geometric collision. A collision that the simulator reports in
+<a href="../../reference/runtime/#runlog"><code>telemetry.collisions</code></a> also counts.
+<code>DrivingMetrics</code> marks distance unavailable if ego or any other participating object lacks a pose
+or bounding-box extent, unless an overlap was recorded. Collision is then unavailable unless an
+overlap or a reported collision was recorded.</p>
 <p>The <a href="../../reference/python-api/#avsectesterevaluationmetric">metric API</a> defines constructor
 parameters and unavailable conditions. The default set and YAML validation are described in
 <a href="../../reference/configuration/#evaluation">evaluation configuration</a>.</p>
 <p><code>DrivingMetrics</code> uses executed actuator commands for <code>brake_steps</code>. Trajectory commands do not
 provide that evidence. External control records no executed command, so command-dependent
-measurements are unavailable. Collision is bird's-eye oriented-box overlap, not a native
-collision-sensor event. <code>TrajectoryDeviation</code> compares true ego positions at equal decision
-indices, without time or route alignment.</p>
+measurements are unavailable. Collision is bird's-eye oriented-box overlap or a collision reported
+by the simulator, not a native collision-sensor event. <code>TrajectoryDeviation</code> compares true ego
+positions at equal decision indices, without time or route alignment.</p>
 <p><code>DetectionMetrics</code> matches detection positions to ground-truth box centers in the capture-time
 ego frame, using sensor mounting geometry independently of model localization. It greedily
 pairs detections with the nearest centers within <code>match_distance</code>. Its range filtering is

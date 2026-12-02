@@ -2567,7 +2567,8 @@ localizer, whose lifecycle joins the other handlers.</p>
 <p>Sensor corruptions and hooks follow the <a href="../../guides/environments/#randomness">randomness rules</a>.</p>
 <h2 id="physical-and-model-visible-records">Physical and model-visible records<a class="headerlink" href="#physical-and-model-visible-records" title="Permanent link">&para;</a></h2>
 <p><code>StateEstimate</code> contains the model-visible <code>vehicle_state</code> and <code>ego_speed</code> produced by
-localization. Physical snapshots remain separate from these values.</p>
+localization. Physical snapshots remain separate from these values. Simulators report
+<code>ego_speed</code> as a nonnegative speed in m/s. A native <code>vehicle_state</code> keeps the direction of motion.</p>
 <table>
 <thead>
 <tr>
@@ -2582,7 +2583,7 @@ localization. Physical snapshots remain separate from these values.</p>
 </tr>
 <tr>
 <td><code>Control</code></td>
-<td><code>throttle</code>, <code>steer</code>, <code>brake</code>, optional <code>trajectory</code></td>
+<td><code>throttle</code>, <code>steer</code> in [-1, 1] with positive values turning right, <code>brake</code>, optional <code>trajectory</code></td>
 </tr>
 <tr>
 <td><code>WorldSnapshot</code></td>
@@ -2627,7 +2628,9 @@ sensors to their latest physical acquisitions up to the decision, including fram
 hooks. <code>sensor_geometry</code> retains recorded cameras when any selected representation keeps them.
 <code>object_visibility</code> covers the latest physical acquisitions independently of input hooks.
 <code>detection_sensor</code> names the detection source. <code>detection_capture_id</code> associates detections with its
-latest delivered frame across decisions. See
+latest delivered frame across decisions. A simulator that detects collisions lists the IDs of the
+actors that touched the ego during the decision interval in <code>telemetry.collisions</code>. CARLA + NuRec
+lists the recorded tracks whose CARLA proxy body box touched the ego body box. See
 <a href="../../guides/evaluation/#built-in-metrics">metric evidence</a> for how metrics use capture IDs.</p>
 <p><code>CaptureRecord</code> records a timestamp's due <code>sensor_ids</code>, <code>frame_ranges_us</code>,
 raw and final model observations, physical state, viewpoints and object visibility. Frame ranges
