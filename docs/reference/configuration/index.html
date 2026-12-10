@@ -2301,7 +2301,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/50d28f3efd524713d9d7858cd53b956554c3cecc/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>environment.sensors[].type</code></td>
@@ -2653,7 +2653,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/50d28f3efd524713d9d7858cd53b956554c3cecc/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -2984,6 +2984,8 @@ relative to the parent. Use <code>blueprint_attributes</code> for native attribu
 </tbody>
 </table>
 <p>Launch argument names are identifiers and values are scalars. Booleans become lowercase strings.
+Supported values of <code>sensor_model</code> are <code>awsim_sensor_kit</code> and <code>avsectester_sensor_kit</code>.
+The latter requires the <a href="../../getting-started/installation/#hosted-autoware">derived radar image</a>.
 The plugin fixes <code>simulator_type</code>, <code>launch_simulator_interface</code>, <code>rviz</code> and <code>map_path</code>.
 You cannot supply an argument used to remap a selected topic.
 Preparation compatibility includes the image, launch arguments, configuration override version,
@@ -3247,9 +3249,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/50d28f3efd524713d9d7858cd53b956554c3cecc/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/50d28f3efd524713d9d7858cd53b956554c3cecc/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

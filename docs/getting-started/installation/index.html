@@ -2115,6 +2115,11 @@ server command. This command shows how much memory each GPU has in use:</p>
 <td><code>AVSECTESTER_IMAGE:nurec</code>, which the script sets to <code>avsectester-UID:nurec</code></td>
 <td>NuRec, AlpaSim controller and Alpamayo environment</td>
 </tr>
+<tr>
+<td><code>autoware</code></td>
+<td><code>AVSECTESTER_IMAGE:autoware</code>, which the script sets to <code>avsectester-UID:autoware</code></td>
+<td>Hosted Autoware with the radar sensor kit, built only</td>
+</tr>
 </tbody>
 </table>
 <p>The checkout is bind-mounted at its host absolute path. Experiments run as the configured user.
@@ -2246,6 +2251,12 @@ running from an earlier step, this command recreates it with the new settings.</
 <p>The supplied configuration uses single-step physics at the configured tick rate. Its framework
 RGB camera captures and records once per second. Autoware uses the separate ROS sensor rig.
 Follow <a href="../../examples/hosted-autoware/">Hosted Autoware</a> to copy and run the configuration.</p>
+<p>To use the radar rig, build the derived image after pulling the pinned Autoware image.
+This installs the sensor kit and CARLA radar driver into Autoware.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
+</code></pre></div>
+<p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
+<a href="../../examples/hosted-autoware/#add-radar">radar configuration</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>dataset.options.map_directory: ../data/carla_maps</code>. Replace 2000 with your <code>CARLA_RPC_PORT</code>:</p>
@@ -2370,7 +2381,7 @@ loading options.</p>
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/899cdb32d726b0aeac9f9150df6abca93c2c9985/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/50d28f3efd524713d9d7858cd53b956554c3cecc/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>
