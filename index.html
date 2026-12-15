@@ -1086,6 +1086,8 @@
       
         
       
+        
+      
     
     
     
@@ -1146,6 +1148,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1417,6 +1447,8 @@
       
         
       
+        
+      
     
     
     
@@ -1486,6 +1518,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2271,7 +2331,7 @@ to record. Measure, compare, replay and export frames later without running the 
 <ol>
 <li><strong>Choose where to drive.</strong> Use real-world drives reconstructed with NuRec or CARLA scenarios,
    and a supplied driving system or your own.</li>
-<li><strong>Choose or write an attack.</strong> It selects the segments it applies to, prepares its artifacts in
+<li><strong>Choose or write an attack.</strong> It prepares its artifacts for the selected segments in
    an offline phase and acts on the world, the sensors or the driving system in the online phase.</li>
 <li><strong>Run and compare.</strong> One command prepares the attack, runs clean and attacked treatments of
    every test segment in closed loop and writes metrics and an HTML report.</li>
@@ -2299,7 +2359,7 @@ to record. Measure, compare, replay and export frames later without running the 
 </code></pre></div>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <figure class="avs-figure">
-<p><a href="docs/assets/architecture.png"><img alt="Framework diagram. User configuration feeds a dataset, an attack and the closed loop. Inside the attack, the metabuilder produces metadata, the offline phase produces artifacts and the online phase acts on the closed loop, where a simulator sends observations to an AV stack and receives commands. Run logs go to evaluation." src="docs/assets/architecture.png" /></a></p>
+<p><a href="docs/assets/architecture.png"><img alt="Framework diagram. Segment selection uses the dataset and clean simulator evidence, then supplies segments to the attack's offline and online phases. The offline phase prepares artifacts, the online phase acts on the closed loop, and run logs go to evaluation." src="docs/assets/architecture.png" /></a></p>
 </figure>
 <h2 id="supported-components">Supported components<a class="headerlink" href="#supported-components" title="Permanent link">&para;</a></h2>
 <div class="avs-components">
@@ -2379,7 +2439,7 @@ driving system sees the same car with both sensors.</p>
 </div>
 </div>
 <h2 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h2>
-<p>An experiment output contains the selected metadata, the offline reports, a <code>RunLog</code> for every
+<p>An experiment output contains the selected segments, the offline reports, a <code>RunLog</code> for every
 run and an evaluation report in HTML and structured form. Metrics are computed from the saved logs
 without a simulator.</p>
 <div class="avs-grid avs-grid--wide">

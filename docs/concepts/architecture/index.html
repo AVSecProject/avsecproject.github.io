@@ -969,6 +969,8 @@
       
         
       
+        
+      
     
     
     
@@ -1029,6 +1031,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1300,6 +1330,8 @@
       
         
       
+        
+      
     
     
     
@@ -1369,6 +1401,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2106,7 +2166,7 @@ attacks. Each simulator and driving-system integration retains its native implem
 </tr>
 <tr>
 <td><code>Attack</code></td>
-<td>Parameters, segment selection and offline preparation</td>
+<td>Parameters, target requirements and offline preparation</td>
 </tr>
 <tr>
 <td><code>AttackRuntime</code></td>
@@ -2117,8 +2177,12 @@ attacks. Each simulator and driving-system integration retains its native implem
 <td>Isolated sensor, render, component and rollout requests</td>
 </tr>
 <tr>
-<td><code>ScenarioView</code></td>
-<td>One scenario's timeline, frame data and selection reasons</td>
+<td><code>SegmentSelector</code></td>
+<td>Chooses scenario windows and targets before preparation</td>
+</tr>
+<tr>
+<td><code>SelectionView</code></td>
+<td>One scenario's timeline, map, calibration and clean render access</td>
 </tr>
 <tr>
 <td><code>Experiment</code></td>
@@ -2155,11 +2219,11 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td>Segment</td>
-<td>A scenario window with attack-owned <code>user_data</code></td>
+<td>A scenario window with an optional typed target and partition</td>
 </tr>
 <tr>
 <td>Unit</td>
-<td>A distinct segment, including its complete <code>user_data</code></td>
+<td>One segment from the shared segment set</td>
 </tr>
 <tr>
 <td>Treatment</td>
@@ -2188,14 +2252,6 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 <tr>
 <td>Attack impact</td>
 <td>A measured consequence for driving</td>
-</tr>
-<tr>
-<td>Metabuilder</td>
-<td>An attack's <code>build_metadata</code> method for scenario-segment selection</td>
-</tr>
-<tr>
-<td>Metadata</td>
-<td>Selected segments and their attack-owned data</td>
 </tr>
 <tr>
 <td>Artifact</td>
@@ -2237,11 +2293,11 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td><code>geometry/</code></td>
-<td>Camera models, LiDAR calibration, poses, projection and ray/mesh geometry</td>
+<td>Camera models, LiDAR calibration, poses, polylines, projection and ray/mesh geometry</td>
 </tr>
 <tr>
 <td><code>datasets/</code></td>
-<td>Stateless recordings and recipes</td>
+<td>Stateless recordings, recipes, scripted maneuver specifications and offline Scenic generation</td>
 </tr>
 <tr>
 <td><code>maps/</code></td>
@@ -2269,7 +2325,7 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td><code>closed_loop/simulators/carla/</code></td>
-<td>Shared CARLA world, vehicle and trajectory control, native sensors, and hosted driving systems</td>
+<td>Shared CARLA world, scripted and prescribed actor control, native sensors, and hosted driving systems</td>
 </tr>
 <tr>
 <td><code>closed_loop/simulators/nurec/</code></td>
@@ -2292,8 +2348,12 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 <td><code>Attack</code> contracts and structured <code>offline_report</code> outputs</td>
 </tr>
 <tr>
+<td><code>segments/</code></td>
+<td>Shared scenario windows, generic targets and segment files</td>
+</tr>
+<tr>
 <td><code>attack/insertion/</code></td>
-<td>Assets, placement, visibility and insertion actions</td>
+<td>Assets, placements and placement targets, visibility and insertion actions</td>
 </tr>
 <tr>
 <td><code>attack/optimization/</code></td>
@@ -2306,6 +2366,10 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 <tr>
 <td><code>execution/</code></td>
 <td>Runner, services, frame-data caching and native message processing</td>
+</tr>
+<tr>
+<td><code>selection/</code></td>
+<td>Scenario selection, partitioning and built-in selectors</td>
 </tr>
 <tr>
 <td><code>evaluation/</code></td>
@@ -2358,8 +2422,13 @@ The declared type-only exception below permits annotations without a runtime dep
 </tr>
 <tr>
 <td>L3</td>
-<td><code>attack/</code>, <code>runlog/</code></td>
+<td><code>segments/</code></td>
 <td>L0–L3</td>
+</tr>
+<tr>
+<td>L3′</td>
+<td><code>attack/</code>, <code>runlog/</code></td>
+<td>L0–L3′</td>
 </tr>
 <tr>
 <td>L4</td>
@@ -2368,23 +2437,28 @@ The declared type-only exception below permits annotations without a runtime dep
 </tr>
 <tr>
 <td>L5</td>
-<td><code>evaluation/</code></td>
+<td><code>selection/</code></td>
 <td>L0–L5</td>
 </tr>
 <tr>
 <td>L6</td>
-<td><code>implemented_attacks/</code></td>
+<td><code>evaluation/</code></td>
 <td>L0–L6</td>
 </tr>
 <tr>
 <td>L7</td>
-<td><code>experiment/</code></td>
+<td><code>implemented_attacks/</code></td>
 <td>L0–L7</td>
 </tr>
 <tr>
 <td>L8</td>
-<td><code>cli.py</code></td>
+<td><code>experiment/</code></td>
 <td>L0–L8</td>
+</tr>
+<tr>
+<td>L9</td>
+<td><code>cli.py</code></td>
+<td>L0–L9</td>
 </tr>
 </tbody>
 </table>

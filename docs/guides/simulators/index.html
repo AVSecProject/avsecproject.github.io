@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1112,6 +1142,28 @@
   
     <nav class="md-nav" aria-label="CARLA">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scripted-driving-and-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripted driving and navigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-timing-and-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native timing and sensors
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#selected-origin-initialization" class="md-nav__link">
@@ -1471,6 +1523,8 @@
       
         
       
+        
+      
     
     
     
@@ -1540,6 +1594,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2089,6 +2171,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#scripted-driving-and-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripted driving and navigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-timing-and-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native timing and sensors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#selected-origin-initialization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2371,8 +2475,8 @@ systems.</p>
 <a href="../environments/">Environments</a> for environment composition and
 <a href="../../reference/python-api/">Python API</a> for signatures and errors.</p>
 <h3 id="scenario-start-inputs">Scenario start inputs<a class="headerlink" href="#scenario-start-inputs" title="Permanent link">&para;</a></h3>
-<p>The dataset supplies <a href="../datasets/#dataset-interface">ScenarioStart</a>. Attack selection metadata
-is not a simulator input.</p>
+<p>The dataset supplies <a href="../datasets/#dataset-interface">ScenarioStart</a>. Segment targets
+are not simulator inputs.</p>
 <h3 id="read-prescribed-motion">Read prescribed motion<a class="headerlink" href="#read-prescribed-motion" title="Permanent link">&para;</a></h3>
 <p><code>start_replay</code> initializes and captures a recorded or recipe boundary with prescribed ego motion.
 <code>advance_replay</code> advances that motion and captures without stage hooks. Replay rejects bound hooks.
@@ -2420,9 +2524,9 @@ Only base colors are rendered, without material, reflection or lighting simulati
 Alpha values of at least 128 are opaque. Mesh triangles used to occlude sensor-inserted content
 are treated as opaque regardless of their color alpha.</p>
 <p><strong>Not yet implemented.</strong> Mesh composite insertion, including white-box texture optimization.
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> CARLA mesh insertion. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p>Composite insertion projects each asset into captured camera images, resolves nearest surfaces
 and applies visibility. NuRec also supports scene insertion, where NRE renders assets with the
 reconstruction into camera images and LiDAR. Set <code>object_insertion</code> to <code>composite</code> (the default)
@@ -2480,13 +2584,29 @@ of world insertion.</p>
 <p>See <a href="../attacks/#insert-a-world-object">Writing attacks</a> for insertion actions and
 <a href="../../reference/runtime/#runlog">Runtime records</a> for saved evidence.</p>
 <p><strong>Not yet implemented.</strong> CARLA scene insertion and non-camera insertion in composite mode.
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="carla">CARLA<a class="headerlink" href="#carla" title="Permanent link">&para;</a></h2>
-<p>A <code>CarlaDataset</code> supplies recipes describing map, spawns, sensors and prescribed motion.
+<p>A <code>CarlaDataset</code> supplies recipes describing map, spawns, sensors and actor motion.
 <code>CarlaSimulator</code> supplies the connection and synchronous timing settings. Each reset requires a
 recipe-bearing <code>ScenarioStart</code> and uses a dedicated server.</p>
 <p>Traffic-light states are recorded under OpenDRIVE control IDs.
 Framework actor-motion and physics changes are synchronized before each native tick.</p>
+<h3 id="scripted-driving-and-navigation">Scripted driving and navigation<a class="headerlink" href="#scripted-driving-and-navigation" title="Permanent link">&para;</a></h3>
+<p>An NPC with <code>ScriptedDriving</code> starts at the configured speed after settling. It follows its
+explicit route, slows for vehicles ahead to keep a configured time headway and minimum bumper gap,
+and brakes to a stop at the route end. Its maneuvers are evaluated in order from the previous
+completed physics tick. Each tick can trigger at most one maneuver, whose actions run in order.
+Actor-state overrides or actuator commands take over that actor. The termination event records
+each trigger's scenario time or a missing value when it never fired.</p>
+<p>The recipe can set traffic-light states by OpenDRIVE ID. CARLA then freezes every traffic light
+in the world, so undeclared lights keep their current state until the world closes.
+Initialization records the lights applied and the IDs without a corresponding actor. Recorded
+world states contain every light.</p>
+<p><code>route_generator</code> can expose navigation in <code>Observation.route</code> from the recipe's nominal ego
+trajectory. The <code>map</code> mode uses driving lanes from the exported map, while <code>recorded</code> follows
+the trajectory points. The default, <code>none</code>, leaves the route unset. See
+<a href="../../reference/configuration/#carla-settings">CARLA settings</a> for configuration.</p>
+<h3 id="native-timing-and-sensors">Native timing and sensors<a class="headerlink" href="#native-timing-and-sensors" title="Permanent link">&para;</a></h3>
 <p>CARLA's post-process profile determines RGB exposure, tone mapping and sensor noise. The default
 profile adds noise to each frame, so detections near a threshold can produce different commands
 in repeated runs. See <a href="../../reference/configuration/#carla-sensor-noise">CARLA sensor noise</a>.
@@ -2531,11 +2651,11 @@ system and accepts its control commands. The framework holds ego through initial
 releases it for decision zero. External subscribers receive native tick-rate sensor packets
 independently of the framework's recording clocks. See
 <a href="../../reference/runtime/#one-decision">Runtime</a> for command records and telemetry.</p>
-<p>Native ROS 2 runs start at the scene origin. Selection skips later starts and records the
-reason. When a run has a prepared initialization, its actual ego pose and velocity must
-match the prepared values.</p>
+<p>Native ROS 2 runs start at the scene origin. Preparation rejects a segment that starts later.
+When a run has a prepared initialization, its actual ego pose and velocity must match the
+prepared values.</p>
 <p><strong>Not yet implemented.</strong> Starting after the origin. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#driving-systems">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#driving-systems">TODO</a>.</p>
 <p>Enable publication of external control commands only during execution. Preparation and rendering can
 reset the world repeatedly. CARLA continues publishing ROS messages, so subscribers see clock jumps
 and new ego actors. A control mismatch during replay raises an error if an external client overrides
@@ -2551,7 +2671,7 @@ variation and <a href="../evaluation/#reports-and-statistics">the noise floor</a
 <a href="#hosted-ros-topics">observe or modify ROS topics</a>. The runner rejects sensor environments and hooks
 on other non-world stages because changes to a framework observation do not reach native
 subscribers. Framework-composited <code>InsertObject</code> assets are unavailable during a native run.
-<code>PatchAttack</code> can place physical panels as native actors. Offline selection and rendering can use
+<code>PatchAttack</code> can place physical panels as native actors. Offline rendering can use
 sensor environments, sensor actions and framework-composited objects on their returned observations.
 Recipes can include prescribed NPCs. The framework is the only tick initiator. Other clients must
 not tick the world. See <a href="../../getting-started/installation/#native-ros-2">ROS 2 server setup</a>.</p>
@@ -2564,7 +2684,7 @@ each light's state and elapsed phase time with the prepared reference.</p>
 <p>CARLA requests autonomous mode when it releases ego at decision zero. It checks the session
 after each subsequent tick and stops it before destroying the sensor rig. See
 <a href="../../reference/runtime/#one-decision">runtime records</a> for telemetry and event data.</p>
-<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_autoware.yaml">Town10HD example</a> hosts Autoware with native ROS 2.
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_autoware.yaml">Town10HD example</a> hosts Autoware with native ROS 2.
 The hosted system selects whether CARLA publishes TF. Autoware publishes TF itself and
 disables CARLA's TF. ROS 2 control without a hosted system uses CARLA's default publication.
 The example uses the official sensor rig, camera profile, launch and CARLA overrides.
@@ -2578,7 +2698,7 @@ and keeps responsibility for pacing, actor control during setup and the run's de
 Follow the <a href="../../examples/hosted-autoware/">Hosted Autoware example</a> to run this setup.</p>
 <p><strong>Not yet implemented.</strong> Hosted Autoware maps for other towns and camera fusion, including
 modification of camera topics. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#driving-systems">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#driving-systems">TODO</a>.</p>
 <h4 id="hosted-ros-topics">Hosted ROS topics<a class="headerlink" href="#hosted-ros-topics" title="Permanent link">&para;</a></h4>
 <p>Observe ROS messages with <code>observed_topics</code>. The observation process subscribes to the public
 topics and leaves the existing data paths in place. Each topic must resolve to exactly one
@@ -2711,7 +2831,7 @@ receives the native capture before camera composition.</p>
 <p>Reconstructed objects remain in the scene and can hide an inserted object placed very close
 to them.</p>
 <p><strong>Not yet implemented.</strong> Removing real objects from reconstructed scenes. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p>Scene-inserted assets appear in LiDAR for 26.04 scenes. In 26.01 scenes, LiDAR can pass through
 inserted assets. This is a limitation of that scene release.</p>
 <p>LiDAR returns from scene-inserted assets can lie behind their surfaces, especially near the
@@ -2738,11 +2858,11 @@ cameras.</p>
 <p>Reconstructed-scene defects may produce a small number of below-ground points in a scan.</p>
 <p>Supplied scenes provide no intensity.</p>
 <p><strong>Not yet implemented.</strong> Intensity and no-return-ray simulation. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">NuRec LiDAR simulation</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">NuRec LiDAR simulation</a>.
 Inserted objects appear in LiDAR with <a href="#scene-insertion">scene insertion</a>. Composite insertion
 changes camera images only.</p>
 <p><strong>Not yet implemented.</strong> Offline renders of a dataset's first frame while LiDAR is enabled. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h3 id="recorded-past-observations">Recorded past observations<a class="headerlink" href="#recorded-past-observations" title="Permanent link">&para;</a></h3>
 <p>After reset, <code>observe_recorded_at(time_us, sensor_ids)</code> reads a negative integer offset from the
 run origin. Pass <code>()</code> to read only the recorded pose without loading or rendering sensors.
@@ -2751,8 +2871,8 @@ requested captures and poses from its prescribed pre-roll. Reads return independ
 without changing the live world, clock or capture, and reject insufficient source data.
 See the <a href="../../reference/python-api/#avsectesterclosed_loopsimulatorsbase">acquisition contract</a>
 for returned fields.</p>
-<p>The <a href="../driving-systems/#recorded-input-history">recorded-input requirement</a> controls selection
-and reads, including simulator observation lead time.</p>
+<p>The <a href="../driving-systems/#recorded-input-history">recorded-input requirement</a> controls recorded
+reads and the segment starts that preparation accepts, including simulator observation lead time.</p>
 <p>Past captures use recorded ego poses and actors, with the same short-track filtering as current
 captures. Objects installed during reset or setup use recorded poses and the configured
 insertion mode. Later insertions and actor overrides are excluded. Recorded context processing
@@ -2763,8 +2883,9 @@ the route through successors. Every capture projects the current physical ego or
 and provides forward points in ego coordinates. Navigation expresses intent. It does not constrain
 the produced or executed command.</p>
 <p><code>route_generator: recorded</code> uses the recording without extension. <code>none</code> supplies no route.
-A map route needs driving lanes. Folded or inconsistent routes are rejected by <code>validate_start</code>
-so selection can record the reason. With loaded metadata, an invalid segment fails preparation.
+A map route needs driving lanes. Selection calls <code>validate_start_timing</code> and <code>validate_startup</code>
+for each candidate segment. It records the reason and skips starts with an unsupported route.
+Preparation rejects an unsupported start in a supplied segment file.
 Algorithm parameters and constraints are in the <a href="../../reference/python-api/">navigation API</a>.</p>
 <h3 id="ground-contact">Ground contact<a class="headerlink" href="#ground-contact" title="Permanent link">&para;</a></h3>
 <p>With <code>physics_update_mode: ego_only</code>, ground contact fits the predicted box bottom
@@ -2801,7 +2922,7 @@ explicit world velocity advances the actor at fixed orientation until reset or a
 <code>control_actor</code> is unsupported. Without traffic simulation, checkpoints preserve actor
 overrides. Restoring a checkpoint creates a new capture of the restored state.</p>
 <p><strong>Not yet implemented.</strong> Checkpoint restoration with active render hooks. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h3 id="reactive-traffic">Reactive traffic<a class="headerlink" href="#reactive-traffic" title="Permanent link">&para;</a></h3>
 <p>Enable <code>AlpaSimTraffic</code> through <code>simulator.options.traffic</code>. YAML, timing and history follow
 <a href="../../reference/configuration/#reactive-traffic">Reactive traffic configuration</a>.</p>
@@ -2813,7 +2934,7 @@ backfills constant-velocity history and subsequent requests resend its complete 
 Trajectories are not smoothed. Offline candidate rollouts also require the service.</p>
 <p><strong>Not yet implemented.</strong> Fitting traffic actors to the selected ground mesh, checkpointing
 traffic sessions and controlling CATK sampling through the run seed. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">Reactive traffic</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">Reactive traffic</a>.</p>
 <h3 id="ego-dynamics">Ego dynamics<a class="headerlink" href="#ego-dynamics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

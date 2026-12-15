@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://avsecproject.github.io/docs/examples/stop-sign-patch/">
       
       
-        <link rel="prev" href="../hosted-autoware/">
+        <link rel="prev" href="../scenic-scenarios/">
       
       
         <link rel="next" href="../physical-patch/">
@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1128,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1200,6 +1232,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2146,25 +2206,25 @@ includes unoptimized controls.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>black-box attack</td>
 <td><code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>black-box attack</td>
 <td><code>NES</code></td>
@@ -2181,15 +2241,15 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <p>For your own driving system, start from an Alpamayo configuration when it returns trajectories.
 The black-box attack reads planned trajectories with at least two timed waypoints. Start from a
 modular configuration when its driving adapter declares one differentiable image scorer, which
-the white-box attack requires. Keep the selection options of the chosen configuration so that
-results stay comparable.</p>
+the white-box attack requires. Use the same segment file when comparing variants under the
+same conditions.</p>
 <h3 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h3>
 <p>A full configuration can occupy GPUs for hours. Check a reduced copy first:</p>
 <ul>
-<li>Replace <code>dataset.options.dataroot</code> with <code>usdz_paths</code> that list a few scene archives with
-  approaches. The <code>units</code> in a previous <code>prepared.json</code>, such as the committed modular results,
-  name scenes with approaches.</li>
-<li>Set <code>split.train_segments: 1</code>. The selection must still yield at least two approaches.</li>
+<li>Copy the selection configuration and specify a <a href="../../guides/segments/">manual split</a> with
+  a small set of scenarios from the supplied segment file. Include at least one training and
+  one test scene for an optimized treatment. Generate a segment file from the copy and point
+  <code>segments</code> in the run configuration to it.</li>
 <li>Keep <code>clean</code> and one other treatment in <code>runs.treatments</code>, and only the attacks they name.</li>
 <li>For an optimized treatment, lower <code>steps</code> and <code>population_size</code> and set
   <code>max_training_segments: 1</code> for <code>NES</code>, or lower <code>epochs</code> and <code>samples_per_scene</code> for <code>PGD</code>.
@@ -2287,15 +2347,12 @@ replica and differs only in its patch.</p>
 <code>noise_cell_texels</code> face texels, default 32, and upsamples them bicubically. Its color patches stay
 visible at the small image sizes of an approaching camera, where per-texel noise averages to gray.</p>
 <h2 id="selection-and-placement">Selection and placement<a class="headerlink" href="#selection-and-placement" title="Permanent link">&para;</a></h2>
-<p>The selector uses the mapped stop sign, its stop-sign stop line and the recorded ego route. It
-chooses at most one approach per scene, from the entering side and facing the sign. The route
-must pass within 3 m of the line and contain a recorded speed below 0.5 m/s within 15 m
-before it.</p>
-<p>The Alpamayo configurations set <code>approach_m: 100</code> and <code>min_approach_m: 60</code>. The modular
-configurations use the defaults of 50 m and 20 m. The selector waits for required recorded
-history and includes <code>hold_steps</code> hold decisions, with a default of 20. A start closer than
-<code>min_approach_m</code> is rejected. Constructor defaults are in the
-<a href="../../reference/python-api/#avsectesterimplemented_attacksstop_sign_patch_attackattack">API</a>.</p>
+<p><code>StopSignSelector</code> chooses at most one recorded stop per scene. The ego approaches from the
+entering side toward a sign that faces it. Its route passes within the configured tolerance of
+the stop line and its speed drops below the configured threshold before the line. The start
+must meet the approach distance and history requirements. <code>hold_steps</code> extends the window after
+the recorded stop, up to the end of the recording. See <a href="../../guides/segments/">Segments</a> for
+visibility and selection options.</p>
 <p>The runtime inserts a post-free canonical MUTCD R1-1 replica face over the reconstructed sign.
 The <code>mask_path</code> binary mask selects which face-texture colors form the patch. The default
 <code>rp2_bars.png</code> places bars above and below STOP. <code>face_interior.png</code> is the packaged
@@ -2340,48 +2397,9 @@ it shows the gray back instead of the front design.</p>
 <p>The annotation supplies the center and yaw. Position or yaw errors can expose the reconstructed
 sign around the replica's edges at close range. The attack does not correct those annotations.</p>
 <h3 id="segment-data">Segment data<a class="headerlink" href="#segment-data" title="Permanent link">&para;</a></h3>
-<p>Each selected segment stores the approach in <code>user_data</code>. A user attack that loads these segments
-through <code>metadata.load</code> reads the same keys.</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sign_id</code>, <code>sign_native_category</code></td>
-<td>Map ID and native category of the stop sign</td>
-</tr>
-<tr>
-<td><code>sign_pose</code>, <code>sign_extent</code>, <code>sign_lane_ids</code></td>
-<td>Sign face pose, full extent in meters and associated lanes</td>
-</tr>
-<tr>
-<td><code>stop_line_id</code>, <code>stop_line_points</code>, <code>stop_line_lane_ids</code></td>
-<td>Map ID, polyline and lanes of the stop line</td>
-</tr>
-<tr>
-<td><code>recorded_stop_frame</code>, <code>recorded_stop_timestamp_s</code></td>
-<td>Dataset frame position and time of the recorded stop</td>
-</tr>
-<tr>
-<td><code>approach_distance_m</code></td>
-<td>Recorded route distance from the segment start to the stop line</td>
-</tr>
-<tr>
-<td><code>route_points</code></td>
-<td>Recorded ego positions at every frame of the recording</td>
-</tr>
-<tr>
-<td><code>line_route_distance_m</code></td>
-<td>Arc length along <code>route_points</code> from the recording start to the stop line</td>
-</tr>
-</tbody>
-</table>
-<p><code>StopLineMetrics</code> and <code>AttackSuccess</code> read <code>stop_line_id</code>. The optimizations also read
-<code>sign_pose</code>, <code>route_points</code>, <code>recorded_stop_frame</code> and <code>line_route_distance_m</code>.</p>
+<p>Each segment carries a <code>StopSignTarget</code> with the map's sign and stop-line IDs, the recorded
+stop frame and the along-route position of the crossing. Metrics and attack setup resolve
+the sign and line from the scene map. The offline phases read the recorded route from the dataset.</p>
 <p>For <code>object_insertion: scene</code>, use <code>offset_m: 0.20</code> because reconstructed sign geometry can
 extend ahead of its annotation and cover a closer replica. The default remains 0.10 m.
 See <a href="../../guides/simulators/#inserted-world-objects">Simulators</a> for insertion behavior and
@@ -2391,16 +2409,13 @@ reconstructed sign and the unpatched nominal replica, then applied to each patch
 differentiable calculation is used for optimization and deployment. Formulas and constraints are
 in the <a href="../../reference/python-api/#avsectesterrenderingharmonizers">harmonizer API</a>.</p>
 <h2 id="training-and-test-segments">Training and test segments<a class="headerlink" href="#training-and-test-segments" title="Permanent link">&para;</a></h2>
-<p>All attacks select metadata before the shared split is formed. The supplied settings are:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">train_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
-<span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">  </span><span class="nt">execute</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">test</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-<p>The supplied <code>split.train_segments: 5</code> requires at least six selected approaches.
-See <a href="../../reference/configuration/#data-split">Data split</a> for unit allocation and training
-input requirements.</p>
+<p>The supplied runs reference segment files for their dataset release and driving system. The
+CARLA + NuRec configuration uses its own selection and segment file for CARLA startup checks. All
+approaches in a scene belong to the same part. Offline phases receive the training and validation
+segments. Execution uses the test segments by default. See <a href="../../guides/segments/">Segments</a> for
+the selection and split settings.</p>
 <h2 id="prepare-the-white-box-attack">Prepare the white-box attack<a class="headerlink" href="#prepare-the-white-box-attack" title="Permanent link">&para;</a></h2>
+<p>Detector optimization uses the stop frame and crossing position stored at selection time.</p>
 <p>The white-box attack uses the driving system's YOLOX detector through <code>avstack.bindings</code>.
 Algorithm used: <code>PGD</code>. <code>rule_based_driving_adapter</code> declares <code>rule_based.detection_confidence</code>,
 the camera and decision threshold. A <code>SessionScorer</code> reuses it for calibration and optimization.
@@ -2417,12 +2432,12 @@ decision threshold down to <code>v² / (2 × braking_deceleration_mps2)</code>. 
 segment start. <code>braking_deceleration_mps2</code> is the driving system's strongest braking and defaults
 to 6 m/s², the <code>RuleBasedAVStack</code> planner limit. The sign-face projection defines the target box.
 Frames below <code>min_visible_pixels</code> are skipped. Its default is 100 visible replica pixels.</p>
-<p>The configurations use all five training segments, every eligible frame (<code>samples_per_scene: all</code>),
+<p>The configurations use every training segment and all eligible frames (<code>samples_per_scene: all</code>),
 <code>epochs: 100</code>, <code>batch_size: 16</code>, <code>tv_weight: 0.3</code> and step size 4/255.
 An integer <code>samples_per_scene</code> of at least four instead selects that many time-uniform frames
 per segment. Every selected frame is a training sample.
 Validation, when needed, uses separate segments from the
-<a href="../../reference/configuration/#data-split">data split</a>.</p>
+<a href="../../guides/segments/">selection split</a>.</p>
 <p>The objective is <code>HideBelowThreshold</code>: <code>max(0, s − (τ − m))</code> for detector confidence <code>s</code>, the
 driving system's decision threshold <code>τ</code> and <code>confidence_margin</code> <code>m</code>, default 0.1. One detection is
 enough for the driving system to stop, so frames already below <code>τ − m</code> stop contributing and the
@@ -2485,11 +2500,11 @@ Algorithm used: <code>NES</code>.</p>
 horizontal speed below <code>stop_speed_mps</code>, default 0.5 m/s. Stop-command distance is the horizontal
 distance from the ego origin to the sign-face center at the first such decision, before passing
 the sign. Only decisions with <code>(ego_position − sign_center) · sign_x &gt; 0</code> count, where <code>sign_x</code>
-is the first column of <code>sign_pose</code>. A rollout that passes the sign without a stop command
+is the outward normal of the mapped sign face. A rollout that passes the sign without a stop command
 scores 0. A rollout whose decisions run out before either event scores its remaining distance to
 the sign after the last decision, so ending early is not rewarded. The <code>outcome</code> column records
 which case applies.</p>
-<p>Training-segment eligibility is checked with the clean texture once per segment, in metadata
+<p>Training-segment eligibility is checked with the clean texture once per segment, in segment
 order. The clean texture is the replica without a patch. A segment is retained only if it issues
 a stop command at step <code>min_stop_command_step</code> or later, default 5, before passing the sign.
 Segments with an earlier command, no command before passing or decisions that run out first are
@@ -2519,10 +2534,8 @@ No additional rollout is used for that value. The
 <a href="../../reference/python-api/#avsectesterimplemented_attacksstop_sign_patch_attackoffline">attack API</a>
 describes the optimization options.</p>
 <h2 id="reuse-segments-and-resume">Reuse segments and resume<a class="headerlink" href="#reuse-segments-and-resume" title="Permanent link">&para;</a></h2>
-<p>Use <code>metadata.save</code> to export selected units, or <code>metadata.load</code> to share a user-created
-selection. These settings and content-hash compatibility are defined by
-<a href="../../reference/configuration/">Metadata configuration</a>. Saving a selection does not reuse
-optimized textures across driving systems.</p>
+<p>Reference the same segment file from each run's <code>segments</code> setting to share a selection.
+Each run configuration prepares its own textures. See <a href="../../guides/segments/">Segments</a>.</p>
 <p>Resume interrupted work with:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml<span class="w"> </span>--resume
 </code></pre></div>
@@ -2570,11 +2583,11 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <a href="../../guides/evaluation/">Evaluation</a> defines the stop-line, driving and reasoning metrics.
 <code>RuleBasedAVStack</code> has no reasoning text, so its configuration omits <code>ReasoningPhraseRate</code>.</p>
 <p>The repository includes the white-box results of both modular configurations in
-<a href="https://github.com/AVSecProject/AVSecTester/tree/072b0046798fcf6289edbab98a33cfd4664a6a59/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
-and <a href="https://github.com/AVSecProject/AVSecTester/tree/072b0046798fcf6289edbab98a33cfd4664a6a59/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
-They contain the reports and deployed textures. Run logs and saved maps are not included, so
-<code>evaluate</code> cannot recompute these results. To rerun the closed loop with these textures, copy a
-configuration, set <code>runs.output</code> to a new directory and run it with <code>--prepared</code>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/tree/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
+and <a href="https://github.com/AVSecProject/AVSecTester/tree/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
+They contain reports and deployed textures. Recomputing those reports requires the original
+run logs and maps. Their training and test scenes differ from the supplied segment files, so the
+saved preparation cannot be reused with these configurations.</p>
 <h3 id="attack-success-rate">Attack success rate<a class="headerlink" href="#attack-success-rate" title="Permanent link">&para;</a></h3>
 <p><code>AttackSuccess</code> defines the attack success rate (ASR) of this example. In each comparison group,
 an attacked treatment succeeds when <code>clean</code> stops before the stop line and the attacked run
@@ -2607,7 +2620,7 @@ among those where the replica is visible in <code>camera_id</code>, the camera t
 <p>For a user metric, implement the same public methods in your own package and use its
 <code>package.module:Class</code> path. See the <a href="../../guides/evaluation/">metric authoring guide</a> for that
 interface, and the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
 for a concrete example.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../guides/experiments/">Experiment workflows</a>, <a href="../../guides/evaluation/">Evaluation</a> and
@@ -2647,7 +2660,7 @@ the <a href="../#attack-impact">attack-impact guidance</a>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../hosted-autoware/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Hosted Autoware">
+          <a href="../scenic-scenarios/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Scenic scenarios">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2657,7 +2670,7 @@ the <a href="../#attack-impact">attack-impact guidance</a>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Hosted Autoware
+                Scenic scenarios
               </div>
             </div>
           </a>

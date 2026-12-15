@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -990,10 +1020,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#select-segments" class="md-nav__link">
+  <a href="#use-segment-targets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Select segments
+        Use segment targets
       
     </span>
   </a>
@@ -1283,6 +1313,8 @@
       
         
       
+        
+      
     
     
     
@@ -1352,6 +1384,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1861,10 +1921,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#select-segments" class="md-nav__link">
+  <a href="#use-segment-targets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Select segments
+        Use segment targets
       
     </span>
   </a>
@@ -1971,7 +2031,7 @@
 <h1 id="implement-an-attack">Implement an attack<a class="headerlink" href="#implement-an-attack" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Audience:</strong> Attack authors.</p>
-<p><strong>Outcome:</strong> Select segments, prepare artifacts and deploy actions through public interfaces.</p>
+<p><strong>Outcome:</strong> Prepare artifacts and deploy actions on selected segments through public interfaces.</p>
 <p><strong>Prerequisites:</strong> <a href="../../concepts/architecture/">Architecture</a>.</p>
 </blockquote>
 <h2 id="what-a-user-implements">What a user implements<a class="headerlink" href="#what-a-user-implements" title="Permanent link">&para;</a></h2>
@@ -1986,12 +2046,8 @@ reusable parameters on <code>Attack</code> and mutable per-run state on a fresh 
 </thead>
 <tbody>
 <tr>
-<td><code>build_metadata(scenario)</code></td>
-<td>The metabuilder selects <code>AttackSegment</code> records (optional with <code>metadata.load</code>)</td>
-</tr>
-<tr>
-<td><code>validate_segment(segment)</code></td>
-<td>Reject metadata that lacks the data or geometry the attack requires</td>
+<td><code>target_type</code></td>
+<td>Declare the segment target type required by the attack</td>
 </tr>
 <tr>
 <td><code>deployment_ticks(segment)</code></td>
@@ -2002,7 +2058,7 @@ reusable parameters on <code>Attack</code> and mutable per-run state on a fresh 
 <td>Prepare and return artifacts. The default returns <code>None</code></td>
 </tr>
 <tr>
-<td><code>create_runtime(segment, artifacts)</code></td>
+<td><code>create_runtime(segment, artifacts, scenario_map)</code></td>
 <td>Create a fresh runtime for the online phase</td>
 </tr>
 </tbody>
@@ -2018,30 +2074,23 @@ path:</p>
 <span class="w">  </span><span class="nt">speed_spoof</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my_project.attacks:SpeedSpoofAttack</span>
 <span class="w">    </span><span class="nt">options</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
-<p>This example defines a selection rule and an online phase that changes model-visible speed:</p>
+<p>This example defines an online phase that changes model-visible speed:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attack</span><span class="p">,</span> <span class="n">AttackRuntime</span><span class="p">,</span> <span class="n">AVStackAttackAction</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_segments</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SpeedSpoofAttack</span><span class="p">(</span><span class="n">Attack</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">decision_steps</span><span class="p">,</span> <span class="n">reported_speed</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">decision_steps</span> <span class="o">=</span> <span class="n">decision_steps</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reported_speed</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reported_speed</span> <span class="o">=</span> <span class="n">reported_speed</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">split_segments</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">frames</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">frame</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                              <span class="n">decision_steps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">decision_steps</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">create_runtime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">segment</span><span class="p">,</span> <span class="n">artifacts</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_runtime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">segment</span><span class="p">,</span> <span class="n">artifacts</span><span class="p">,</span> <span class="n">scenario_map</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">SpeedSpoofAttackRuntime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reported_speed</span><span class="p">)</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SpeedSpoofAttackRuntime</span><span class="p">(</span><span class="n">AttackRuntime</span><span class="p">):</span>
@@ -2058,32 +2107,11 @@ constructor parameters as attributes with the same names, or override
 <p>The modified observation reaches the driving system while physical states remain unchanged. The
 <a href="../../reference/runtime/">Runtime reference</a> defines the recorded inputs, commands and
 action receipts.</p>
-<h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
-<p><code>ScenarioView</code> provides the decision timeline, frame data, semantic map and preparation
-services. Use <code>record_reason()</code> to explain rejected candidates, and
-a session from <code>scenario.services.session(scenario.seed)</code> to check
-<code>session.can_start_at(position)</code> before returning a segment.
-Placement and visibility criteria belong to the attack. The framework does not infer them
-from <code>user_data</code>.</p>
-<p><code>AttackSegment</code> contains <code>scenario_id</code>, <code>start</code>, <code>stop</code> and <code>user_data</code>. The decision interval
-is <code>[start, stop)</code>, with <code>stop</code> as its terminal state. Store custom actor IDs, positions, ranks
-and other attack data in <code>user_data</code>, using JSON-like values and NumPy arrays for persisted
-metadata. Check these values in <code>validate_segment()</code> so user-supplied metadata follows the same
-attack rules. The <a href="../../reference/configuration/#metadata">metadata configuration</a> controls
-saving and loading segments.</p>
-<p><code>split_segments</code> groups adjacent eligible decisions. The following self-contained example
-includes an eligible tail:</p>
-<!-- runnable -->
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameReference</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_segments</span>
-
-<span class="n">frames</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">FrameReference</span><span class="p">(</span><span class="s2">"road"</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">80</span><span class="p">))</span>
-<span class="n">segments</span> <span class="o">=</span> <span class="n">split_segments</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">frame</span><span class="p">:</span> <span class="n">frame</span><span class="o">.</span><span class="n">position</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">,</span>
-                          <span class="n">decision_steps</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">keep_tail</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">assert</span> <span class="p">[(</span><span class="n">s</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">stop</span><span class="o">.</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
-    <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">65</span><span class="p">),</span> <span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">79</span><span class="p">)]</span>
-<span class="k">assert</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">decision_steps</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">]</span>
-</code></pre></div>
+<h2 id="use-segment-targets">Use segment targets<a class="headerlink" href="#use-segment-targets" title="Permanent link">&para;</a></h2>
+<p>An experiment supplies a common set of <a href="../segments/">segments</a> to every attack. Set <code>target_type</code>
+if your attack needs a specific target such as <code>StopSignTarget</code>. The default <code>None</code> accepts any
+target and windows with no target. A runtime receives the target on its <code>ScenarioSegment</code> and
+can use the scene map passed to <code>create_runtime</code> to resolve referenced IDs.</p>
 <h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
 <p>Build a candidate request from the <code>OfflineContext</code> and the selected segment. Here, <code>self</code> is
 the attack and <code>artifacts</code> contains the candidate's prepared parameters.</p>
@@ -2099,9 +2127,8 @@ the attack and <code>artifacts</code> contains the candidate's prepared paramete
 </code></pre></div>
 <p>Set <code>terminate_when</code> to a predicate on each recorded <code>StepRecord</code> to finish a candidate early
 while retaining its recorded steps and normal attack cleanup.</p>
-<p>The metabuilder is not run again after the offline phase. Use
-<a href="../../reference/configuration/#data-split">data split settings</a> to control training, validation
-and execution membership.</p>
+<p>Use <code>context.segments</code> for training and <code>context.validation_segments</code> for validation. See
+<a href="../segments/">Segments</a> for assigning parts and configuring execution membership.</p>
 <p>Use <a href="../optimization/">Optimization tools</a> to sample inputs, score candidates and collect
 offline reports.</p>
 <p>The services available through the context provide sensor reads, rendering, component
@@ -2116,12 +2143,12 @@ captured pixels from sensor-environment output using the shared in-memory compon
 <span class="n">environment</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sensors"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"GaussianNoise"</span><span class="p">,</span> <span class="s2">"camera"</span><span class="p">:</span> <span class="s2">"front"</span><span class="p">,</span>
                              <span class="s2">"options"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"severity"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}}]}</span>
 <span class="k">with</span> <span class="n">ClosedLoopServices</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">MemorySimulator</span><span class="p">())</span> <span class="k">as</span> <span class="n">services</span><span class="p">:</span>
-    <span class="n">scenario</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">scenario</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">services</span><span class="o">.</span><span class="n">session</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">frames</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">services</span><span class="o">.</span><span class="n">session</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
         <span class="n">samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">session</span><span class="o">.</span><span class="n">read_sensors</span><span class="p">(</span><span class="n">SensorRequest</span><span class="p">(</span>
-            <span class="n">scenario</span><span class="o">.</span><span class="n">scenario_id</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="p">(</span><span class="s2">"front"</span><span class="p">,),</span> <span class="n">environment</span><span class="p">,</span> <span class="n">views</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]]</span>
-        <span class="n">plain</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">read_sensors</span><span class="p">(</span><span class="n">SensorRequest</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">,</span> <span class="n">scenario</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="p">(</span><span class="s2">"front"</span><span class="p">,)))</span>
+            <span class="s2">"scene"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="p">(</span><span class="s2">"front"</span><span class="p">,),</span> <span class="n">environment</span><span class="p">,</span> <span class="n">views</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]]</span>
+        <span class="n">plain</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">read_sensors</span><span class="p">(</span><span class="n">SensorRequest</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">,</span> <span class="n">frames</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="p">(</span><span class="s2">"front"</span><span class="p">,)))</span>
 
 <span class="n">optimization_samples</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span><span class="s2">"image"</span><span class="p">:</span> <span class="n">sample</span><span class="o">.</span><span class="n">views</span><span class="p">[</span><span class="s2">"front"</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s2">"camera"</span><span class="p">:</span> <span class="n">sample</span><span class="o">.</span><span class="n">views</span><span class="p">[</span><span class="s2">"front"</span><span class="p">]</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span>

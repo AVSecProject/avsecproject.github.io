@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1244,6 +1274,8 @@
       
         
       
+        
+      
     
     
     
@@ -1313,6 +1345,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2010,7 +2070,7 @@ of the capture. In geometry occlusion mode, a clean view can build a plan throug
 The <a href="../simulators/#inserted-world-objects">Simulator guide</a> describes these views.</p>
 <p>Plans fix object geometry, so gradients reach surface colors only.</p>
 <p><strong>Not yet implemented.</strong> Shape optimization. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#attacks">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#attacks">TODO</a>.</p>
 <p>Differentiable harmonizers use the same floating-point computation during optimization and
 deployment, followed by uint8 rounding for deployment. This example checks that equivalence and
 backpropagates through <code>ExposureHarmonizer</code>:</p>
@@ -2065,7 +2125,7 @@ item with the same name and kind. Names are shared across item kinds. Include un
 and table-column explanations so the saved report is understandable without opening the
 implementation:</p>
 <div class="highlight"><pre><span></span><code><span class="n">report</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">report</span>
-<span class="n">report</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="s2">"training_segments"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">metadata</span><span class="p">),</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"segments"</span><span class="p">,</span>
+<span class="n">report</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="s2">"training_segments"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">segments</span><span class="p">),</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"segments"</span><span class="p">,</span>
                  <span class="n">description</span><span class="o">=</span><span class="s2">"Segments used by this offline phase."</span><span class="p">)</span>
 <span class="n">report</span><span class="o">.</span><span class="n">set_series</span><span class="p">(</span><span class="s2">"confidence"</span><span class="p">,</span> <span class="n">objective_history</span><span class="p">,</span> <span class="n">x_label</span><span class="o">=</span><span class="s2">"iteration"</span><span class="p">,</span>
                   <span class="n">y_label</span><span class="o">=</span><span class="s2">"Mean confidence"</span><span class="p">,</span> <span class="n">y_unit</span><span class="o">=</span><span class="s2">"ratio (0–1)"</span><span class="p">,</span>

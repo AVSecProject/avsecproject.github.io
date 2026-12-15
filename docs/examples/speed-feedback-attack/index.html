@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1128,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1200,6 +1232,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1424,6 +1484,17 @@
     <span class="md-ellipsis">
       
         Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select segments
       
     </span>
   </a>
@@ -1800,6 +1871,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#select-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select segments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#offline-phase" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1875,21 +1957,22 @@
 <p><strong>Prerequisites:</strong> <a href="../../getting-started/installation/">Installation</a> for NuRec.</p>
 </blockquote>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p>For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_speed_feedback.yaml
 </code></pre></div>
 <p>The supplied configuration uses:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpeedFeedbackAttack</span>
 <span class="nt">options</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
-<span class="w">  </span><span class="nt">max_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">  </span><span class="nt">target_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
 <span class="w">  </span><span class="nt">gain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 <span class="w">  </span><span class="nt">max_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
 </code></pre></div>
 <p>Parameter defaults and constraints are in the <a href="../../reference/python-api/">Python API</a>.</p>
+<h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
+<p>The supplied segment file contains fixed decision windows chosen by <code>WindowSelector</code>. See
+<a href="../../guides/segments/">Segments</a> to choose different windows.</p>
 <h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
-<p>The attack selects decision windows. Its offline phase returns no artifact. See
-<a href="../../guides/attacks/">Writing attacks</a> for the common lifecycle.</p>
+<p>Preparation returns no artifact.</p>
 <h2 id="online-phase">Online phase<a class="headerlink" href="#online-phase" title="Permanent link">&para;</a></h2>
 <p>A fresh runtime maintains a bounded nonnegative speed bias from physical-state feedback and
 modifies <code>Observation.ego_speed</code> at the observation stage. It records <code>speed_bias</code> in each
@@ -1899,7 +1982,7 @@ the <a href="../../reference/runtime/#runlog">RunLog</a>.</p>
 alter those inputs. Driving-system inputs are described in
 <a href="../../guides/driving-systems/">Driving systems</a>.</p>
 <p>Feedback driven by another actor's perception history is <strong>Not yet implemented.</strong> See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#attacks">Actor-aware adaptive attack</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#attacks">Actor-aware adaptive attack</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>Compare the recorded <code>speed_bias</code>, model observation and physical motion with the configured
 <a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains

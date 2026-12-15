@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1266,6 +1296,8 @@
       
         
       
+        
+      
     
     
     
@@ -1335,6 +1367,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1959,12 +2019,10 @@ explicitly provided sensor list replaces the preceding list.</p>
 <p>The YAML keys and defaults are defined in
 <a href="../../reference/configuration/#environment">environment configuration</a>.</p>
 <h2 id="selection-and-the-offline-phase">Selection and the offline phase<a class="headerlink" href="#selection-and-the-offline-phase" title="Permanent link">&para;</a></h2>
-<p>Metabuilders do not inherit the experiment environment. Selection requests must supply any
-desired environment explicitly. <code>OfflineContext.environment</code> merges <code>runs.environment</code> with the
+<p>Set selection conditions in the <a href="../segments/">selection configuration</a>. Experiment environments
+apply to the supplied segments. <code>OfflineContext.environment</code> merges <code>runs.environment</code> with the
 attack's environment. Pass it to sensor reads, renders or candidate rollouts when those
 conditions are required.</p>
-<p>Changing an environment does not reselect segments. The attack owns eligibility decisions. See
-<a href="../attacks/">selection and metadata</a>.</p>
 <h2 id="sensor-processing">Sensor processing<a class="headerlink" href="#sensor-processing" title="Permanent link">&para;</a></h2>
 <p>Sensor corruptions change model-visible captures without changing physical state. The
 <a href="../../reference/runtime/#one-decision">runtime sequence</a> places them between sensor attack
@@ -1979,21 +2037,6 @@ and dtype. Neither path infers sensor type from array shape. See
 are separate from native world settings. The
 <a href="../../reference/python-api/#avsectesterclosed_loopsensor_corruptions">corruption API</a> lists the
 classes and parameters.</p>
-<p>This complete configuration uses the repository's memory components and a built-in corruption.
-It loads without a simulator service, model weights or GPU.</p>
-<!-- runnable -->
-<div class="highlight"><pre><span></span><code><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"tests.fakes:MemoryDataset"</span><span class="p p-Indicator">}</span>
-<span class="nt">simulator</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"tests.fakes:MemorySimulator"</span><span class="p p-Indicator">}</span>
-<span class="nt">avstack</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"tests.fakes:ConstantAVStack"</span><span class="p p-Indicator">}</span>
-<span class="nt">attacks</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">probe</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"tests.fakes:MinimalAttack"</span><span class="p p-Indicator">}</span>
-<span class="nt">runs</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">sensors</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GaussianNoise</span>
-<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">}</span>
-<span class="w">        </span><span class="nt">camera</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">front</span>
-</code></pre></div>
 <p><code>AlbumentationsCorruption</code> selects an Albumentations transform through its transform option and
 requires the augment extra. It uses the same sensor-environment mechanism. See
 <a href="../../reference/configuration/#environment">constructor options</a>.</p>

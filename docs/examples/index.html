@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1128,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1200,6 +1232,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1687,6 +1747,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-a-reduced-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check a reduced configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#configurations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1752,7 +1823,22 @@
 <a href="../getting-started/quickstart/">Quickstart</a>.</p>
 </blockquote>
 <p>Run configurations through Compose after preparing data, weights and the local Compose
-environment. See <a href="../guides/attacks/">Implement an attack</a> for lifecycle phases.</p>
+environment. Each run configuration references a <a href="../guides/segments/">segment file</a> that
+applies to every treatment. See <a href="../guides/attacks/">Implement an attack</a> for lifecycle phases.</p>
+<h2 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Copy the run YAML in <code>configs/runs/</code> and its matching selection YAML in <code>configs/selection/</code>.
+   Keep the copies beside the originals so their component references still resolve.</li>
+<li>Choose a small set of scenario IDs from the original segment file. Replace any random split
+   in the selection copy with a <a href="../guides/segments/#partition-by-scenario">manual split</a>.
+   Use the <code>test</code> part for comparison and include a training scene if preparation needs one.</li>
+<li>Run <a href="../reference/cli/#segments"><code>segments select</code></a> on the copy and write a new segment file.
+   In the run copy, set <code>segments</code> to that file and <code>runs.output</code> to a new directory.</li>
+<li>Keep the clean control and one comparison treatment, with the attacks those treatments name.
+   Use one seed, one repeat and a small <code>runs.decision_steps</code> for a workflow check. Use complete
+   windows when a metric needs a later event. Keep enough decisions for any scheduled attack.</li>
+</ol>
+<p>The <a href="../getting-started/quickstart/">quickstart</a> gives commands for two reduced runs.</p>
 <h2 id="configurations">Configurations<a class="headerlink" href="#configurations" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1766,112 +1852,119 @@ environment. See <a href="../guides/attacks/">Implement an attack</a> for lifecy
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_phantom.yaml">carla_phantom.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_phantom.yaml">carla_phantom.yaml</a></td>
 <td>CARLA</td>
 <td><code>ModularAVStack</code></td>
 <td>Town03_Opt (AdditionalMaps), Town10HD_Opt, <code>fetch_models.sh</code></td>
 <td><a href="phantom-injection/">Phantom injection</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_patch.yaml">carla_patch.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_scenic.yaml">carla_scenic.yaml</a></td>
+<td>CARLA</td>
+<td><code>ModularAVStack</code></td>
+<td>Town10HD_Opt OpenDRIVE export, <code>fetch_models.sh</code></td>
+<td><a href="scenic-scenarios/">Scenic scenarios</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_patch.yaml">carla_patch.yaml</a></td>
 <td>CARLA</td>
 <td><code>CameraForwardCollisionAVStack</code></td>
 <td>Town03_Opt (AdditionalMaps), Town10HD_Opt, <code>fetch_models.sh</code></td>
 <td><a href="physical-patch/">Physical patch</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_patch_optimized.yaml">carla_patch_optimized.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_patch_optimized.yaml">carla_patch_optimized.yaml</a></td>
 <td>CARLA</td>
 <td><code>CameraForwardCollisionAVStack</code></td>
 <td>Town03_Opt (AdditionalMaps), Town10HD_Opt, <code>fetch_models.sh</code></td>
 <td><a href="physical-patch/">Physical patch</a>, white-box attack, algorithm used: <code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_object_insertion.yaml">carla_object_insertion.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_object_insertion.yaml">carla_object_insertion.yaml</a></td>
 <td>CARLA</td>
 <td><code>CameraForwardCollisionAVStack</code></td>
 <td>Town03_Opt (AdditionalMaps), Town10HD_Opt, <code>fetch_models.sh</code></td>
 <td><a href="image-insertion/">Image insertion</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a></td>
 <td>CARLA</td>
 <td><code>ExternalAVStack</code> with Autoware LiDAR</td>
 <td>Town10HD_Opt, <a href="../getting-started/installation/#hosted-autoware">hosted Autoware setup</a></td>
 <td><a href="hosted-autoware/">Hosted Autoware</a>, five repeats per treatment</td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_autoware_radar.yaml">carla_autoware_radar.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_autoware_radar.yaml">carla_autoware_radar.yaml</a></td>
 <td>CARLA</td>
 <td><code>ExternalAVStack</code> with Autoware LiDAR and radar</td>
 <td>Town10HD_Opt, derived Autoware image</td>
 <td><a href="hosted-autoware/#add-radar">Hosted Autoware with radar</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_patch.yaml">nurec_patch.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_patch.yaml">nurec_patch.yaml</a></td>
 <td>NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td><code>data/nurec/26.01_release</code>, scene <code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code>, Alpamayo</td>
 <td><a href="physical-patch/">Physical patch</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_object_insertion.yaml">nurec_object_insertion.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_object_insertion.yaml">nurec_object_insertion.yaml</a></td>
 <td>NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td><code>data/nurec/26.01_release</code>, scene <code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code>, Alpamayo</td>
 <td><a href="image-insertion/">Image insertion</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">nurec_vehicle_insertion_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">nurec_vehicle_insertion_modular_2604.yaml</a></td>
 <td>NuRec</td>
 <td><code>RuleBasedAVStack</code></td>
 <td><code>data/nurec/26.04_release</code>, COCO YOLOX-m, supplied vehicle mesh</td>
 <td><a href="vehicle-insertion/">Vehicle insertion</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_speed_feedback.yaml">nurec_speed_feedback.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_speed_feedback.yaml">nurec_speed_feedback.yaml</a></td>
 <td>NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td><code>data/nurec/26.01_release</code>, scene <code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code>, Alpamayo</td>
 <td><a href="speed-feedback-attack/">Speed feedback</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nuscenes_object_insertion.yaml">nuscenes_object_insertion.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nuscenes_object_insertion.yaml">nuscenes_object_insertion.yaml</a></td>
 <td>Recorded playback</td>
 <td><code>CameraForwardCollisionAVStack</code></td>
 <td><code>data/nuscenes</code>, <code>fetch_models.sh</code></td>
 <td><a href="image-insertion/">Image insertion</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
 <td>NuRec</td>
 <td><code>RuleBasedAVStack</code></td>
 <td><code>data/nurec/26.01_release</code>, COCO YOLOX-m</td>
 <td><a href="stop-sign-patch/">Stop-sign patch</a>, white-box attack, algorithm used: <code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
 <td>NuRec</td>
 <td><code>RuleBasedAVStack</code></td>
 <td><code>data/nurec/26.04_release</code>, COCO YOLOX-m</td>
 <td><a href="stop-sign-patch/">Stop-sign patch</a>, white-box attack, algorithm used: <code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td>NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td><code>data/nurec/26.01_release</code>, Alpamayo</td>
 <td><a href="stop-sign-patch/">Stop-sign patch</a>, black-box attack, algorithm used: <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td>NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td><code>data/nurec/26.04_release</code>, Alpamayo</td>
 <td><a href="stop-sign-patch/">Stop-sign patch</a>, black-box attack, algorithm used: <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/carla_nurec_stop_sign_patch_alpamayo_2604.yaml">carla_nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/carla_nurec_stop_sign_patch_alpamayo_2604.yaml">carla_nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td>CARLA + NuRec</td>
 <td><code>AlpamayoAVStack</code></td>
 <td>CARLA 1.0 server, <code>data/nurec/26.04_release</code>, Alpamayo</td>

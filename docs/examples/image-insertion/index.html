@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1128,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1200,6 +1232,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1340,6 +1400,17 @@
     <span class="md-ellipsis">
       
         Configurations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select segments
       
     </span>
   </a>
@@ -1822,6 +1893,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#select-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select segments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#offline-phase" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1920,12 +2002,15 @@
 dataset.</p>
 </blockquote>
 <h2 id="configurations">Configurations<a class="headerlink" href="#configurations" title="Permanent link">&para;</a></h2>
+<p>For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_object_insertion.yaml
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_object_insertion.yaml
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/nuscenes_object_insertion.yaml
 </code></pre></div>
-<p>The NuRec configuration selects the following asset and placement:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ObjectInsertionAttack</span>
+<h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
+<p>The selector checks visibility in clean camera views and stores each placement in an
+<code>InsertionTarget</code>. The NuRec selection configuration uses this asset and placement:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VisibleInsertionSelector</span>
 <span class="nt">options</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="w">  </span><span class="nt">max_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -1944,9 +2029,8 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 fixed in world coordinates. Asset origins, sizes and placement constraints are defined in the
 <a href="../../reference/python-api/">Python API</a>.</p>
 <h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
-<p>The attack selects eligible camera views without changing their inputs. Its offline phase
-retains the configured asset. Attack authoring responsibilities are in
-<a href="../../guides/attacks/">Writing attacks</a>.</p>
+<p>The offline phase retains the configured asset. See <a href="../../guides/attacks/">Writing attacks</a>
+for each phase's responsibilities.</p>
 <h2 id="online-phase">Online phase<a class="headerlink" href="#online-phase" title="Permanent link">&para;</a></h2>
 <p>Each runtime composites the asset into the selected captured image. This does not create a
 collidable actor. <a href="../../guides/simulators/">Simulators</a> describes insertion and occlusion
@@ -1956,7 +2040,7 @@ the insertion covers every due frame in the issuing decision's interval. See
 <a href="../../reference/runtime/#attack-actions">action timing</a>.</p>
 <p>This attack modifies only the selected camera image.
 <strong>Not yet implemented.</strong> Insertion into LiDAR or other non-camera sensors. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
 <h2 id="harmonization-and-custom-assets">Harmonization and custom assets<a class="headerlink" href="#harmonization-and-custom-assets" title="Permanent link">&para;</a></h2>
 <p>Use <code>ExposureHarmonizer</code> for differentiable exposure matching. <code>Harmonizer</code> formulas, nominal
 textures, shared deployment/optimization calculations and custom interfaces are in the

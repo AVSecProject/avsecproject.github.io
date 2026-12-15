@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1126,6 +1156,8 @@
       
         
       
+        
+      
     
     
     
@@ -1195,6 +1227,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1592,13 +1652,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carla-recipe-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA recipe motion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#metadata" class="md-nav__link">
+  <a href="#segments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Metadata
+        Segments
       
     </span>
   </a>
@@ -1606,10 +1683,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-split" class="md-nav__link">
+  <a href="#selection-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data split
+        Selection configuration
       
     </span>
   </a>
@@ -2097,13 +2174,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carla-recipe-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARLA recipe motion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#metadata" class="md-nav__link">
+  <a href="#segments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Metadata
+        Segments
       
     </span>
   </a>
@@ -2111,10 +2205,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-split" class="md-nav__link">
+  <a href="#selection-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data split
+        Selection configuration
       
     </span>
   </a>
@@ -2381,7 +2475,11 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+</tr>
+<tr>
+<td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
+<td><code>WindowSelector</code>, <code>StopSignSelector</code>, <code>VisibleInsertionSelector</code>, <code>VisibleHostSelector</code>, <code>RoutePlacementSelector</code></td>
 </tr>
 <tr>
 <td><code>environment.sensors[].type</code></td>
@@ -2413,14 +2511,9 @@ through as native data.</p>
 <td>Scenario source</td>
 </tr>
 <tr>
-<td><code>metadata</code></td>
-<td><code>save</code>/<code>load</code> both <code>null</code></td>
-<td>Export or load one shared segment file</td>
-</tr>
-<tr>
-<td><code>split</code></td>
-<td><code>null</code></td>
-<td>Training, validation and test segment allocation</td>
+<td><code>segments</code></td>
+<td>required</td>
+<td>Path to one shared segment file</td>
 </tr>
 <tr>
 <td><code>simulator</code></td>
@@ -2454,39 +2547,23 @@ through as native data.</p>
 </tr>
 </tbody>
 </table>
-<p>This complete example uses the checkout's memory components and needs no simulator service or
-model weights. Supplied simulator configurations use the same structure. See the
-<a href="../../examples/">configuration list</a>.</p>
+<p>This example uses memory components and an in-memory segment. YAML configurations name a segment
+file in the same key. See the <a href="../../examples/">configuration list</a>.</p>
 <!-- runnable -->
-<div class="highlight"><pre><span></span><code><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpu</span>
-<span class="nt">dataset</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests.fakes:MemoryDataset</span>
-<span class="w">  </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="nt"> time_step</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">}</span>
-<span class="nt">simulator</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests.fakes:MemorySimulator</span>
-<span class="nt">avstack</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests.fakes:ConstantAVStack</span>
-<span class="w">  </span><span class="nt">options</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.data_types:Control</span>
-<span class="w">      </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">throttle</span><span class="p">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">}</span>
-<span class="nt">attacks</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">probe</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests.fakes:MinimalAttack</span>
-<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="nt"> max_segments</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">}</span>
-<span class="nt">evaluation</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">DrivingMetrics</span><span class="p p-Indicator">}</span>
-<span class="nt">runs</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">treatments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">clean</span><span class="p p-Indicator">}</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">probe</span><span class="p p-Indicator">,</span><span class="nt"> attack_name</span><span class="p">:</span><span class="w"> </span><span class="nv">probe</span><span class="p p-Indicator">}</span>
-<span class="w">  </span><span class="nt">seeds</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">recording</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">sensor_ids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">front</span><span class="p p-Indicator">]</span>
-<span class="w">    </span><span class="nt">representations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">model_input</span><span class="p p-Indicator">]</span>
-<span class="w">    </span><span class="nt">every_n_captures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">  </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/memory</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_configuration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioSegment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tests.fakes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryDataset</span><span class="p">,</span> <span class="n">MemorySimulator</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">MemoryDataset</span><span class="p">()</span>
+<span class="n">frames</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">frames</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">)</span>
+<span class="n">configuration</span> <span class="o">=</span> <span class="n">load_configuration</span><span class="p">({</span>
+    <span class="s2">"dataset"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">,</span>
+    <span class="s2">"simulator"</span><span class="p">:</span> <span class="n">MemorySimulator</span><span class="p">(),</span>
+    <span class="s2">"avstack"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:ConstantAVStack"</span><span class="p">},</span>
+    <span class="s2">"attacks"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"probe"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:MinimalAttack"</span><span class="p">}},</span>
+    <span class="s2">"segments"</span><span class="p">:</span> <span class="p">[</span><span class="n">ScenarioSegment</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">,</span> <span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">frames</span><span class="p">[</span><span class="mi">2</span><span class="p">])],</span>
+    <span class="s2">"evaluation"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"metrics"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"DrivingMetrics"</span><span class="p">}]},</span>
+<span class="p">})</span>
 </code></pre></div>
 <h3 id="reusable-component-files">Reusable component files<a class="headerlink" href="#reusable-component-files" title="Permanent link">&para;</a></h3>
 <p><code>dataset</code>, <code>simulator</code>, <code>avstack</code>, and each <code>attacks</code> entry may be an inline mapping <strong>or a path
@@ -2495,7 +2572,7 @@ referencing file, and a component file's own filesystem arguments are resolved r
 component file. The supplied configs use this to avoid duplication: shared components live under
 <code>configs/dataset/</code>, <code>configs/simulator/</code>, <code>configs/avstack/</code> and <code>configs/attack/</code>, the run
 configs live in <code>configs/runs/</code>, and each run config references the components and adds only
-<code>split</code>, <code>evaluation</code>, <code>runs</code> and <code>device</code>.</p>
+<code>segments</code>, <code>evaluation</code>, <code>runs</code> and <code>device</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># configs/runs/&lt;name&gt;.yaml — references resolve relative to this file</span>
 <span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cuda:0</span>
 <span class="nt">dataset</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">../dataset/nurec_2601.yaml</span>
@@ -2576,39 +2653,80 @@ mutually exclusive. Dataset behavior and semantic maps are described in
 </table>
 <p>Each <code>CarlaRecipe</code> requires <code>scenario</code>, <code>decision_steps</code>, <code>time_step</code> and <code>motion</code>.
 Its <code>metadata</code> defaults to an empty mapping.</p>
-<h2 id="metadata">Metadata<a class="headerlink" href="#metadata" title="Permanent link">&para;</a></h2>
-<p>The JSON file contains <code>format: "avsectester.metadata"</code>, <code>version: 1</code>,
-<code>dataset_type: "module:Class"</code> and <code>segments</code> encoded by <code>DEFAULT_REGISTRY</code>. The dataset type
-must match. See <a href="../../guides/experiments/#save-and-reuse-selected-metadata">Experiments</a> for
-save, load and validation timing.</p>
-<p><code>metadata.save</code> and <code>metadata.load</code> both default to <code>null</code> and are mutually exclusive. Paths
-resolve relative to the containing YAML file. Python configurations use <code>MetadataConfiguration</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../results/metadata/stop_sign_2601.json</span>
+<h3 id="carla-recipe-motion">CARLA recipe motion<a class="headerlink" href="#carla-recipe-motion" title="Permanent link">&para;</a></h3>
+<p><code>motion</code> maps stable actor IDs such as <code>ego</code>, <code>lead</code> and <code>npc:0</code> to component specifications.
+<code>PrescribedMotion</code> takes one of <code>constant_control</code>, <code>controls</code> or <code>trajectory</code>. Only NPCs can
+use <code>ScriptedDriving</code>. Scripted NPCs follow their explicit route and stop at its end.</p>
+<table>
+<thead>
+<tr>
+<th><code>ScriptedDriving</code> option</th>
+<th>Default or requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route</code></td>
+<td>At least two world-coordinate XYZ points in meters</td>
+</tr>
+<tr>
+<td><code>speed_mps</code></td>
+<td>Nonnegative initial and target speed in meters per second</td>
+</tr>
+<tr>
+<td><code>time_headway_s</code></td>
+<td><code>1.5</code> seconds</td>
+</tr>
+<tr>
+<td><code>minimum_gap_m</code></td>
+<td><code>2.0</code> meters between bumpers</td>
+</tr>
+<tr>
+<td><code>maneuvers</code></td>
+<td>Empty sequence of <code>Maneuver</code> components</td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>Maneuver</code> takes one condition in <code>when</code> and a nonempty list of actions in <code>then</code>.
+This example shows fields inside a <code>CarlaRecipe</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">motion</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ego</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.carla:PrescribedMotion</span>
+<span class="w">    </span><span class="nt">options</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">constant_control</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.data_types:Control</span>
+<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">throttle</span><span class="p">:</span><span class="w"> </span><span class="nv">0.35</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="s">"npc:0"</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:ScriptedDriving</span>
+<span class="w">    </span><span class="nt">options</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">60</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">]]</span>
+<span class="w">      </span><span class="nt">speed_mps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">      </span><span class="nt">maneuvers</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:Maneuver</span>
+<span class="w">          </span><span class="nt">options</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:AheadOfEgo</span>
+<span class="w">              </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">distance_m</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">}</span>
+<span class="w">            </span><span class="nt">then</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:SetSpeed</span>
+<span class="w">                </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">speed_mps</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">load</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../results/metadata/stop_sign_2601.json</span>
-</code></pre></div>
-<p>Duplicate complete segments are rejected on save and load. There are no per-attack or
-per-treatment overrides.
-The preparation records the source path and raw-byte SHA256. Compatibility depends only on that
-hash, so moving an unchanged file is allowed. Changing any bytes, including whitespace, changes
-its identity. Reusing preparation for execution checks the current file's hash and rechecks
-saved segment frames. Other checks follow
-<a href="../../guides/experiments/#input-validation">Input validation</a>.
-Reevaluation uses the saved hash and segments without reading this file. Adding or removing
-<code>metadata.load</code> relative to the saved configuration is incompatible.</p>
-<p>The <a href="../python-api/">Python API</a> provides <code>save_metadata</code> and <code>load_metadata</code> for user-generated
-segments. The <a href="../../guides/experiments/">experiment workflow</a> describes preparation reuse.</p>
-<h2 id="data-split">Data split<a class="headerlink" href="#data-split" title="Permanent link">&para;</a></h2>
-<p>Without <code>split</code>, each attack receives all its selected segments in its offline phase and all
-units are executed. With <code>split</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">train_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
-<span class="w">  </span><span class="nt">validation_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">  </span><span class="nt">execute</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">test</span><span class="p p-Indicator">]</span>
-</code></pre></div>
+<p><code>scenario.traffic_lights</code> is an optional mapping from string OpenDRIVE IDs to <code>red</code>, <code>yellow</code>,
+<code>green</code> or <code>off</code>. Quote numeric IDs and the string <code>off</code> in YAML. Declaring any state freezes
+every traffic light in the world. See
+<a href="../../guides/simulators/#scripted-driving-and-navigation">scripted driving</a>.</p>
+<h2 id="segments">Segments<a class="headerlink" href="#segments" title="Permanent link">&para;</a></h2>
+<p>Set <code>segments: path/to/segments.json</code> to load a segment file relative to the run configuration.
+Python callers can supply a sequence of <code>ScenarioSegment</code> records. All attacks and treatments
+share those records in file order. The dataset type and each frame reference must match the
+configured dataset. Preparation also checks target types, timing, history and deployment.</p>
+<p>To produce the file, use <a href="../../guides/segments/">Select scenario segments</a>. Use
+<code>runs.parts</code> to choose which saved parts execute. The offline phase receives the training
+and validation segments, or the complete set if it is unpartitioned.</p>
+<h2 id="selection-configuration">Selection configuration<a class="headerlink" href="#selection-configuration" title="Permanent link">&para;</a></h2>
+<p><code>segments select</code> and <code>load_selection_configuration</code> accept a separate YAML file. Paths resolve
+from the file that declares them. <code>dataset</code>, <code>simulator</code> and <code>selector</code> accept inline constructor
+specifications or paths to component files.</p>
 <table>
 <thead>
 <tr>
@@ -2619,40 +2737,63 @@ units are executed. With <code>split</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>train_segments</code></td>
-<td>required</td>
-<td>Positive number of training units</td>
+<td><code>dataset</code></td>
+<td>Required</td>
+<td>Dataset supplying the scenario timelines and frames</td>
 </tr>
 <tr>
-<td><code>validation_segments</code></td>
-<td>0</td>
-<td>Nonnegative number of validation units</td>
+<td><code>simulator</code></td>
+<td>Required</td>
+<td>Simulator used for startup checks and clean evidence</td>
+</tr>
+<tr>
+<td><code>selector</code></td>
+<td>Required</td>
+<td>Selector type and constructor options</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td><code>null</code></td>
+<td>Scenario partitions using exactly one of <code>random</code> or <code>manual</code>. <code>null</code> leaves the selection unpartitioned</td>
 </tr>
 <tr>
 <td><code>seed</code></td>
-<td>0</td>
-<td>Nonnegative permutation seed</td>
+<td><code>0</code></td>
+<td>Nonnegative seed for selection and replay</td>
 </tr>
 <tr>
-<td><code>execute</code></td>
-<td><code>[test]</code></td>
-<td>Unique subset of <code>train</code>, <code>validation</code> and <code>test</code>. An empty list executes no units</td>
+<td><code>history.duration_us</code></td>
+<td><code>0</code></td>
+<td>Required duration of recorded driving context</td>
+</tr>
+<tr>
+<td><code>history.samples</code></td>
+<td><code>1</code></td>
+<td>Required number of recorded context samples</td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td>Default <a href="#scheduling">scheduling</a></td>
+<td>Same keys and defaults as <code>runs.timing</code></td>
+</tr>
+<tr>
+<td><code>deployment_ticks</code></td>
+<td><code>0</code></td>
+<td>Native simulator setup ticks reserved at each window start</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>Empty world and sensor settings</td>
+<td>Same structure as the run <a href="#environment">environment</a></td>
 </tr>
 </tbody>
 </table>
-<p>Unknown keys are rejected. Executing validation requires a positive validation count. Training
-plus validation must be smaller than the number of units, leaving at least one test unit.</p>
-<p>A unit matches on scenario, start, stop and all <code>user_data</code>, encoded as canonical JSON. Units
-follow dataset scenario order, then start, stop and configured attack order. A seeded NumPy
-permutation assigns training units first, validation units next and test units last. Identical
-selections share a part. The same window with different <code>user_data</code> forms separate units.
-Training and test may therefore contain the same captured scene.</p>
-<p><code>OfflineContext.metadata</code> contains training segments and <code>validation_metadata</code> contains
-validation segments, each in selection order. <code>PreparedExperiment.metadata</code> keeps all selections
-and <code>units</code> records the part and selecting attacks. <code>split.execute</code> affects execution, not
-preparation compatibility.</p>
+<p><code>split.random</code> accepts <code>train</code>, <code>validation</code> and <code>test</code> ratios, each defaulting to zero. The
+ratios must sum to one. Its <code>seed</code> defaults to <code>0</code> independently of the selection seed.
+<code>split.manual</code> accepts the same three names with scenario IDs as lists. Omitted lists are empty.
+See <a href="../../guides/segments/#partition-by-scenario">partition by scenario</a> for assignment rules.</p>
 <h2 id="scheduling">Scheduling<a class="headerlink" href="#scheduling" title="Permanent link">&para;</a></h2>
-<p><code>runs.timing</code> uses integer microseconds and AlpaSim parameter names and timing semantics.
+<p>Timing settings use integer microseconds and AlpaSim parameter names and timing semantics.
 Defaults use one frame per sensor per decision, instantaneous camera exposure, no intermediate
 pose reports, no planning delay and no recorded-motion period.</p>
 <p><code>TimingConfiguration.sensors</code> copies the caller's mapping in insertion order and is read-only.
@@ -2751,7 +2892,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -2869,6 +3010,11 @@ set them.</p>
 <td><code>ground_settle_s</code></td>
 <td><code>2.0</code></td>
 <td>Nonnegative duration for vehicles to settle before holding</td>
+</tr>
+<tr>
+<td><code>route_generator</code></td>
+<td><code>"none"</code></td>
+<td><code>"none"</code>, <code>"recorded"</code> or <code>"map"</code>. Navigation requires an ego trajectory. The map mode requires <code>map_directory</code></td>
 </tr>
 <tr>
 <td><code>external_startup_s</code></td>
@@ -3236,8 +3382,8 @@ whose asset mount has a different path. See
 </code></pre></div>
 <p>Traffic defaults to <code>null</code>. Its fixed traffic step is 0.1 s. Decision periods must be whole
 multiples of that step. Selection requires <code>history_steps - 1</code> preceding recorded decisions.
-Traffic configuration affects preparation identity. <code>metadata.load</code> can
-share segments between modes. Services are managed by <a href="../cli/#automatic-local-services">run</a>.</p>
+Traffic configuration affects preparation identity. One segment file can describe both modes.
+<a href="../cli/#automatic-local-services">Run</a> manages the services.</p>
 <h3 id="carla-with-nurec-settings">CARLA with NuRec settings<a class="headerlink" href="#carla-with-nurec-settings" title="Permanent link">&para;</a></h3>
 <p><code>CarlaNuRecSimulator</code> accepts the NuRec scene, renderer, navigation and object options above.
 CARLA supplies physics, so <code>dynamics</code>, <code>physics_update_mode</code>, <code>ground_mesh</code> and <code>traffic</code> are
@@ -3347,9 +3493,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved
@@ -3394,14 +3540,13 @@ components and scorers without constructing the stack.
 <a href="../../guides/driving-systems/">Driving systems</a> describes the supplied bindings.</p>
 <h2 id="attack-specification">Attack specification<a class="headerlink" href="#attack-specification" title="Permanent link">&para;</a></h2>
 <p><code>attacks</code> is a nonempty mapping of names to <code>Attack</code> specifications or YAML paths. Each entry
-has <code>type</code>, optional <code>options</code> and optional <code>environment</code>. Each attack selects its own segments
-unless <code>metadata.load</code> supplies them. See <a href="../../guides/attacks/">Writing attacks</a> for lifecycle
-phases and implementer responsibilities.
-Attacks that do not override <code>build_metadata</code> require <code>metadata.load</code>.</p>
+has <code>type</code>, optional <code>options</code> and optional <code>environment</code>. Each attack can declare a required
+segment target type. See <a href="../../guides/attacks/">Writing attacks</a> for the offline and online
+interfaces.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">attacks</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">speed_feedback</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpeedFeedbackAttack</span>
-<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="p p-Indicator">,</span><span class="nt"> target_speed</span><span class="p">:</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">,</span><span class="nt"> gain</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="nt"> max_bias</span><span class="p">:</span><span class="w"> </span><span class="nv">5.0</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">target_speed</span><span class="p">:</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">,</span><span class="nt"> gain</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="nt"> max_bias</span><span class="p">:</span><span class="w"> </span><span class="nv">5.0</span><span class="p p-Indicator">}</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">world</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">weather</span><span class="p">:</span><span class="w"> </span><span class="nv">SoftRainNoon</span><span class="p p-Indicator">}</span>
 </code></pre></div>
@@ -3469,6 +3614,11 @@ no detections.</p>
 <td>Optional positive upper bound per selected segment</td>
 </tr>
 <tr>
+<td><code>parts</code></td>
+<td><code>[test]</code> for partitioned files</td>
+<td>Nonempty subset of available parts</td>
+</tr>
+<tr>
 <td><code>environment</code></td>
 <td>empty</td>
 <td>Shared world and sensor settings</td>
@@ -3486,7 +3636,7 @@ no detections.</p>
 <tr>
 <td><code>strict</code></td>
 <td><code>false</code></td>
-<td>Stop on the first execution or selection error</td>
+<td>Stop on the first execution error</td>
 </tr>
 <tr>
 <td><code>timing</code></td>
@@ -3495,6 +3645,7 @@ no detections.</p>
 </tr>
 </tbody>
 </table>
+<p>Unpartitioned inputs always execute all segments. Setting <code>parts</code> on these inputs is an error.</p>
 <p>Treatments can be a sequence of entries with <code>name</code>, or a mapping keyed by treatment name.
 Attack and treatment names must be nonempty, contain no path separators and differ from
 <code>.</code> and <code>..</code>. Treatment names must be unique and must not have the form <code>repeat-&lt;n&gt;</code>, which
@@ -3588,20 +3739,19 @@ names available at runtime. Other unresolved annotations are ignored.</p>
 <p>Component YAML references and <code>runs.output</code> also resolve relative to their containing YAML file.</p>
 <h2 id="saved-preparation-compatibility">Saved preparation compatibility<a class="headerlink" href="#saved-preparation-compatibility" title="Permanent link">&para;</a></h2>
 <p>The saved identity includes dataset type/scenario IDs, simulator identity and each attack's
-type, parameters and environment. Its preparation record includes the first run seed, split
-counts/seed, merged offline environments, <code>runs.timing</code> and the driving history requirement.</p>
-<p>Loading a preparation checks these values and recomputes saved units under the configured split.
-A current metadata file must have the saved raw-byte hash, but its path may differ. A mismatch
+type, parameters and environment. Its preparation record includes the first run seed, segment
+records and their saved partition, merged offline environments, timing and driving history.</p>
+<p>Loading a preparation checks these values. A segment file supplied for execution must have the
+saved raw-byte hash. A mismatch
 raises <code>ConfigurationMismatchError</code>. Saved preparations require an offline report for every
 completed attack, including attacks whose offline phase is a no-op.</p>
 <p>Additional <code>seeds</code>, <code>treatments</code>, <code>repeats</code>, <code>recording</code>, <code>output</code>, <code>strict</code>, decision limits,
-<code>split.execute</code> and evaluation settings may change. The first seed, partition and offline
-environments must match. <code>run --prepared</code> writes the loaded preparation record, units, deployment
-budget and metadata source unchanged into the new output. Driving-system options that change its
+<code>runs.parts</code> and evaluation settings may change. The first seed, saved partition and offline
+environments must match. <code>run --prepared</code> reuses the saved segments, deployment budget and source
+provenance. Driving-system options that change its
 history affect compatibility through that declaration. Other <code>AVStack</code> and hook settings are not
-compared. Current preparations require matching timing and driving history declarations. Legacy
-preparations without these declarations require default timing and recheck saved starts with
-<code>can_start_at</code> under the current driving history. <code>Attack</code> constructor options are compared as
+compared. Preparations require matching timing and driving history declarations.
+<code>Attack</code> constructor options are compared as
 written, including an explicitly written default versus an omitted option. Lists and tuples with
 identical contents compare equally. Booleans, integers and floating-point numbers remain distinct,
 so <code>true</code>, <code>1</code> and <code>1.0</code> are incompatible. The current hooks' setup ticks plus the attack's
@@ -3609,8 +3759,8 @@ deployment requirement must not exceed the saved deployment tick budget. Executi
 <p>YAML declarations retain their constructor options. Direct Python attacks describe their inputs
 through <code>configuration_parameters()</code>. An undescribable value produces a warning and marks
 parameters unverified. Loading or evaluating that preparation is then rejected.</p>
-<p>Reevaluation checks the saved identity and uses saved metadata and maps without accessing the
-external metadata file or the dataset. Workflow details are in
+<p>Reevaluation checks the saved identity and uses saved segments and maps without opening the
+dataset. Workflow details are in
 <a href="../../guides/experiments/">Experiments</a>. Commands and exit codes are in <a href="../cli/">CLI</a>.</p>
 
 

@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1126,6 +1156,8 @@
       
         
       
+        
+      
     
     
     
@@ -1195,6 +1227,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1628,6 +1688,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scenic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#interruptions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1944,6 +2026,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scenic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#interruptions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2025,6 +2129,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--prepared<span class="w"> </span>DIRECTORY
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--resume
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>evaluate<span class="w"> </span>CONFIG.yaml
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>SELECTION.yaml<span class="w"> </span>--output<span class="w"> </span>SEGMENTS.json
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>nre<span class="w"> </span>serve<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--gpu<span class="w"> </span>N
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>nre<span class="w"> </span>stop<span class="w"> </span>CONFIG.yaml
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>trafficsim<span class="w"> </span>serve<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--gpu<span class="w"> </span>N<span class="w"> </span>--models<span class="w"> </span>models/alpasim-trafficsim
@@ -2034,6 +2139,44 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <code>docker compose exec carla-experiment avsectester COMMAND</code>.
 The <a href="../../getting-started/quickstart/">quickstart</a> provides
 first-run examples.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>Prepare, execute and evaluate an experiment</td>
+</tr>
+<tr>
+<td><code>evaluate</code></td>
+<td>Evaluate saved runs</td>
+</tr>
+<tr>
+<td><code>nre</code></td>
+<td>Manage an NRE service</td>
+</tr>
+<tr>
+<td><code>trafficsim</code></td>
+<td>Manage a reactive traffic service</td>
+</tr>
+<tr>
+<td><code>scenic generate</code></td>
+<td>Sample and save CARLA recipes offline</td>
+</tr>
+<tr>
+<td><code>segments select</code></td>
+<td>Select and save scenario windows</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Show the framework version</td>
+</tr>
+</tbody>
+</table>
 <h2 id="run">Run<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <p><code>run CONFIG.yaml</code> loads configuration, prepares artifacts, executes treatments and evaluates
 saved evidence. It requires a nonempty attack mapping and <code>runs.output</code>. The
@@ -2058,6 +2201,35 @@ preparation compatibility.</p>
 <td><code>false</code></td>
 <td>Continue preparation and execution in <code>runs.output</code></td>
 </tr>
+</tbody>
+</table>
+<p>The output path must be a directory. A nonempty directory requires <code>--resume</code>. <code>--prepared</code> and
+<code>--resume</code> are mutually exclusive. See <a href="#automatic-local-services">automatic local services</a>
+for shared service options.</p>
+<h3 id="preparation-reuse">Preparation reuse<a class="headerlink" href="#preparation-reuse" title="Permanent link">&para;</a></h3>
+<p><code>--prepared</code> maps to loading a complete preparation. <code>--resume</code> continues saved preparation and
+execution. See <a href="../../guides/experiments/#resume-interrupted-work">Experiments</a> for validation,
+resume and persistence semantics.</p>
+<h3 id="automatic-local-services">Automatic local services<a class="headerlink" href="#automatic-local-services" title="Permanent link">&para;</a></h3>
+<p>With reactive traffic enabled, provide its local weights when a service may need starting:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
+</code></pre></div>
+<p><code>run</code> and <code>segments select</code> check the configured NuRec renderer and traffic endpoints after their
+configuration and output checks. A running service must contain every configured dataset scene. A
+compatible service is reused and left running, even when another user started it. On a shared host,
+give your renderer endpoint a port that no other user's service uses. A scene mismatch is an error.
+Started services use their default images and an NRE cache size of two. Use the service commands to
+select an image explicitly. A CARLA server is never started automatically. Start it with Compose as
+in <a href="../../getting-started/installation/">Installation</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>--nre-gpu N</code></td>
 <td><code>AVSECTESTER_HOST_GPU</code></td>
@@ -2065,7 +2237,7 @@ preparation compatibility.</p>
 </tr>
 <tr>
 <td><code>--nre-name NAME</code></td>
-<td>avsectester-nre-PORT</td>
+<td><code>avsectester-nre-PORT</code></td>
 <td>Name of an automatically started NRE container</td>
 </tr>
 <tr>
@@ -2080,45 +2252,29 @@ preparation compatibility.</p>
 </tr>
 <tr>
 <td><code>--trafficsim-name NAME</code></td>
-<td>avsectester-trafficsim-PORT</td>
+<td><code>avsectester-trafficsim-PORT</code></td>
 <td>Name of an automatically started traffic container</td>
 </tr>
 <tr>
 <td><code>--service-timeout SECONDS</code></td>
-<td>600</td>
+<td><code>600</code></td>
 <td>Positive service startup timeout</td>
 </tr>
 </tbody>
 </table>
-<p>The output path must be a directory. A nonempty directory requires <code>--resume</code>. <code>--prepared</code> and
-<code>--resume</code> are mutually exclusive.</p>
-<h3 id="preparation-reuse">Preparation reuse<a class="headerlink" href="#preparation-reuse" title="Permanent link">&para;</a></h3>
-<p><code>--prepared</code> maps to loading a complete preparation. <code>--resume</code> continues saved preparation and
-execution. See <a href="../../guides/experiments/#resume-interrupted-work">Experiments</a> for validation,
-resume and persistence semantics.</p>
-<h3 id="automatic-local-services">Automatic local services<a class="headerlink" href="#automatic-local-services" title="Permanent link">&para;</a></h3>
-<p>With reactive traffic enabled, provide its local weights when a service may need starting:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
-</code></pre></div>
-<p><code>run</code> checks the configured NuRec renderer and traffic endpoints after configuration, output and
-preparation checks. A running service must contain every configured dataset scene. A compatible
-service is reused and left running, even when another user started it. On a shared host, give your
-renderer endpoint a port that no other user's service uses. A scene mismatch is an error. When <code>run</code>
-starts services, it uses their default images and an NRE cache size of two. Use the service commands
-to select an image explicitly.</p>
 <p>Missing services can start only on local endpoints: <code>127.0.0.1</code>, <code>localhost</code>, <code>0.0.0.0</code> or <code>::1</code>.
-Starting traffic requires <code>--trafficsim-models</code>. GPU selection uses the explicit service option
-or <code>AVSECTESTER_HOST_GPU</code>, which the NuRec Compose service sets from <code>NUREC_GPU</code>. The value must
-be one nonnegative host GPU index. This selects the physical device independently of the model's
-YAML <code>device</code> option. An automatically started NRE and the driving model both use <code>NUREC_GPU</code>
-unless <code>--nre-gpu</code> selects another GPU, so choose GPUs whose free memory covers what they run.</p>
+GPU selection uses the explicit service option or <code>AVSECTESTER_HOST_GPU</code>, which the NuRec Compose
+service sets from <code>NUREC_GPU</code>. The value must be one nonnegative host GPU index. This selects the
+physical device independently of the model's YAML <code>device</code> option. An automatically started NRE and
+the driving model both use <code>NUREC_GPU</code> unless <code>--nre-gpu</code> selects another GPU, so choose GPUs whose
+free memory covers what they run.</p>
 <p>Python callers start required services themselves, for example with
 <a href="../python-api/#avsectesterclosed_loopsimulatorsnurecserver"><code>local_services</code></a>.</p>
-<p>Managed services cover preparation, execution and evaluation. Startup, reuse and shutdown each
-print a progress line. On completion, exceptions or Ctrl-C, only containers started by this
-command are stopped and removed, in reverse startup order. Cleanup errors are attached to an
-active exception. After a completed experiment they are reported without replacing its result.
-A killed command can leave its exited container behind. The next start removes it, following the
+<p>Managed services cover selection, or preparation, execution and evaluation. Startup, reuse and
+shutdown each print a progress line. On completion, exceptions or Ctrl-C, only containers started
+by this command are stopped and removed, in reverse startup order. Cleanup errors are attached to
+an active exception. After a completed command they are reported without replacing its result. A
+killed command can leave its exited container behind. The next start removes it, following the
 <a href="#nre">NRE rules</a> for existing containers.</p>
 <p>NRE startup creates its client asset directory. Docker mounts each archive read-only at
 <code>/mnt/nre-data/&lt;filename&gt;</code> and mounts the asset directory read-only at the same absolute client
@@ -2128,9 +2284,8 @@ in <a href="../../getting-started/installation/">Installation</a>.</p>
 <p>The optional manual service commands below support reuse across multiple experiments.</p>
 <h2 id="evaluate">Evaluate<a class="headerlink" href="#evaluate" title="Permanent link">&para;</a></h2>
 <p><code>evaluate CONFIG.yaml</code> reads <code>runs.output</code>, recomputes metrics and replaces evaluation outputs.
-It leaves run logs and preparation unchanged. It uses saved segments, maps and the metadata
-hash. The dataset, external metadata file, model inference and simulator services are
-not needed.</p>
+It leaves run logs and preparation unchanged. It evaluates the saved segments and scenario maps.
+The dataset, model inference and simulator services are unnecessary for reevaluation.</p>
 <p><code>Metric</code> configuration may change before reevaluation, subject to the saved
 <a href="../configuration/#saved-preparation-compatibility">compatibility rules</a>. Corrupt individual run
 logs are recorded as failures while other runs remain available. Saved directories for removed
@@ -2241,6 +2396,51 @@ existing container handling follow the <a href="#nre">NRE rules</a>.</p>
 <p><code>trafficsim stop CONFIG [--name NAME]</code> derives the name without enumerating datasets, then stops
 and removes that container. Use the same explicit name for serve and stop. Reactive traffic
 behavior is described in <a href="../../guides/simulators/#reactive-traffic">Simulators</a>.</p>
+<h2 id="scenic">Scenic<a class="headerlink" href="#scenic" title="Permanent link">&para;</a></h2>
+<p><code>scenic generate PROGRAM...</code> compiles and samples each Scenic program and writes a reusable
+<code>CarlaDataset</code> component YAML. Run it in the
+<a href="../../getting-started/installation/#scenic-environment">Scenic environment</a>. The destination
+must be a new file. The dataset references the map directory relative to that destination.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--template PATH</code></td>
+<td>Recipe YAML with <code>time_step</code>, <code>decision_steps</code>, <code>scenario.client.map_name</code> and <code>scenario.ego</code>. The generator supplies the spawn and sampled actors</td>
+</tr>
+<tr>
+<td><code>--map-directory DIR</code></td>
+<td>Directory containing the template town's exported <code>.xodr</code></td>
+</tr>
+<tr>
+<td><code>--count N</code></td>
+<td>Number of recipes per program</td>
+</tr>
+<tr>
+<td><code>--seed S</code></td>
+<td>Seed applied at the start of each program</td>
+</tr>
+<tr>
+<td><code>--output PATH</code></td>
+<td>Destination for the component YAML</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../../guides/datasets/#generate-carla-recipes-with-scenic">Generate CARLA recipes with Scenic</a>
+for input and sampling rules.</p>
+<h2 id="segments">Segments<a class="headerlink" href="#segments" title="Permanent link">&para;</a></h2>
+<p><code>segments select SELECTION.yaml --output SEGMENTS.json</code> runs a selector and writes a new segment
+file. The command reports scenario and segment counts for each part. The configuration names a
+dataset, simulator and selector. Selectors that render use the NuRec services with the
+<a href="#automatic-local-services">same options as <code>run</code></a>, or a running CARLA server. The others read
+recorded data and need no service. See
+<a href="../../guides/segments/">Select scenario segments</a> and the
+<a href="../configuration/#selection-configuration">selection configuration reference</a>.</p>
 <h2 id="interruptions">Interruptions<a class="headerlink" href="#interruptions" title="Permanent link">&para;</a></h2>
 <p>Ctrl-C exits 130, cleans up owned containers and prints the output directory when available.
 Partial reports may remain. <code>evaluate</code> regenerates them without simulation.
@@ -2250,7 +2450,6 @@ Checkpoint and retry behavior follow
 <div class="highlight"><pre><span></span><code>&lt;output&gt;/
   preparation-progress.json
   prepared.json
-  attacks/&lt;attack&gt;/metadata.json
   attacks/&lt;attack&gt;/artifacts/artifacts.pkl
   attacks/&lt;attack&gt;/artifacts/manifest.json
   attacks/&lt;attack&gt;/offline_report/report.json
@@ -2271,8 +2470,8 @@ Checkpoint and retry behavior follow
 <p>Repeated experiments add <code>repeat-R</code> between the seed and treatment directories and add
 <code>repeat: R</code> to run metadata, with zero-based repeat numbers. Single runs omit both.
 Repeated experiments write <code>evaluation/repeat_pair.csv</code> even when it has no data rows.</p>
-<p>Each attack directory holds the selected segments in <code>metadata.json</code>, its artifacts in
-<code>artifacts/</code> and its offline report in <code>offline_report/</code>. The <code>artifacts/</code> directory is created
+<p>The shared segments and source provenance are in <code>prepared.json</code>. Each attack directory holds
+its artifacts in <code>artifacts/</code> and its offline report in <code>offline_report/</code>. The directory is created
 only when the offline phase returns a value other than <code>None</code>. A failed or interrupted offline
 phase moves its partial report to <code>incomplete_offline_reports/</code> before the phase runs again.
 Artifact filenames above describe the default trusted-pickle format. Attacks may override
@@ -2298,15 +2497,15 @@ load artifacts for every completed attack.</p>
 <tbody>
 <tr>
 <td>0</td>
-<td>Command completed without failed runs, selection errors or metric errors. This does not establish attack effectiveness</td>
+<td>Command completed without failed runs or metric errors</td>
 </tr>
 <tr>
 <td>1</td>
-<td>Unexpected configuration loading errors, preparation load or validation errors, selection, execution, result reading, metric evaluation or service startup/stop failed</td>
+<td>Unexpected configuration loading or selection error, preparation load or validation error, execution, result reading, metric evaluation or service startup/stop failed</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Invalid command usage, configuration or metadata contents, output conflict or incompatible saved preparation</td>
+<td>Invalid command usage, configuration or segment file contents, failed segment selection, output conflict or incompatible saved preparation</td>
 </tr>
 <tr>
 <td>130</td>

@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://avsecproject.github.io/docs/guides/experiments/">
       
       
-        <link rel="prev" href="../datasets/">
+        <link rel="prev" href="../segments/">
       
       
         <link rel="next" href="../attacks/">
@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1005,17 +1035,6 @@
     <span class="md-ellipsis">
       
         Results and failures
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#save-and-reuse-selected-metadata" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Save and reuse selected metadata
       
     </span>
   </a>
@@ -1327,6 +1346,8 @@
       
         
       
+        
+      
     
     
     
@@ -1396,6 +1417,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1955,17 +2004,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#save-and-reuse-selected-metadata" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Save and reuse selected metadata
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#save-and-reload-preparation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2063,11 +2101,10 @@
 <p><strong>Prerequisites:</strong> <a href="../../concepts/architecture/">Architecture</a>.</p>
 </blockquote>
 <h2 id="prepare-and-execute-attacks">Prepare and execute attacks<a class="headerlink" href="#prepare-and-execute-attacks" title="Permanent link">&para;</a></h2>
-<p><code>Experiment</code> accepts a typed configuration, mapping or YAML path. <code>prepare</code> selects or loads
-segments and runs each configured attack's offline phase. <code>execute</code> runs the selected treatment
-groups. The module-level <code>evaluate</code> function measures the recorded evidence.
-<code>PreparedExperiment</code> contains metadata, units, artifacts, offline reports, the deployment
-plan and prepared initializations.</p>
+<p><code>Experiment</code> accepts a typed configuration, mapping or YAML path. <code>prepare</code> checks the supplied
+segments and runs each configured attack's offline phase. <code>execute</code> runs the treatment groups.
+The module-level <code>evaluate</code> function measures the recorded evidence. <code>PreparedExperiment</code> contains
+the segments, artifacts, offline reports, deployment plan and prepared initializations.</p>
 <p>This complete example uses the repository's memory components and a temporary output directory.
 It needs no simulator service, model weights or GPU.</p>
 <!-- runnable -->
@@ -2075,13 +2112,18 @@ It needs no simulator service, model weights or GPU.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span><span class="p">,</span> <span class="n">evaluate</span><span class="p">,</span> <span class="n">load_configuration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioSegment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tests.fakes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryDataset</span>
 
 <span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">directory</span><span class="p">:</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">MemoryDataset</span><span class="p">()</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">frames</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">)</span>
     <span class="n">configuration</span> <span class="o">=</span> <span class="n">load_configuration</span><span class="p">({</span>
-        <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:MemoryDataset"</span><span class="p">},</span>
+        <span class="s2">"dataset"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">,</span>
         <span class="s2">"simulator"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:MemorySimulator"</span><span class="p">},</span>
         <span class="s2">"avstack"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:ConstantAVStack"</span><span class="p">},</span>
         <span class="s2">"attacks"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"probe"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tests.fakes:MinimalAttack"</span><span class="p">}},</span>
+        <span class="s2">"segments"</span><span class="p">:</span> <span class="p">(</span><span class="n">ScenarioSegment</span><span class="p">(</span><span class="s2">"scene"</span><span class="p">,</span> <span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),),</span>
         <span class="s2">"runs"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"output"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"run"</span><span class="p">)},</span>
     <span class="p">})</span>
     <span class="n">Experiment</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">configuration</span><span class="p">)</span>
@@ -2094,36 +2136,26 @@ It needs no simulator service, model weights or GPU.</p>
 </code></pre></div>
 <p>See <a href="../../reference/cli/#automatic-local-services">automatic local services</a> for CLI and Python use.</p>
 <h2 id="preparation">Preparation<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h2>
-<p>Preparation selects every attack before running any offline phase. It checks selected
-boundaries, applies the common deployment tick budget and builds shared segment units. A
-supplied metadata file replaces selection. <code>Attack.validate_segment</code> checks selected and
-loaded segments.</p>
-<p>After <code>build_metadata</code> returns, preparation drops segments that fail <code>can_start_at</code> or whose
-<code>validate_start_timing</code> or <code>validate_startup</code> raises <code>UnsupportedStartError</code>. The
-experiment-wide budget recheck drops
-segments that then fail <code>can_start_at</code>. Each drop records its reason. See
-<a href="../attacks/#online-phase">deployment tick budgets</a>.</p>
-<p>Preparation uses the first configured run seed and reuses its metadata for all execution seeds.
-Its environment rules are defined in <a href="../environments/">Environments</a>: an offline phase receives
-the merged experiment and attack environment, while selection requests an
-environment explicitly.</p>
+<p>Preparation checks scenario IDs, frame boundaries and each attack's and metric's target type.
+It checks each start against the configured driving system, shared deployment budget, simulator
+timing and startup requirements. An invalid segment fails preparation with its index, scenario,
+frame positions and reason. See <a href="../attacks/#online-phase">deployment tick budgets</a>.</p>
+<p>All attacks use the same segments. With partitioned segments, their offline phases receive the
+<code>train</code> and <code>validation</code> parts separately, and execution defaults to <code>test</code>. Without a split,
+offline phases and execution use all segments. See <a href="../segments/">Segments</a> and
+<a href="../../reference/configuration/#run-settings"><code>runs.parts</code></a>.</p>
 <p>For <a href="../simulators/#native-ros-2-control">native ROS 2 runs</a>, preparation also saves a clean
 origin reference for each selected scenario and execution seed. Execution reads these
 references without replaying the recipe. Resume preparation with the external controller stopped
 to refresh references after changing a recipe or adding execution seeds.</p>
-<p><code>PreparedExperiment</code> retains all units, including those excluded from execution. Unit identity,
-the split schema and deterministic allocation are defined in
-<a href="../../reference/configuration/#data-split">Data split</a>.</p>
+<p><code>PreparedExperiment</code> retains every segment, including those outside the execution parts.</p>
 <h2 id="input-validation">Input validation<a class="headerlink" href="#input-validation" title="Permanent link">&para;</a></h2>
-<p><code>validate</code> and <code>prepare</code> reject existing preparation output without <code>resume=True</code>. Environment
-checks run for fresh and resumed preparations. A fresh loaded metadata file is validated once
-per call before offline work.</p>
-<p><code>Experiment.validate</code> checks inputs that can be checked without a <code>SimulatorRuntime</code> or service
-connection. Loaded metadata follows
-<a href="#save-and-reuse-selected-metadata">Save and reuse selected metadata</a>.</p>
-<p>For resume with saved preparation or progress, validation checks frames and compatibility,
-skipping start eligibility checks and <code>validate_start</code>. The CLI skips this preflight when it
-has already loaded preparation for <code>--prepared</code> or a completed preparation resume.
+<p><code>validate</code> and <code>prepare</code> reject existing preparation output without <code>resume=True</code>.
+<code>load_configuration</code> checks the segment file's format without accessing dataset contents.
+<code>Experiment.validate_configuration</code> checks component settings, segment types and target
+requirements with the dataset unopened. <code>Experiment.validate</code> also checks the dataset, deployment
+budget and simulator startup requirements without constructing a runtime or connecting to a
+service. Resume checks the compatibility of saved inputs, including the segment file's hash.
 <a href="../../reference/cli/#exit-codes">CLI exit codes</a> distinguish input failures from
 execution failures.</p>
 <h2 id="treatments-and-common-origins">Treatments and common origins<a class="headerlink" href="#treatments-and-common-origins" title="Permanent link">&para;</a></h2>
@@ -2145,7 +2177,7 @@ than one repeat. NuRec runs once per treatment, unit and seed.</p>
 metadata.</p>
 <h2 id="results-and-failures">Results and failures<a class="headerlink" href="#results-and-failures" title="Permanent link">&para;</a></h2>
 <p><code>ExperimentResult.runs</code> holds every treatment result. <code>failures</code> lists failed or incomplete
-runs. <code>selection_errors</code> lists selection errors. The <code>runs.strict</code> setting raises the first error.
+runs. The <code>runs.strict</code> setting raises the first execution error.
 See <a href="../../reference/configuration/#run-settings">Run settings</a>.</p>
 <p><code>TreatmentResult.repeat</code> is the zero-based repeat number and defaults to zero.
 <code>TreatmentResult.group</code> and the keys of <code>ExperimentResult.groups</code> are
@@ -2153,39 +2185,23 @@ See <a href="../../reference/configuration/#run-settings">Run settings</a>.</p>
 <p>With <code>runs.output</code> set, execution streams records to disk. After all treatments finish,
 <code>Experiment.execute</code> reads back the saved logs for the returned result without loading sensor
 payloads from observations.</p>
-<h2 id="save-and-reuse-selected-metadata">Save and reuse selected metadata<a class="headerlink" href="#save-and-reuse-selected-metadata" title="Permanent link">&para;</a></h2>
-<p>Loading validates dataset type, scenario and frame membership, decision windows, each attack's
-<code>validate_segment</code>, the shared deployment tick budget and simulator start requirements. An
-invalid segment fails with its index and reason.</p>
-<p>Metadata files contain segments, independently of offline artifacts or run results. Use
-<code>metadata.save</code> to export all units after selection and deployment checks, before the offline
-phases. Existing identical content is accepted. Different content is an error.</p>
-<p>Use <code>metadata.load</code> to reuse those segments with other attack settings or driving systems. Every
-attack receives the same supplied segments, selection is skipped and split still applies. The
-offline phases run for the configured attacks. Loading segments does not reuse their artifacts.</p>
-<p>Python callers can generate segments with their own criteria using <code>save_metadata</code> and
-<code>load_metadata</code>. The file schema, duplicate checks, path rules and content-hash compatibility
-are defined in <a href="../../reference/configuration/#metadata">Metadata</a>. Resuming preparation and
-reusing a prepared experiment do not perform selection or write <code>metadata.save</code> again.</p>
 <h2 id="save-and-reload-preparation">Save and reload preparation<a class="headerlink" href="#save-and-reload-preparation" title="Permanent link">&para;</a></h2>
-<p>Preparation checkpoints selected metadata and units before the offline phases. Each completed
+<p>Preparation checkpoints segments and selection records before the offline phases. Each completed
 phase saves its artifacts and report before its name is marked complete. The complete prepared
 manifest is written after every configured attack has finished.</p>
-<p><code>PreparedExperiment.save</code> and load persist and restore artifacts together with metadata and
-reports. Loading requires an explicit compatible configuration, does not repeat selection and
-does not run the offline phases. Only load trusted preparation files. Artifact encoding is
-controlled by the attack. See
+<p><code>PreparedExperiment.save</code> and <code>PreparedExperiment.load</code> persist and restore artifacts, segments
+and reports. Loading requires an explicit compatible configuration. Only load trusted
+preparation files. Artifact encoding is controlled by the attack. See
 <a href="../../reference/configuration/#saved-preparation-compatibility">compatibility rules</a> and
 <a href="../../reference/python-api/#avsectesterexperimentmodels">the preparation API</a>.</p>
 <h2 id="resume-interrupted-work">Resume interrupted work<a class="headerlink" href="#resume-interrupted-work" title="Permanent link">&para;</a></h2>
-<p>Prepare with <code>resume=True</code> to reuse saved selection and completed offline phases. Execute with
+<p>Prepare with <code>resume=True</code> to reuse completed offline phases. Execute with
 <code>resume=True</code> to retain runs whose manifest reports completion and matches the expected
 metadata. Missing, failed or mismatched runs are retried individually. An already complete group
 needs no new initialization.</p>
-<p>Execution resume compares <code>attack_name</code>, <code>segment_index</code>, <code>part</code>, the complete <code>segment</code>,
-<code>treatment</code>, <code>seed</code>, <code>environment</code>, <code>decision_steps</code>, <code>selected_decision_steps</code>,
-<code>deployment_ticks</code> and, for repeated experiments, <code>repeat</code>. The repeat count does not change
-preparation compatibility.</p>
+<p>Execution resume compares <code>attack_name</code>, <code>segment_index</code>, the complete <code>segment</code>, <code>treatment</code>,
+<code>seed</code>, <code>environment</code>, <code>decision_steps</code>, <code>selected_decision_steps</code>, <code>deployment_ticks</code> and, for
+repeated experiments, <code>repeat</code>. The repeat count does not change preparation compatibility.</p>
 <p>An interrupted offline phase leaves progress and a partial failed report. Resuming archives that
 attack's report directory before restarting its offline phase. The
 <a href="../../reference/cli/#preparation-reuse">CLI resume workflow</a> defines command options and output
@@ -2195,29 +2211,24 @@ handling. <a href="../optimization/">Offline reports</a> explains phase output.<
 <code>ExperimentResult.scenario_maps</code>, including <code>Unavailable</code> with its reason. Persistent results
 save those maps with the run evidence. <code>ExperimentResult.load</code> restores them for
 <code>ComparisonGroup.scenario_map</code>. Evaluation does not call a dataset to fill in missing maps.</p>
-<p>A saved result can therefore be evaluated without its dataset or metadata file. Configuration
-compatibility still applies. See
+<p>A saved result can be evaluated without opening its dataset. Loading the experiment configuration
+for CLI evaluation still requires its segment file. See
 <a href="../../reference/configuration/#saved-preparation-compatibility">saved preparation compatibility</a>.
 The <a href="../../reference/cli/#output-layout">CLI output layout</a> defines saved file locations.</p>
 <h2 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h2>
-<p>Keep the configuration, selected metadata, artifacts and <code>RunLog</code> manifests together. Fresh
+<p>Keep the configuration, segment file, artifacts and <code>RunLog</code> manifests together. Fresh
 runtime and hook state isolate treatments. A common seed does not guarantee bitwise-identical
 native simulator or model kernels. Sensor noise uses the
 <a href="../environments/#randomness">environment seed rules</a>.</p>
 <h2 id="environment-only-robustness-experiments">Environment-only robustness experiments<a class="headerlink" href="#environment-only-robustness-experiments" title="Permanent link">&para;</a></h2>
-<p>Use a selection-only <code>Attack</code> and configure treatments with environment overrides. Its offline
-and online phases may both be empty operations:</p>
+<p>Choose time windows with <code>WindowSelector</code> and configure treatments with environment overrides.
+Use an <code>Attack</code> with empty offline and online phases to satisfy the attack configuration:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attack</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_segments</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">SelectionOnlyAttack</span><span class="p">(</span><span class="n">Attack</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">decision_steps</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">decision_steps</span> <span class="o">=</span> <span class="n">decision_steps</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">split_segments</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">frames</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">frame</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                              <span class="n">decision_steps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">decision_steps</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnvironmentOnlyAttack</span><span class="p">(</span><span class="n">Attack</span><span class="p">):</span>
+    <span class="k">pass</span>
 </code></pre></div>
 <p>See <a href="../environments/">Environments</a> for merge rules and supported conditions.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
@@ -2258,7 +2269,7 @@ and <a href="../../reference/cli/">CLI</a>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../datasets/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Datasets">
+          <a href="../segments/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Segments">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2268,7 +2279,7 @@ and <a href="../../reference/cli/">CLI</a>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Datasets
+                Segments
               </div>
             </div>
           </a>

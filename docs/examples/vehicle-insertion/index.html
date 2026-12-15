@@ -795,6 +795,8 @@
       
         
       
+        
+      
     
     
     
@@ -855,6 +857,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1128,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1200,6 +1232,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1868,7 +1928,7 @@ the <a href="../../reference/cli/#automatic-local-services">CLI service lifecycl
 <span class="w">      </span><span class="nt">asset</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.rendering:load_mesh_asset</span>
 <span class="w">        </span><span class="nt">options</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../avsectester/implemented_attacks/vehicle_insertion_attack/models/real_car_painted.ply</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../../avsectester/implemented_attacks/vehicle_insertion_attack/models/real_car_painted.ply</span>
 <span class="w">          </span><span class="nt">category</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vehicle</span>
 <span class="w">          </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">          </span><span class="nt">forward_axis</span><span class="p">:</span><span class="w"> </span><span class="s">"+x"</span>
@@ -1877,11 +1937,6 @@ the <a href="../../reference/cli/#automatic-local-services">CLI service lifecycl
 <span class="w">      </span><span class="nt">harmonizer</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.rendering.harmonizers:ExposureHarmonizer</span>
 <span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="nv">ring</span><span class="p p-Indicator">}</span>
-<span class="w">      </span><span class="nt">distance_m</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0</span>
-<span class="w">      </span><span class="nt">time_ahead_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span>
-<span class="w">      </span><span class="nt">lateral_offset_m</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">      </span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">160</span>
-<span class="w">      </span><span class="nt">max_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </code></pre></div>
 <p>The path resolves relative to the configuration file. <code>origin: file</code> keeps the model's own
 origin, with the wheels resting on z = 0. The file already contains face colors, so no fallback
@@ -1890,16 +1945,13 @@ origin, with the wheels resting on z = 0. The file already contains face colors,
 <p>The supplied <code>real_car.ply</code> is a white low-polygon body without wheels.
 <code>real_car_painted.ply</code> scales it to 4.2 m × 1.9 m × 1.6 m and adds body paint, dark window
 panes, lights, a plate and four wheels, with simple shading baked into its colors.
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
 <code>real_car.ply</code>. Both are illustrative assets. Replace the asset specification to use another
 model. The attack has no default model.</p>
 <h2 id="selection-and-placement">Selection and placement<a class="headerlink" href="#selection-and-placement" title="Permanent link">&para;</a></h2>
-<p>The metabuilder uses the framework's segment helper and checks each start through the public
-closed-loop services.</p>
-<p>At each start, the metabuilder constructs the same navigation route as the simulator reset,
-using its <code>route_generator</code> setting, complete recorded trajectory and scenario map. Map and
-recorded routes use the generated navigation points. With navigation disabled, placement uses
-the straight line ahead of ego.</p>
+<p><code>RoutePlacementSelector</code> checks the history and deployment window at each start. It reads
+<code>route_generator</code> from the selection simulator. Map and recorded routes use the generated
+navigation points. <code>route_generator: none</code> places the vehicle straight ahead of ego.</p>
 <p>The placement distance is <code>max(distance_m, initial_speed * time_ahead_s)</code>, where initial speed
 is the recorded horizontal speed. <code>distance_m</code> is a positive minimum, and <code>time_ahead_s</code> is
 nonnegative. Distance is measured along the horizontal navigation polyline from its first point.
@@ -1911,8 +1963,8 @@ deployment support are excluded. A segment is discarded when navigation cannot b
 at its start, or when the requested distance exceeds the available navigation route, including
 repeated endpoints of a short recorded route.
 Selection records the discarded reasons. <code>max_segments</code> limits the accepted segments per scene.</p>
-<p>The world pose is stored in <code>AttackSegment.user_data</code>. The offline phase has no preparation
-work. The online phase returns one <code>InsertObject</code> action during setup, making the vehicle
+<p>The segment's <code>WorldPoseTarget</code> stores the chosen vehicle pose. The offline phase returns no
+artifact. The online phase returns one <code>InsertObject</code> action during setup, making the vehicle
 visible in the first capture. Its world pose stays fixed while ego moves.</p>
 <h2 id="treatments-and-evidence">Treatments and evidence<a class="headerlink" href="#treatments-and-evidence" title="Permanent link">&para;</a></h2>
 <p>The configuration compares an unattacked <code>clean</code> treatment with <code>vehicle_insertion</code>. Both use

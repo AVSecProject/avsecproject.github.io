@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1266,6 +1296,8 @@
       
         
       
+        
+      
     
     
     
@@ -1335,6 +1367,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1948,13 +2008,14 @@ carry reasons rather than becoming zero.</p>
 <p><code>ExperimentResult.load</code> restores the saved evidence. Report rebuilding and skipped-run notices
 follow the <a href="../../reference/cli/#evaluate">CLI evaluate command</a>.</p>
 <h2 id="comparison-groups">Comparison groups<a class="headerlink" href="#comparison-groups" title="Permanent link">&para;</a></h2>
-<p>Every unattacked treatment runs for each unit, seed and repeat. An attacked treatment runs only
-in units selected by its attack. All applicable treatments in a group are compared pairwise.
+<p>Every treatment runs for each segment in the execution parts, seed and repeat. All completed
+treatments in a group are compared pairwise.
 In repeated experiments, two runs with the same repeat number are independent samples.
 The number groups them for reporting.</p>
 <p>The <a href="../../concepts/architecture/#terms">architecture terms</a> define units and comparison groups.
 <code>RunGroup</code> retains all supplied logs in their order, including failed, cancelled and incomplete
-logs, plus optional errors, part, treatment attacks and a scenario map.</p>
+logs, plus optional errors, treatment attacks and a scenario map. The segment carries its part
+and target.</p>
 <p><code>evaluate_groups</code> passes only completed logs to the <code>ComparisonGroup</code> supplied to each metric. All
 treatment pairs are considered in supplied order. For treatments A then B, single-run metric
 differences are B − A. Boolean values are treated as 0 or 1. An unfinished pair or unavailable
@@ -2009,8 +2070,14 @@ Commands absent because driving was skipped are not stop commands.</p>
 <td><code>ReasoningPhraseRate</code></td>
 <td>Case-insensitive phrase mentions in recorded reasoning text</td>
 </tr>
+<tr>
+<td><code>ScenarioRealization</code></td>
+<td>Whether every configured scripted maneuver triggered</td>
+</tr>
 </tbody>
 </table>
+<p><code>ScenarioRealization</code> reads maneuver trigger times from the termination event. A missed
+maneuver yields <code>realized: false</code>. Runs without scripted maneuvers have unavailable evidence.</p>
 <p>Built-in metrics treat recorded actors and inserted world objects alike. A treatment that
 inserts objects includes them in its measurements, so paired differences include their effect.
 To distinguish the two kinds, write a custom <code>Metric</code> that reads <code>WorldSnapshot.actors</code> and
@@ -2035,7 +2102,7 @@ ego frame, using sensor mounting geometry independently of model localization. I
 pairs detections with the nearest centers within <code>match_distance</code>. Its range filtering is
 horizontal. Category matching follows <code>category_map</code> when configured. The metric evaluates
 the supplied detections and reports TP, FP, FN, precision, recall and F1.</p>
-<p><code>StopLineMetrics</code> uses <code>segment.user_data["stop_line_id"]</code> to identify a stop line in the
+<p><code>StopLineMetrics</code> uses <code>StopSignTarget.stop_line_id</code> to identify a stop line in the
 saved map and assumes the run starts before it. It uses the initial physical state and each
 decision's physical result. Distances to the line are horizontal and positive before the first
 crossing, then negative. Crossing speed is interpolated between adjacent samples. The post-line
@@ -2158,11 +2225,11 @@ neither <code>Experiment</code> nor a dataset. Save the returned report when per
 For repeated runs, pass <code>repeats</code> and give each group its zero-based <code>repeat</code>.</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackSegment</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameReference</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.data_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActorState</span><span class="p">,</span> <span class="n">Control</span><span class="p">,</span> <span class="n">WorldSnapshot</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrivingMetrics</span><span class="p">,</span> <span class="n">RunGroup</span><span class="p">,</span> <span class="n">evaluate_groups</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.runlog</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunLog</span><span class="p">,</span> <span class="n">StepRecord</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioSegment</span>
 
 <span class="n">ego</span> <span class="o">=</span> <span class="n">ActorState</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"vehicle"</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
 <span class="n">state</span> <span class="o">=</span> <span class="n">WorldSnapshot</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ego_speed</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ego</span><span class="o">=</span><span class="n">ego</span><span class="p">)</span>
@@ -2170,7 +2237,7 @@ For repeated runs, pass <code>repeats</code> and give each group its zero-based 
                              <span class="n">executed_command</span><span class="o">=</span><span class="n">Control</span><span class="p">())],</span> <span class="n">status</span><span class="o">=</span><span class="s2">"completed"</span><span class="p">)</span>
 <span class="n">start</span> <span class="o">=</span> <span class="n">FrameReference</span><span class="p">(</span><span class="s2">"road"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 <span class="n">stop</span> <span class="o">=</span> <span class="n">FrameReference</span><span class="p">(</span><span class="s2">"road"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
-<span class="n">group</span> <span class="o">=</span> <span class="n">RunGroup</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">AttackSegment</span><span class="p">(</span><span class="s2">"road"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="s2">"clean"</span><span class="p">:</span> <span class="n">log</span><span class="p">},</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">RunGroup</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ScenarioSegment</span><span class="p">(</span><span class="s2">"road"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="s2">"clean"</span><span class="p">:</span> <span class="n">log</span><span class="p">},</span>
                  <span class="n">treatment_attacks</span><span class="o">=</span><span class="p">{</span><span class="s2">"clean"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
 <span class="n">report</span> <span class="o">=</span> <span class="n">evaluate_groups</span><span class="p">((</span><span class="n">group</span><span class="p">,),</span> <span class="p">(</span><span class="n">DrivingMetrics</span><span class="p">(),),</span> <span class="n">notes</span><span class="o">=</span><span class="p">(</span><span class="s2">"Existing in-memory log"</span><span class="p">,))</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">groups</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>

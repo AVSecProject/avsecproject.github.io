@@ -924,6 +924,8 @@
       
         
       
+        
+      
     
     
     
@@ -984,6 +986,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1255,6 +1285,8 @@
       
         
       
+        
+      
     
     
     
@@ -1324,6 +1356,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1918,21 +1978,28 @@
 <p><strong>Outcome:</strong> Run a comparison and open its saved reports.</p>
 <p><strong>Prerequisites:</strong> <a href="../installation/">Installation</a>, including data and model weights.</p>
 </blockquote>
+<p>Begin with a reduced selection and a reduced run. Use your own Compose project, ports and GPUs
+on a shared host. Run the commands from the checkout root.</p>
 <h2 id="run-a-carla-comparison">Run a CARLA comparison<a class="headerlink" href="#run-a-carla-comparison" title="Permanent link">&para;</a></h2>
-<p>Complete <a href="../installation/">Installation</a>, including the matching AdditionalMaps content pack,
-and select available CARLA server and experiment GPUs in the Compose settings.
-The supplied phantom configuration contains <code>Town03_Opt</code> and <code>Town10HD_Opt</code> recipes.
-Copy the configuration first. Keep copies in <code>configs/runs/</code>, because relative paths resolve from
-the file's directory:</p>
+<p>Start with the <code>Town10HD_Opt</code> recipe from the supplied phantom configuration. Copy the run and
+selection files beside their originals to preserve relative paths.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_phantom.yaml<span class="w"> </span>configs/runs/my_carla.yaml
+cp<span class="w"> </span>configs/selection/carla_phantom.yaml<span class="w"> </span>configs/selection/my_carla.yaml
 </code></pre></div>
-<p>Experiments can occupy GPUs for hours. Set a small <code>runs.decision_steps</code> for your first run.</p>
-<p>Your machine's endpoint and GPU live in the referenced component files, which are shared by
-every run config that uses them: set <code>options.client.connect_ip</code> and <code>options.client.connect_port</code>
-in <code>configs/simulator/carla.yaml</code>, and <code>options.pipeline_cfg.perception.gpu</code> in
-<code>configs/avstack/modular_pointpillars.yaml</code>. In your copy <code>configs/runs/my_carla.yaml</code>, set
-<code>runs.output</code> to <code>../../results/my_carla</code>.</p>
+<p>In the selection copy, set <code>selector.options.max_segments</code> to <code>1</code> and add:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">manual</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">town10hd_lead</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>Set the CARLA server and experiment GPUs in <code>.env</code>. If the endpoint differs from the supplied
+one, copy <code>configs/simulator/carla.yaml</code> beside the original, configure its client ports and
+reference the copy from both YAML files. Make any detector GPU override in a copied driving
+component and reference it from the run copy.</p>
+<p>In the run copy, set <code>segments</code> to <code>../segments/my_carla.json</code>, retain <code>clean</code> and <code>phantom</code> in
+<code>runs.treatments</code>, and set <code>runs.decision_steps: 5</code> and <code>runs.output: ../../results/my_carla</code>.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>carla-server<span class="w"> </span>carla-experiment
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>configs/selection/my_carla.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>configs/segments/my_carla.json
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/my_carla.yaml
 </code></pre></div>
 <p>The command prepares the configured attacks, executes treatments and evaluates saved evidence.
@@ -1941,20 +2008,28 @@ Workflow and resume behavior are described in <a href="../../guides/experiments/
 <a href="../../examples/hosted-autoware/">Hosted Autoware</a>.</p>
 <h2 id="run-a-nurec-comparison">Run a NuRec comparison<a class="headerlink" href="#run-a-nurec-comparison" title="Permanent link">&para;</a></h2>
 <p>Place NuRec 26.01 scenes under <code>data/nurec/26.01_release</code> and prepare the YOLOX weights listed in
-<a href="../installation/#yolox-detector-weights">Installation</a>.
-The supplied <code>split.train_segments: 5</code> requires at least six selected approaches.
-See <a href="../../reference/configuration/#data-split">Data split</a>.
-Copy the configuration within <code>configs/runs/</code>:</p>
+<a href="../installation/#yolox-detector-weights">Installation</a>. Start with one approach from the supplied
+Modular stop-sign configuration. Copy the run, selection and dataset YAML files:</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_modular_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
+cp<span class="w"> </span>configs/selection/stop_sign_modular_2601.yaml<span class="w"> </span>configs/selection/my_stop_sign.yaml
+cp<span class="w"> </span>configs/dataset/nurec_2601.yaml<span class="w"> </span>configs/dataset/my_stop_sign.yaml
 </code></pre></div>
-<p>In your copy <code>configs/runs/my_stop_sign.yaml</code>, set <code>runs.output</code> to
-<code>../../results/my_stop_sign</code>. The top-level <code>device</code> there selects the detector device inside the
-experiment container. Set <code>NUREC_GPU</code> in <code>.env</code>. The NRE endpoint lives in the referenced
-component file <code>configs/simulator/nurec_front_2601.yaml</code>, which every run config that uses it
-shares. Set <code>options.renderer.options.endpoint</code> there.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
+<p>Choose one scenario ID from <code>configs/segments/stop_sign_modular_2601.json</code>. In the dataset copy,
+replace <code>options.dataroot</code> with <code>options.usdz_paths</code> listing that scenario's archive. Reference
+the dataset copy from both YAML files. In the selection copy, replace the random split with
+<code>split.manual.test</code> listing the chosen ID.</p>
+<p>In the run copy, set <code>segments: ../segments/my_stop_sign.json</code>. Keep the <code>clean</code> and <code>white</code>
+treatments and their two entries under <code>attacks</code>. Set <code>runs.decision_steps: 5</code> and choose
+<code>runs.output: ../../results/my_stop_sign</code>. Set <code>NUREC_GPU</code> in <code>.env</code>. The run's top-level <code>device</code>
+selects the detector device inside the experiment container. If you need a different NRE port,
+copy <code>configs/simulator/nurec_front_2601.yaml</code>, set <code>options.renderer.options.endpoint</code> and use
+the copy in both YAML files.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>configs/selection/my_stop_sign.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>configs/segments/my_stop_sign.json
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
 </code></pre></div>
-<p>The command manages NRE automatically. Service reuse and GPU options are described in the
+<p>The CLI manages NRE automatically. This short run checks setup, execution and recording.
+Stop-line metrics need a window that reaches the line. Service and GPU options are described in the
 <a href="../../reference/cli/#automatic-local-services">CLI reference</a>. See
 <a href="../../examples/stop-sign-patch/">Stop-sign patch</a> for white-box attack and black-box attack
 configurations, and <a href="../../examples/">Supplied examples</a> for the full configuration list.</p>

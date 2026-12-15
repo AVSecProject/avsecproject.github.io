@@ -797,6 +797,8 @@
       
         
       
+        
+      
     
     
     
@@ -860,6 +862,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1361,6 +1391,8 @@
       
         
       
+        
+      
     
     
     
@@ -1430,6 +1462,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2163,7 +2223,8 @@ sensor environments apply.</p>
 class's <code>history</code>. When the factory declares an <code>AVStack</code> subclass, <code>DrivingAdapter</code> uses that
 type's <code>required_history(factory.avstack_options)</code> and <code>decision_time_step</code>. Otherwise the
 adapter's own declarations apply. An instance whose history differs from its adapter raises
-an error. History requirements control selection and recorded reads.</p>
+an error. History requirements control recorded reads and the segment starts that preparation
+accepts.</p>
 <p>Read newly delivered frames, oldest first, through <code>observation.delivered(sensor_id)</code> and new
 pose estimates through <code>observation.estimated_states()</code>. Convert measurements with their
 frame's pose and use the decision state for planning. Check <code>observation.deliveries</code> before
@@ -2217,7 +2278,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied modular stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant

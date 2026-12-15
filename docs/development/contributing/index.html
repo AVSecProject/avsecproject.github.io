@@ -793,6 +793,8 @@
       
         
       
+        
+      
     
     
     
@@ -853,6 +855,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1124,6 +1154,8 @@
       
         
       
+        
+      
     
     
     
@@ -1193,6 +1225,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -1912,6 +1972,10 @@ preparation, per-run state and recorded evidence in their owning components. The
 <td>Supplied experiment configurations</td>
 </tr>
 <tr>
+<td><code>scenarios/</code></td>
+<td>Supplied scenario programs and recipe templates for offline generation</td>
+</tr>
+<tr>
 <td><code>ros/</code></td>
 <td>ROS 2 packages installed into the derived Autoware image</td>
 </tr>
@@ -1956,8 +2020,8 @@ preparation, per-run state and recorded evidence in their owning components. The
 <a href="../../guides/attacks/">attacks</a>, <a href="../../guides/simulators/">simulators</a>,
 <a href="../../guides/driving-systems/">driving systems</a> and <a href="../../guides/datasets/">datasets</a>.</p>
 <h2 id="tests-and-ci">Tests and CI<a class="headerlink" href="#tests-and-ci" title="Permanent link">&para;</a></h2>
-<p>Follow <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/tests/README.md#writing-tests">Writing tests</a>. The
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/tests/README.md">test guide</a> owns commands, prerequisites, optional external checks and
+<p>Follow <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/tests/README.md#writing-tests">Writing tests</a>. The
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/tests/README.md">test guide</a> owns commands, prerequisites, optional external checks and
 CI job descriptions.</p>
 <h2 id="documentation-rules">Documentation rules<a class="headerlink" href="#documentation-rules" title="Permanent link">&para;</a></h2>
 <p>Consult this table before adding information. Keep the complete explanation in its owner
@@ -1971,7 +2035,7 @@ document. Elsewhere use one sentence and a link.</p>
 </thead>
 <tbody>
 <tr>
-<td>YAML keys and defaults, split, metadata file format, device and time_step injection, paths and recording defaults</td>
+<td>YAML keys and defaults, device and time_step injection, paths and recording defaults</td>
 <td><a href="../../reference/configuration/">Configuration reference</a></td>
 </tr>
 <tr>
@@ -2015,8 +2079,12 @@ document. Elsewhere use one sentence and a link.</p>
 <td><a href="../../guides/driving-systems/">Driving systems</a></td>
 </tr>
 <tr>
-<td>Writing attacks, phases, deployment tick budgets, <code>AttackSegment</code> and <code>user_data</code></td>
+<td>Writing attacks, offline and online phases, deployment tick budgets and target requirements</td>
 <td><a href="../../guides/attacks/">Implement an attack</a></td>
+</tr>
+<tr>
+<td>Segment files, selection, scenario splits and custom targets</td>
+<td><a href="../../guides/segments/">Segments</a></td>
 </tr>
 <tr>
 <td>Optimization tools and offline reports</td>
@@ -2027,15 +2095,15 @@ document. Elsewhere use one sentence and a link.</p>
 <td><a href="../../guides/evaluation/">Evaluate experiments</a></td>
 </tr>
 <tr>
-<td>Prepare/execute, metadata save/load/validation timing, resume semantics and saved maps</td>
+<td>Prepare and execute, input validation, resume and saved maps</td>
 <td><a href="../../guides/experiments/">Experiments</a></td>
 </tr>
 <tr>
-<td>Environments, metabuilder environments and sensor/hook randomness</td>
+<td>Environments and sensor and hook randomness</td>
 <td><a href="../../guides/environments/">Experiment environments</a></td>
 </tr>
 <tr>
-<td>Datasets, semantic maps and <code>ScenarioStart</code> contents</td>
+<td>Datasets, semantic maps, <code>ScenarioStart</code> contents and Scenic program conventions</td>
 <td><a href="../../guides/datasets/">Datasets and semantic maps</a></td>
 </tr>
 <tr>
@@ -2047,16 +2115,20 @@ document. Elsewhere use one sentence and a link.</p>
 <td><a href="../../examples/hosted-autoware/">Hosted Autoware</a></td>
 </tr>
 <tr>
+<td>Offline Scenic generation and generated CARLA recipe workflow</td>
+<td><a href="../../examples/scenic-scenarios/">Scenic scenarios</a></td>
+</tr>
+<tr>
 <td>Supplied attack workflows and treatment names</td>
 <td><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>, <a href="../../examples/physical-patch/">Physical patch</a>, <a href="../../examples/image-insertion/">Image object insertion</a>, <a href="../../examples/vehicle-insertion/">Vehicle insertion</a>, <a href="../../examples/phantom-injection/">Phantom injection</a>, <a href="../../examples/speed-feedback-attack/">Speed-feedback attack</a></td>
 </tr>
 <tr>
 <td>Implemented-attack directory rules</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/avsectester/implemented_attacks/README.md">Attack implementations</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/avsectester/implemented_attacks/README.md">Attack implementations</a></td>
 </tr>
 <tr>
 <td>Unfinished work and Not yet implemented targets</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md">TODO</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md">TODO</a></td>
 </tr>
 <tr>
 <td>Defense status</td>
@@ -2064,25 +2136,25 @@ document. Elsewhere use one sentence and a link.</p>
 </tr>
 <tr>
 <td>Test commands, prerequisites and CI</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/tests/README.md">Tests</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/tests/README.md">Tests</a></td>
 </tr>
 <tr>
 <td>Site navigation</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/website/mkdocs.yml">website/mkdocs.yml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/website/mkdocs.yml">website/mkdocs.yml</a></td>
 </tr>
 <tr>
 <td>Homepage text and media</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/tree/072b0046798fcf6289edbab98a33cfd4664a6a59/website/content">website/content/</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/tree/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/website/content">website/content/</a></td>
 </tr>
 <tr>
 <td>Homepage media sources</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/scripts/README.md#website-media">Website media</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/scripts/README.md#website-media">Website media</a></td>
 </tr>
 </tbody>
 </table>
 <p>Check API names, signatures, YAML keys, defaults and paths against source. Use <code>Simulator</code> for
 configuration, <code>SimulatorRuntime</code> for a live world, <code>AVStack</code> for driving, <code>DrivingAdapter</code> for
-bindings, <code>HookSet</code> for hooks, environment for world or sensor settings, and metabuilder for
+bindings, <code>HookSet</code> for hooks, environment for world or sensor settings, and selector for
 segment selection.</p>
 <p>Use offline phase and online phase for attack lifecycle phases. Call an attack that uses model
 gradients a white-box attack and one that only queries rollouts a black-box attack.
@@ -2092,7 +2164,7 @@ URLs are exempt. Task pages begin with Audience, Outcome and Prerequisites. Guid
 Next steps.</p>
 <p>Describe behavior and defaults. Keep measurements, investigation notes and version histories out
 of the documentation. Mark missing capabilities with <strong>Not yet implemented.</strong> and link to a
-specific heading in <a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md">TODO</a>.</p>
+specific heading in <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md">TODO</a>.</p>
 <p>Self-contained examples place <code>&lt;!-- runnable --&gt;</code> immediately before their code fence. Python
 and py blocks execute offline. Runnable YAML blocks load as complete experiment configurations.
 External-service examples state their prerequisites. Other Python blocks must parse and use
@@ -2100,17 +2172,17 @@ resolvable framework imports.</p>
 <p>Public modules declare <code>__all__</code>. The API reference lists exactly those names with checked
 signatures. Internal modules are implementation details.</p>
 <p>After changing a public docstring, follow the generator command in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/scripts/README.md#api-reference-generation">Repository tools</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/scripts/README.md#api-reference-generation">Repository tools</a>.</p>
 <p>The project site publishes <code>docs/</code> under <code>/docs/</code>. The TODO page stays on GitHub, and site links
 to it open on GitHub. Every published page must render correctly both on GitHub and on the
 site, so use only standard Markdown and GitHub tables. Do not use Material for MkDocs syntax such
 as admonitions or content tabs. Add every new docs page to <code>nav</code> in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/website/mkdocs.yml">website/mkdocs.yml</a>. The strict site build fails on omitted pages. To
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/website/mkdocs.yml">website/mkdocs.yml</a>. The strict site build fails on omitted pages. To
 preview the site, create a separate virtual environment, run
 <code>pip install -r website/requirements.txt</code> and then <code>mkdocs serve -f website/mkdocs.yml</code>. This is a
 documentation tool and runs outside the Compose experiment services.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/docs/development/TODO.md">TODO</a> lists remaining capabilities.</p>
+<p><a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md">TODO</a> lists remaining capabilities.</p>
 
 
 

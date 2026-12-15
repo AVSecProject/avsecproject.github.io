@@ -780,6 +780,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#scenic-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenic environment
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1030,6 +1041,8 @@
       
         
       
+        
+      
     
     
     
@@ -1090,6 +1103,34 @@
     
   
     Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segments
   
 
     
@@ -1361,6 +1402,8 @@
       
         
       
+        
+      
     
     
     
@@ -1430,6 +1473,34 @@
     
   
     Hosted Autoware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/scenic-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenic scenarios
   
 
     
@@ -2011,6 +2082,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#scenic-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenic environment
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2184,6 +2266,11 @@ server command. This command shows how much memory each GPU has in use:</p>
 <td>NuRec, AlpaSim controller and Alpamayo environment</td>
 </tr>
 <tr>
+<td><code>scenic</code></td>
+<td><code>AVSECTESTER_IMAGE:scenic</code></td>
+<td>Offline Scenic recipe generation</td>
+</tr>
+<tr>
 <td><code>autoware</code></td>
 <td><code>AVSECTESTER_IMAGE:autoware</code>, which the script sets to <code>avsectester-UID:autoware</code></td>
 <td>Hosted Autoware with the radar sensor kit, built only</td>
@@ -2332,7 +2419,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2342,6 +2429,14 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 </code></pre></div>
 <p>The files are written into the mounted checkout. Map use and unavailable-map behavior are
 described in <a href="../../guides/datasets/">Datasets</a>.</p>
+<h3 id="scenic-environment">Scenic environment<a class="headerlink" href="#scenic-environment" title="Permanent link">&para;</a></h3>
+<p>Build the separate CPU-only Scenic image after setting up the Compose environment.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>scenic
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>scenic<span class="w"> </span>scenic<span class="w"> </span>generate<span class="w"> </span>--help
+</code></pre></div>
+<p>The <code>scenic</code> service samples recipes offline with its own geometry dependencies. It uses
+exported maps from the checkout. Run the generated recipes with <code>carla-experiment</code>.
+See <a href="../../examples/scenic-scenarios/">Scenic scenarios</a> for the workflow.</p>
 <h2 id="nurec-environment">NuRec environment<a class="headerlink" href="#nurec-environment" title="Permanent link">&para;</a></h2>
 <p>Use an NGC account for NRE images. Obtain Hugging Face access to the selected NuRec dataset
 and Alpamayo checkpoint. Build the NuRec image and authenticate to the NRE image registry.</p>
@@ -2461,7 +2556,7 @@ loading options.</p>
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/072b0046798fcf6289edbab98a33cfd4664a6a59/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>
