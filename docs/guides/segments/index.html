@@ -1968,24 +1968,29 @@ and a status with reasons for each scenario. The format is <code>avsectester.seg
 In a run configuration under <code>configs/runs/</code>, set <code>segments: ../segments/my_phantom.json</code>. The
 path is relative to the run configuration.</p>
 <h2 id="partition-by-scenario">Partition by scenario<a class="headerlink" href="#partition-by-scenario" title="Permanent link">&para;</a></h2>
-<p>Without <code>split</code>, every segment is unpartitioned. A random split assigns only scenarios with
-selected segments. Proportions sum to one and use largest-remainder rounding for scenario counts.
-The seed shuffles scenarios before assignment:</p>
+<p>Without <code>split</code>, every segment is unpartitioned. Every segment from one scenario has the same
+part. Scenarios recorded at the same place also have the same part, so a test scenario never shows
+an intersection from training. Two scenarios share a place when recorded ego positions in their
+segments are at most 50 m apart on Earth. This needs <code>Dataset.ecef_from_world</code>, which NuRec
+supplies. Scenarios from other supplied datasets are assigned independently.</p>
+<p>A random split assigns only scenarios with selected segments. Proportions sum to one and use
+largest-remainder rounding for scenario counts. The seed shuffles places before assignment. Counts
+can differ from the rounded numbers when several scenarios share a place:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">random</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
 <span class="w">    </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
 <span class="w">    </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 </code></pre></div>
-<p>A manual split lists scenario IDs. Unlisted scenarios are recorded as skipped.</p>
+<p>A manual split lists scenario IDs. Unlisted scenarios are recorded as skipped. Selection fails when
+the lists separate scenarios recorded at the same place.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">manual</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">training-scene</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">held-out-scene</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>Use <code>train</code>, <code>validation</code> and <code>test</code>. Scenario IDs must be known and unique in a manual split.
-A part with a positive ratio or listed scenarios must contain at least one segment.
-Every segment from one scenario has the same part. See
+A part with a positive ratio or listed scenarios must contain at least one segment. See
 <a href="../../reference/configuration/#run-settings">Run settings</a> to choose execution parts.</p>
 <h2 id="built-in-selectors">Built-in selectors<a class="headerlink" href="#built-in-selectors" title="Permanent link">&para;</a></h2>
 <table>
@@ -2018,6 +2023,10 @@ Every segment from one scenario has the same part. See
 </tr>
 </tbody>
 </table>
+<p>A stop-sign approach starts after the last recorded turn and after any earlier stop line whose
+sign or traffic light addresses the recorded vehicle. Scenarios whose remaining approach is
+shorter than <code>min_approach_m</code> are rejected. <code>max_heading_change_deg</code> sets which heading change
+counts as a turn, default 30 degrees.</p>
 <p>Stop-sign visibility uses the named camera's calibration and recorded ego poses. Set <code>camera</code>,
 <code>max_view_angle_deg</code>, <code>min_pixel_height</code> and <code>min_visible_duration_s</code> for a continuous visible
 interval within the selected approach through the recorded stop. The whole face must project

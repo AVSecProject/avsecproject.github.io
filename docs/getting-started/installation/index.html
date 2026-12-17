@@ -2419,7 +2419,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2488,7 +2488,9 @@ relies on <code>AVSECTESTER_ALPAMAYO_CHECKPOINT</code>, explicitly forward the v
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AVSECTESTER_ALPAMAYO_CHECKPOINT</span><span class="o">=</span>/srv/models/Alpamayo-1.5-10B
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span>AVSECTESTER_ALPAMAYO_CHECKPOINT<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml
 </code></pre></div>
-<p>The path must exist inside the experiment container.
+<p>The path must exist inside the experiment container. The first run also downloads small processor
+files. The <code>nurec-experiment</code> service keeps files that it downloads at run time in
+<code>models/huggingface</code> and <code>models/torch</code>.
 <a href="../../guides/driving-systems/">Driving systems</a> describes model loading.</p>
 <h3 id="yolox-detector-weights">YOLOX detector weights<a class="headerlink" href="#yolox-detector-weights" title="Permanent link">&para;</a></h3>
 <p>The nurec image includes YOLOX. The rule-based driving system uses the COCO YOLOX-m checkpoint:</p>
@@ -2556,7 +2558,7 @@ loading options.</p>
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

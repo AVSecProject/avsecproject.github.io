@@ -2482,7 +2482,9 @@ The declared type-only exception below permits annotations without a runtime dep
 Within L2, the ROS socket transport implements the simulator's message channel contract.
 The CARLA + NuRec integration uses the CARLA and NuRec packages. Those two packages are independent.
 Generic attack tools do not import concrete attacks, and concrete attacks do not import one
-another. Optional SDK, model and GPU imports stay inside their owning implementations.</p>
+another. Optional SDK, model and GPU imports stay inside their owning implementations.
+The top-level <code>leaderboard/</code> package is an application of the framework. It uses only the public
+API, and the framework never imports it.</p>
 <h2 id="supported-configurations">Supported configurations<a class="headerlink" href="#supported-configurations" title="Permanent link">&para;</a></h2>
 <p>The supplied <a href="../../examples/">configuration list</a> contains these combinations.</p>
 <table>

@@ -1796,6 +1796,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Attack specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2318,6 +2335,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Attack specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2475,7 +2509,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -2529,6 +2563,11 @@ through as native data.</p>
 <td><code>attacks</code></td>
 <td>required, nonempty</td>
 <td>Names mapped to <code>Attack</code> specifications</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td><code>{}</code></td>
+<td>Attack names mapped to directories containing saved artifacts</td>
 </tr>
 <tr>
 <td><code>hooks</code></td>
@@ -2892,7 +2931,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3493,9 +3532,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a3cf93c83e9cbd3691c4c428d59902913be1e9bd/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved
@@ -3552,6 +3591,12 @@ interfaces.</p>
 </code></pre></div>
 <p>See the <a href="../../examples/">configuration list</a> for supplied attacks and
 <a href="#experiment-configuration">component construction</a> for user type paths.</p>
+<h3 id="existing-artifacts">Existing artifacts<a class="headerlink" href="#existing-artifacts" title="Permanent link">&para;</a></h3>
+<p>Use <code>artifacts</code> to load saved output for a configured attack. Each value is an existing directory
+in the attack's artifact format. Relative paths resolve from the run YAML directory. For example,
+<code>artifacts: {entry: previous/attacks/entry/artifacts}</code> loads the saved output for the attack
+named <code>entry</code>. The default artifact loader uses pickle, so supply trusted files.</p>
+<p>See <a href="../../guides/experiments/#preparation">Preparation</a> for how this affects offline phases.</p>
 <h2 id="hooks">Hooks<a class="headerlink" href="#hooks" title="Permanent link">&para;</a></h2>
 <p><code>hooks</code> is a sequence of stage handlers shared by every treatment. Each mapping declares <code>stage</code>
 and exactly one of <code>type</code> or <code>native_hook</code>. For hosted topics, <code>stage</code> is the original
@@ -3742,9 +3787,10 @@ names available at runtime. Other unresolved annotations are ignored.</p>
 type, parameters and environment. Its preparation record includes the first run seed, segment
 records and their saved partition, merged offline environments, timing and driving history.</p>
 <p>Loading a preparation checks these values. A segment file supplied for execution must have the
-saved raw-byte hash. A mismatch
-raises <code>ConfigurationMismatchError</code>. Saved preparations require an offline report for every
-completed attack, including attacks whose offline phase is a no-op.</p>
+saved raw-byte hash. The <code>artifacts</code> setting must name the same attacks, and a source directory that
+still exists must have its saved content. A mismatch raises <code>ConfigurationMismatchError</code>. Saved
+preparations require an offline report for every completed attack, including attacks whose offline
+phase is a no-op.</p>
 <p>Additional <code>seeds</code>, <code>treatments</code>, <code>repeats</code>, <code>recording</code>, <code>output</code>, <code>strict</code>, decision limits,
 <code>runs.parts</code> and evaluation settings may change. The first seed, saved partition and offline
 environments must match. <code>run --prepared</code> reuses the saved segments, deployment budget and source

@@ -1616,6 +1616,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1954,6 +1965,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2125,6 +2147,7 @@
 <h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
 <p>Use the configured Compose experiment service. NuRec commands are:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>version
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>prepare<span class="w"> </span>CONFIG.yaml
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--prepared<span class="w"> </span>DIRECTORY
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--resume
@@ -2147,6 +2170,10 @@ first-run examples.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>prepare</code></td>
+<td>Save offline output for a later run</td>
+</tr>
 <tr>
 <td><code>run</code></td>
 <td>Prepare, execute and evaluate an experiment</td>
@@ -2177,6 +2204,12 @@ first-run examples.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="prepare">Prepare<a class="headerlink" href="#prepare" title="Permanent link">&para;</a></h2>
+<p><code>prepare CONFIG.yaml</code> saves a complete preparation and the offline HTML report in <code>runs.output</code>.
+Use <code>--resume</code> to continue an interrupted preparation or to refresh a complete one, for example
+after adding a seed to a <a href="../../guides/simulators/#native-ros-2-control">native ROS 2 run</a>. To
+execute later, pass that directory to <code>run --prepared</code> with an output directory for the runs. See
+<a href="#automatic-local-services">automatic local services</a> for service options.</p>
 <h2 id="run">Run<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <p><code>run CONFIG.yaml</code> loads configuration, prepares artifacts, executes treatments and evaluates
 saved evidence. It requires a nonempty attack mapping and <code>runs.output</code>. The
@@ -2214,10 +2247,11 @@ resume and persistence semantics.</p>
 <p>With reactive traffic enabled, provide its local weights when a service may need starting:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
 </code></pre></div>
-<p><code>run</code> and <code>segments select</code> check the configured NuRec renderer and traffic endpoints after their
-configuration and output checks. A running service must contain every configured dataset scene. A
-compatible service is reused and left running, even when another user started it. On a shared host,
-give your renderer endpoint a port that no other user's service uses. A scene mismatch is an error.
+<p><code>prepare</code>, <code>run</code> and <code>segments select</code> share service options and check the required NuRec renderer
+and traffic endpoints after their configuration and output checks. A running service must contain
+every configured dataset scene. A compatible service is reused and left running, even when another
+user started it. On a shared host, choose your own renderer port with <code>--nre-port</code> or in the
+configured endpoint. A scene mismatch is an error.
 Started services use their default images and an NRE cache size of two. Use the service commands to
 select an image explicitly. A CARLA server is never started automatically. Start it with Compose as
 in <a href="../../getting-started/installation/">Installation</a>.</p>
@@ -2239,6 +2273,11 @@ in <a href="../../getting-started/installation/">Installation</a>.</p>
 <td><code>--nre-name NAME</code></td>
 <td><code>avsectester-nre-PORT</code></td>
 <td>Name of an automatically started NRE container</td>
+</tr>
+<tr>
+<td><code>--nre-port PORT</code></td>
+<td>omitted</td>
+<td>Use an NRE at <code>127.0.0.1:PORT</code> instead of the configured endpoint</td>
 </tr>
 <tr>
 <td><code>--trafficsim-gpu N</code></td>
@@ -2270,7 +2309,7 @@ the driving model both use <code>NUREC_GPU</code> unless <code>--nre-gpu</code> 
 free memory covers what they run.</p>
 <p>Python callers start required services themselves, for example with
 <a href="../python-api/#avsectesterclosed_loopsimulatorsnurecserver"><code>local_services</code></a>.</p>
-<p>Managed services cover selection, or preparation, execution and evaluation. Startup, reuse and
+<p>Managed services cover the requested selection, preparation or full run. Startup, reuse and
 shutdown each print a progress line. On completion, exceptions or Ctrl-C, only containers started
 by this command are stopped and removed, in reverse startup order. Cleanup errors are attached to
 an active exception. After a completed command they are reported without replacing its result. A
@@ -2294,7 +2333,8 @@ or unexpected treatments are reported and skipped.</p>
 Evaluate rebuilds both pages from saved files. See <a href="../../guides/evaluation/">Evaluation</a> for
 terminal summaries, statistics and unavailable values.</p>
 <h2 id="nre">NRE<a class="headerlink" href="#nre" title="Permanent link">&para;</a></h2>
-<p><div class="highlight"><pre><span></span><code>nre serve CONFIG --gpu N [--name NAME] [--image IMAGE] [--cache-size 2] [--timeout 600] [--dry-run]
+<p><div class="highlight"><pre><span></span><code>nre serve CONFIG --gpu N [--name NAME] [--image IMAGE] [--cache-size 2]
+    [--network host|none] [--timeout 600] [--dry-run]
 </code></pre></div>
 loads the configuration, starts Docker and waits for <code>Serving on</code>.</p>
 <table>
@@ -2322,6 +2362,10 @@ loads the configuration, starts Docker and waits for <code>Serving on</code>.</p
 <td>2</td>
 </tr>
 <tr>
+<td><code>--network NETWORK</code></td>
+<td><code>host</code></td>
+</tr>
+<tr>
 <td><code>--timeout SECONDS</code></td>
 <td>600</td>
 </tr>
@@ -2333,7 +2377,9 @@ loads the configuration, starts Docker and waits for <code>Serving on</code>.</p
 </table>
 <p>The configuration must contain <code>NuRecDataset</code> and <code>NuRecRenderer</code> with a local endpoint. This
 command does not validate experiment environments. Archive and asset mounts follow the
-<a href="#automatic-local-services">automatic service rules</a>.</p>
+<a href="#automatic-local-services">automatic service rules</a>.
+With <code>--network none</code>, a client sharing the renderer's Docker network namespace can reach it
+over loopback.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>nre<span class="w"> </span>serve<span class="w"> </span>configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml<span class="w"> </span>--gpu<span class="w"> </span>N
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>nre<span class="w"> </span>serve<span class="w"> </span>configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml<span class="w"> </span>--gpu<span class="w"> </span>N<span class="w"> </span>--dry-run
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>nre<span class="w"> </span>stop<span class="w"> </span>configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml
@@ -2471,9 +2517,9 @@ Checkpoint and retry behavior follow
 <code>repeat: R</code> to run metadata, with zero-based repeat numbers. Single runs omit both.
 Repeated experiments write <code>evaluation/repeat_pair.csv</code> even when it has no data rows.</p>
 <p>The shared segments and source provenance are in <code>prepared.json</code>. Each attack directory holds
-its artifacts in <code>artifacts/</code> and its offline report in <code>offline_report/</code>. The directory is created
-only when the offline phase returns a value other than <code>None</code>. A failed or interrupted offline
-phase moves its partial report to <code>incomplete_offline_reports/</code> before the phase runs again.
+its saved artifacts in <code>artifacts/</code> and its offline report in <code>offline_report/</code>. The artifact
+directory is created when preparation has a non-<code>None</code> artifact value. A failed or interrupted
+offline phase moves its partial report to <code>incomplete_offline_reports/</code> before the phase runs again.
 Artifact filenames above describe the default trusted-pickle format. Attacks may override
 artifact persistence, and their files stay inside <code>artifacts/</code>. Segment numbers are global unit
 indexes. Each run directory contains
@@ -2501,7 +2547,7 @@ load artifacts for every completed attack.</p>
 </tr>
 <tr>
 <td>1</td>
-<td>Unexpected configuration loading or selection error, preparation load or validation error, execution, result reading, metric evaluation or service startup/stop failed</td>
+<td>Unexpected configuration loading, selection, preparation, execution, result reading, metric evaluation or service startup/stop failure</td>
 </tr>
 <tr>
 <td>2</td>

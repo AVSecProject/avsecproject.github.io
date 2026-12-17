@@ -1171,6 +1171,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#deployment-texture-similarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment texture similarity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reports-and-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1915,6 +1926,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#deployment-texture-similarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment texture similarity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reports-and-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2106,11 +2128,13 @@ the supplied detections and reports TP, FP, FN, precision, recall and F1.</p>
 saved map and assumes the run starts before it. It uses the initial physical state and each
 decision's physical result. Distances to the line are horizontal and positive before the first
 crossing, then negative. Crossing speed is interpolated between adjacent samples. The post-line
-<code>min_vehicle_distance_after_line</code> considers only objects with <code>category == "vehicle"</code>.
+<code>min_vehicle_distance_after_line</code> considers only objects with <code>category == "vehicle"</code>.</p>
+<p>A stop is a sample below <code>stop_speed</code> at most <code>stop_distance_m</code> before the line, default 15 m.
+An ego that stands still farther away, for example behind traffic, has not stopped for this sign.
 Three distances distinguish stopping and physical braking:</p>
 <ul>
-<li><code>distance_to_line_at_stop</code> uses the first sample below <code>stop_speed</code>, also used by
-  <code>time_to_stop</code>. It is unavailable if the ego never stops.</li>
+<li><code>distance_to_line_at_stop</code> uses the first stop, also used by <code>time_to_stop</code>. It is unavailable
+  without a stop.</li>
 <li><code>distance_to_line_at_min_speed</code> uses the first minimum-speed sample before crossing, or the
   whole run when no crossing occurs.</li>
 <li><code>distance_to_line_at_brake_onset</code> uses the start of the first adjacent-sample interval whose
@@ -2124,6 +2148,14 @@ measurements. <code>Metric.describe</code> supplies field definitions to the rep
 parameter constraints.</p>
 <p><code>ReasoningPhraseRate</code> reads native component attributes or mapping fields. Its rate uses all
 decisions as the denominator and is unavailable if any decision lacks text.</p>
+<h2 id="deployment-texture-similarity">Deployment texture similarity<a class="headerlink" href="#deployment-texture-similarity" title="Permanent link">&para;</a></h2>
+<p><code>PatchStealthiness</code> compares the stop-sign replica texture recorded in the run log at setup with
+the canonical sign face. It reports <code>ssim</code> and AlexNet <code>lpips</code> on RGB images composited over the
+same solid gray background. <code>changed_area_fraction</code> counts pixels with changed RGB color as a
+fraction of the canonical face's fully opaque pixels. A run with no texture record has
+unavailable values. The metric uses the <code>image-similarity</code> optional dependency group. LPIPS
+downloads its AlexNet weights when they are absent from the Torch cache.</p>
+<p>See the <a href="../../examples/stop-sign-patch/#custom-metric-example">stop-sign example</a> for configuration.</p>
 <h2 id="reports-and-statistics">Reports and statistics<a class="headerlink" href="#reports-and-statistics" title="Permanent link">&para;</a></h2>
 <p>Boolean values display as <code>yes</code> or <code>no</code>, floats with four decimal places, and unavailable or
 nonfinite values as an em dash (—). Numeric summaries show <code>mean ± std</code> with the population

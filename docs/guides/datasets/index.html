@@ -2079,6 +2079,9 @@ height in meters. An unknown extent is None, distinct from known zero dimensions
 operations accept unknown extent. Attached placement and cuboid occlusion require known
 dimensions. See <a href="../../reference/python-api/#avsectesterdata_types">record constraints</a>.</p>
 <p>Map records are shared as read-only data. Start payloads are independent copies.</p>
+<p><code>Dataset.ecef_from_world</code> returns a scenario's position on Earth, or <code>Unavailable</code> with a reason.
+Selection uses it to <a href="../segments/#partition-by-scenario">keep scenarios at one place together</a>.
+<code>NuRecDataset</code> reads the position from the archive. The base implementation provides none.</p>
 <h2 id="carla-recipes">CARLA recipes<a class="headerlink" href="#carla-recipes" title="Permanent link">&para;</a></h2>
 <p><code>CarlaDataset</code> holds named <code>CarlaRecipe</code> records. Each recipe supplies actor spawns and motion.
 <code>PrescribedMotion</code> accepts constant control, per-decision controls or an <code>ActorState</code> trajectory

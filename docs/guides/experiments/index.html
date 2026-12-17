@@ -2102,7 +2102,7 @@
 </blockquote>
 <h2 id="prepare-and-execute-attacks">Prepare and execute attacks<a class="headerlink" href="#prepare-and-execute-attacks" title="Permanent link">&para;</a></h2>
 <p><code>Experiment</code> accepts a typed configuration, mapping or YAML path. <code>prepare</code> checks the supplied
-segments and runs each configured attack's offline phase. <code>execute</code> runs the treatment groups.
+segments and obtains the configured attacks' artifacts. <code>execute</code> runs the treatment groups.
 The module-level <code>evaluate</code> function measures the recorded evidence. <code>PreparedExperiment</code> contains
 the segments, artifacts, offline reports, deployment plan and prepared initializations.</p>
 <p>This complete example uses the repository's memory components and a temporary output directory.
@@ -2144,6 +2144,9 @@ frame positions and reason. See <a href="../attacks/#online-phase">deployment ti
 <code>train</code> and <code>validation</code> parts separately, and execution defaults to <code>test</code>. Without a split,
 offline phases and execution use all segments. See <a href="../segments/">Segments</a> and
 <a href="../../reference/configuration/#run-settings"><code>runs.parts</code></a>.</p>
+<p>For each attack in <a href="../../reference/configuration/#existing-artifacts"><code>artifacts</code></a>, preparation
+loads the supplied files through the attack's <code>load_artifacts</code> and records their source in the
+offline report. The remaining attacks run their offline phases.</p>
 <p>For <a href="../simulators/#native-ros-2-control">native ROS 2 runs</a>, preparation also saves a clean
 origin reference for each selected scenario and execution seed. Execution reads these
 references without replaying the recipe. Resume preparation with the external controller stopped
@@ -2154,8 +2157,8 @@ to refresh references after changing a recipe or adding execution seeds.</p>
 <code>load_configuration</code> checks the segment file's format without accessing dataset contents.
 <code>Experiment.validate_configuration</code> checks component settings, segment types and target
 requirements with the dataset unopened. <code>Experiment.validate</code> also checks the dataset, deployment
-budget and simulator startup requirements without constructing a runtime or connecting to a
-service. Resume checks the compatibility of saved inputs, including the segment file's hash.
+budget, simulator startup requirements and pending artifact directories without constructing a
+runtime or connecting to a service. Resume checks saved inputs, including the segment file's hash.
 <a href="../../reference/cli/#exit-codes">CLI exit codes</a> distinguish input failures from
 execution failures.</p>
 <h2 id="treatments-and-common-origins">Treatments and common origins<a class="headerlink" href="#treatments-and-common-origins" title="Permanent link">&para;</a></h2>
@@ -2190,10 +2193,12 @@ payloads from observations.</p>
 phase saves its artifacts and report before its name is marked complete. The complete prepared
 manifest is written after every configured attack has finished.</p>
 <p><code>PreparedExperiment.save</code> and <code>PreparedExperiment.load</code> persist and restore artifacts, segments
-and reports. Loading requires an explicit compatible configuration. Only load trusted
-preparation files. Artifact encoding is controlled by the attack. See
+and reports. Checkpoints save their own copy of imported artifacts using the attack's format, so a
+saved preparation no longer needs the source directory. Loading requires an explicit compatible
+configuration and trusted preparation files. See
 <a href="../../reference/configuration/#saved-preparation-compatibility">compatibility rules</a> and
 <a href="../../reference/python-api/#avsectesterexperimentmodels">the preparation API</a>.</p>
+<p><a href="../../reference/cli/#prepare"><code>prepare CONFIG</code></a> runs the same phase from the command line.</p>
 <h2 id="resume-interrupted-work">Resume interrupted work<a class="headerlink" href="#resume-interrupted-work" title="Permanent link">&para;</a></h2>
 <p>Prepare with <code>resume=True</code> to reuse completed offline phases. Execute with
 <code>resume=True</code> to retain runs whose manifest reports completion and matches the expected
