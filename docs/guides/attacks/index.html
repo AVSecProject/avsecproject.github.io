@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1315,6 +1485,8 @@
       
         
       
+        
+      
     
     
     
@@ -1580,6 +1752,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -2077,7 +2277,7 @@ path:</p>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
@@ -2127,6 +2327,10 @@ the attack and <code>artifacts</code> contains the candidate's prepared paramete
 </code></pre></div>
 <p>Set <code>terminate_when</code> to a predicate on each recorded <code>StepRecord</code> to finish a candidate early
 while retaining its recorded steps and normal attack cleanup.</p>
+<p><code>session.first_decision(segment, frame, sensor_ids, environment=..., attack=..., artifacts=...)</code>
+rolls out from <code>frame</code> to the segment's stop and ends after the first decision. It returns the
+model-visible observation with the recorded camera history of <code>sensor_ids</code> and the driving
+system's component log. White-box attacks use it to build scorer targets from that decision.</p>
 <p>Use <code>context.segments</code> for training and <code>context.validation_segments</code> for validation. See
 <a href="../segments/">Segments</a> for assigning parts and configuring execution membership.</p>
 <p>Use <a href="../optimization/">Optimization tools</a> to sample inputs, score candidates and collect

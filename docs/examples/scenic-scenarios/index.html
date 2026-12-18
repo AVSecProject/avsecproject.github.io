@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1160,6 +1330,8 @@
       
         
       
+        
+      
     
     
     
@@ -1558,6 +1730,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -2017,7 +2217,7 @@ systems do not respond to stop signs, so there is no supplied CARLA stop-sign ev
 Use <code>scenarios/carla/town10hd_camera_recipe.yaml</code> to generate recipes with an explicit front
 camera mount for geometry-based selection.</p>
 <h2 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h2>
-<p>Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/runs/carla_scenic.yaml">run configuration</a> beside the supplied file so
+<p>Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/runs/carla_scenic.yaml">run configuration</a> beside the supplied file so
 its relative component references stay valid.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_scenic.yaml<span class="w"> </span>configs/runs/my_carla_scenic.yaml
 </code></pre></div>

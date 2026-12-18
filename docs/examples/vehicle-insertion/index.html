@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1160,6 +1330,8 @@
       
         
       
+        
+      
     
     
     
@@ -1519,6 +1691,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -1945,7 +2145,7 @@ origin, with the wheels resting on z = 0. The file already contains face colors,
 <p>The supplied <code>real_car.ply</code> is a white low-polygon body without wheels.
 <code>real_car_painted.ply</code> scales it to 4.2 m × 1.9 m × 1.6 m and adds body paint, dark window
 panes, lights, a plate and four wheels, with simple shading baked into its colors.
-<a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
+<a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
 <code>real_car.ply</code>. Both are illustrative assets. Replace the asset specification to use another
 model. The attack has no default model.</p>
 <h2 id="selection-and-placement">Selection and placement<a class="headerlink" href="#selection-and-placement" title="Permanent link">&para;</a></h2>

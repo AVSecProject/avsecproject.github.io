@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1158,6 +1328,8 @@
       
         
       
+        
+      
     
     
     
@@ -1423,6 +1595,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -2175,6 +2375,7 @@ avsec<span class="w"> </span>run<span class="w"> </span>CONFIG<span class="w"> <
 avsec<span class="w"> </span>evaluate<span class="w"> </span>CONFIG<span class="w">             </span><span class="c1"># recompute metrics from a finished run</span>
 avsec<span class="w"> </span>visualize<span class="w"> </span>CONFIG<span class="w">            </span><span class="c1"># render a finished run to GIFs + filmstrips</span>
 avsec<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>SELECTION<span class="w"> </span>--output<span class="w"> </span>SEGMENTS<span class="w">   </span><span class="c1"># select scenario windows (run once)</span>
+avsec<span class="w"> </span>prep<span class="w"> </span>openpilot<span class="w">             </span><span class="c1"># prepare local openpilot model files</span>
 </code></pre></div>
 <p><code>CONFIG</code> is a file under <code>configs/runs/</code>. Give its name, for example
 <code>nurec_stop_sign_patch_alpamayo_2601</code>, or a path. Options may come before or after it.
@@ -2241,7 +2442,12 @@ It does not start services or load model weights.</p>
 <p>Set <code>AVSECTESTER_LOG_LEVEL</code> to a Python logging level such as <code>DEBUG</code> or <code>WARNING</code> to control
 framework progress messages. The default is <code>INFO</code>.</p>
 <p><code>avsec visualize CONFIG</code> reads saved run records and writes a GIF and filmstrip for each completed
-run with camera frames under <code>runs.output/run_animations/&lt;treatment&gt;/</code>.</p>
+run with camera frames under <code>runs.output/run_animations/&lt;treatment&gt;/</code>. Frames show the planned
+trajectory when the driving system produces one, and lane lines when it records them.</p>
+<p><code>avsec prep openpilot</code> extracts shipped ONNX models from the pinned local openpilot image and
+converts them to TorchScript. Pass <code>--python</code> to select a Python environment with <code>torch</code>, <code>onnx</code>,
+<code>onnx2torch</code> and <code>onnxruntime</code>. It writes files and hashes under <code>models/openpilot</code> by default.
+See <a href="../../getting-started/installation/#openpilot-models">Openpilot models</a>.</p>
 <h2 id="prepare">Prepare<a class="headerlink" href="#prepare" title="Permanent link">&para;</a></h2>
 <p><code>prepare CONFIG.yaml</code> saves a complete preparation and the offline HTML report in <code>runs.output</code>.
 Use <code>--resume</code> to continue an interrupted preparation or to refresh a complete one, for example

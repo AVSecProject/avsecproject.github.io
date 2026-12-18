@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1249,6 +1419,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#openpilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Openpilot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hosted-autoware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1375,6 +1556,8 @@
       
         
           
+        
+      
         
       
         
@@ -1658,6 +1841,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -2116,6 +2327,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#openpilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Openpilot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hosted-autoware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2278,7 +2500,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied modular stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2411,6 +2633,10 @@ from the configured <code>camera_id</code> or the stack default, and <code>decis
 <td><code>alpamayo_driving_adapter</code></td>
 <td>Policy prediction and <code>alpamayo.reasoning_logits</code> scoring from delivered context</td>
 </tr>
+<tr>
+<td><code>openpilot_driving_adapter</code></td>
+<td>Planned path scoring through <code>openpilot.plan_positions</code></td>
+</tr>
 </tbody>
 </table>
 <p>The Alpamayo binding uses the stack's option-dependent acquisition-history declaration,
@@ -2425,6 +2651,25 @@ Image and target batch lengths must agree.</p>
 <p>Scorers also declare objective direction, camera and decision threshold where applicable. A
 white-box attack can use the same detector as the driving system through its scorer binding.
 See <a href="../optimization/">Optimization</a>.</p>
+<h2 id="openpilot">Openpilot<a class="headerlink" href="#openpilot" title="Permanent link">&para;</a></h2>
+<p><code>OpenpilotAVStack</code> uses <a href="https://github.com/commaai/openpilot">openpilot</a> vision and policy
+models in the NuRec closed loop. The victim follows openpilot's lateral plan at a fixed cruise
+speed. This is the victim definition for the supplied example. <code>cruise_speed_mps</code> sets the
+speed. Without it the stack keeps the ego speed at reset with a floor of 1 m/s, or 15 m/s when
+that speed is zero or unknown.</p>
+<p>The stack maps calibrated NuRec camera images into openpilot's road and wide camera views.
+The virtual cameras face forward and remain level. Their installation height and hardware can
+still differ from a comma device.</p>
+<p>The stack decides every 0.1 seconds. As in openpilot, each decision pairs the current image
+with the image from 0.2 seconds earlier. The policy also receives the features of the 24
+earlier image pairs, 0.2 seconds apart and counted back from the decision time. Recorded
+history fills this context before the first decision.</p>
+<p>Bind <code>openpilot_driving_adapter</code> to expose the differentiable <code>openpilot.plan_positions</code> scorer.
+It returns the planned path positions for a clean decision with edited context images.
+The attack defines its own loss from those positions. Model files are selected by <code>models_dir</code>
+or <code>AVSECTESTER_OPENPILOT_MODELS</code>. Prepare them with
+<a href="../../getting-started/installation/#openpilot-models"><code>avsec prep openpilot</code></a>.
+See the <a href="../../examples/openpilot-lane-patch/">openpilot lane patch example</a>.</p>
 <h2 id="hosted-autoware">Hosted Autoware<a class="headerlink" href="#hosted-autoware" title="Permanent link">&para;</a></h2>
 <p><code>ExternalAVStack</code> lets CARLA accept commands from a process outside the framework.
 <code>AutowareDrivingSystem</code> hosts that process for each closed-loop run. Configure it under

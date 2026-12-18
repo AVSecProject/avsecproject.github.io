@@ -264,17 +264,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../../leaderboard/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
+          
   
   
     
   
   Leaderboard
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -508,9 +511,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../leaderboard/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../leaderboard/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -524,7 +558,143 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General rules
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop sign patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/car-camouflage-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car camouflage removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical object trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1160,6 +1330,8 @@
       
         
       
+        
+      
     
     
     
@@ -1552,6 +1724,34 @@
     
   
     Speed-feedback attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openpilot-lane-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Openpilot lane-patch attack
   
 
     
@@ -2003,7 +2203,7 @@ mounts include <code>/dds/fastdds_profile.xml</code> and the <code>autoware_demo
 Autoware</a> in Installation. This configuration
 uses <code>Town10HD_Opt</code> only, so it does not need the AdditionalMaps package.</p>
 <h2 id="run-the-supplied-comparison">Run the supplied comparison<a class="headerlink" href="#run-the-supplied-comparison" title="Permanent link">&para;</a></h2>
-<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
+<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_autoware.yaml<span class="w"> </span>configs/runs/my_autoware.yaml
 </code></pre></div>
 <p>Set the host GPU, ROS domain and model data path in the referenced simulator component file
@@ -2134,22 +2334,22 @@ Modification is available for the <a href="../../guides/simulators/#hosted-ros-t
 Forwarding adds latency, so compare treatments with the same forwarding settings.</p>
 <h2 id="add-radar">Add radar<a class="headerlink" href="#add-radar" title="Permanent link">&para;</a></h2>
 <p>Build the <a href="../../getting-started/installation/#hosted-autoware">derived Autoware image</a>.
-Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
+Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
 within <code>configs/runs/</code> so its component paths resolve.
-In the <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
+In the <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
 host paths, GPU and ROS domain under <code>options.external_driving_system.options</code>. Replace <code>UID</code>
 in its <code>image</code> tag with the user ID used to build the image. The same component selects
 the <code>avsectester_sensor_kit</code> sensor model and <code>lidar_radar_fusion</code> perception mode.
 Check a reduced copy and run the full copy as in
 <a href="#run-the-supplied-comparison">Run the supplied comparison</a>.</p>
-<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
 <code>radar_front_center</code> under <code>ego.ros_rig</code>. Its blueprint attributes set range, field of view,
 points per second and the capture interval. Point your run copy at any component copies you edit.
 Autoware takes the radar transform from <code>radar_front_center_link</code> in the kit's
-<a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
+<a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
 so the mounting pose in the configuration must equal it. To move the radar, change both and
 rebuild the image. Clustering thresholds, the minimum target size and track covariances are in
-the <a href="https://github.com/AVSecProject/AVSecTester/blob/b8bb662916e0cf0e6c4cbac4fb93f6b65a1225bf/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
+the <a href="https://github.com/AVSecProject/AVSecTester/blob/9638b63d900f291c25d6616cb5118b67d78e240a/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
 Rebuild the image after changing them.</p>
 <p>Engagement waits for both the raw LiDAR topic and <code>/sensing/radar/detected_objects</code>.
 An empty detection array also establishes radar readiness. The default AWSIM kit waits for

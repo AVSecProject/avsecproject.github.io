@@ -9,6 +9,22 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://avsecproject.github.io/leaderboard/car-camouflage-removal/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/leaderboard/physical-object-trajectory-attack/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/leaderboard/rules/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/leaderboard/stop-sign-patch-attack/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://avsecproject.github.io/docs/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -30,6 +46,10 @@
     </url>
     <url>
          <loc>https://avsecproject.github.io/docs/examples/image-insertion/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/docs/examples/openpilot-lane-patch/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
