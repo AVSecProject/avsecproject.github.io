@@ -2247,14 +2247,17 @@ resume and persistence semantics.</p>
 <p>With reactive traffic enabled, provide its local weights when a service may need starting:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
 </code></pre></div>
-<p><code>prepare</code>, <code>run</code> and <code>segments select</code> share service options and check the required NuRec renderer
-and traffic endpoints after their configuration and output checks. A running service must contain
-every configured dataset scene. A compatible service is reused and left running, even when another
-user started it. On a shared host, choose your own renderer port with <code>--nre-port</code> or in the
-configured endpoint. A scene mismatch is an error.
-Started services use their default images and an NRE cache size of two. Use the service commands to
-select an image explicitly. A CARLA server is never started automatically. Start it with Compose as
-in <a href="../../getting-started/installation/">Installation</a>.</p>
+<p><code>prepare</code>, <code>run</code> and <code>segments select</code> share service options. When the operation needs
+simulator services, they check the configured endpoints after validating configuration and
+outputs. A running NuRec renderer or traffic service must contain every configured dataset
+scene. A running diffusion harmonizer must serve the checkpoint named by <code>checkpoint_sha256</code>.
+Compatible services are reused and left running. On a shared host, choose your own renderer and
+harmonizer ports. A scene or checkpoint mismatch is an error.</p>
+<p>Started services use their default images and an NRE cache size of two. A configured
+<code>DiffusionHarmonizer</code> uses the NRE image and requires a
+<a href="../../getting-started/installation/#diffusion-harmonizer">local checkpoint</a>
+when starting a service. Start CARLA separately as described in
+<a href="../../getting-started/installation/">Installation</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2295,6 +2298,21 @@ in <a href="../../getting-started/installation/">Installation</a>.</p>
 <td>Name of an automatically started traffic container</td>
 </tr>
 <tr>
+<td><code>--harmonizer-gpu N</code></td>
+<td><code>AVSECTESTER_HOST_GPU</code></td>
+<td>GPU for an automatically started diffusion harmonizer</td>
+</tr>
+<tr>
+<td><code>--harmonizer-port PORT</code></td>
+<td>omitted</td>
+<td>Use <code>127.0.0.1:PORT</code> for the configured <code>DiffusionHarmonizer</code></td>
+</tr>
+<tr>
+<td><code>--harmonizer-checkpoint PATH</code></td>
+<td><code>models/harmonizer/harmonizer_nontemporal.pt</code></td>
+<td>Host checkpoint path for an automatically started harmonizer</td>
+</tr>
+<tr>
 <td><code>--service-timeout SECONDS</code></td>
 <td><code>600</code></td>
 <td>Positive service startup timeout</td>
@@ -2306,9 +2324,11 @@ GPU selection uses the explicit service option or <code>AVSECTESTER_HOST_GPU</co
 service sets from <code>NUREC_GPU</code>. The value must be one nonnegative host GPU index. This selects the
 physical device independently of the model's YAML <code>device</code> option. An automatically started NRE and
 the driving model both use <code>NUREC_GPU</code> unless <code>--nre-gpu</code> selects another GPU, so choose GPUs whose
-free memory covers what they run.</p>
+free memory covers what they run. The harmonizer uses its configured endpoint
+unless <code>--harmonizer-port</code> overrides it. This option requires <code>DiffusionHarmonizer</code>. In the
+CARLA Compose service, pass <code>--harmonizer-gpu</code> to start the harmonizer.</p>
 <p>Python callers start required services themselves, for example with
-<a href="../python-api/#avsectesterclosed_loopsimulatorsnurecserver"><code>local_services</code></a>.</p>
+<a href="../python-api/#avsectesterclosed_looplocal_services"><code>local_services</code></a>.</p>
 <p>Managed services cover the requested selection, preparation or full run. Startup, reuse and
 shutdown each print a progress line. On completion, exceptions or Ctrl-C, only containers started
 by this command are stopped and removed, in reverse startup order. Cleanup errors are attached to

@@ -2077,7 +2077,7 @@ path:</p>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
@@ -2265,8 +2265,13 @@ removal with the run's resources. This example needs no simulator server or mode
     <span class="k">return</span> <span class="p">[</span><span class="n">MoveObject</span><span class="p">(</span><span class="s2">"demo_stop_sign"</span><span class="p">,</span> <span class="n">target</span><span class="p">)]</span>
 </code></pre></div>
 <p><code>ObjectAsset</code> uses a bottom-center local origin. Convert a map feature's reference point before
-placing the asset. <code>InsertObject</code> also accepts a <code>MeshAsset</code> for NuRec scene insertion.
-See <a href="../simulators/#inserted-world-objects">inserted world objects</a> for supported insertion modes.
+placing the asset. <code>InsertObject</code> also accepts a <code>MeshAsset</code> for NuRec scene insertion.</p>
+<p>For an attack that changes a surface texture, provide the unmodified <code>nominal_texture</code> and
+declare the texels the attack may change with <code>editable_mask</code>. If the mask is omitted, a
+surface with a nominal texture is fully editable. A surface without a nominal texture is
+fixed. <a href="../simulators/#image-harmonization">Image harmonization</a> uses this declaration to
+composite the editable texels after the frame harmonizer runs.</p>
+<p>See <a href="../simulators/#inserted-world-objects">inserted world objects</a> for supported insertion modes.
 Geometry records and asset constraints are in the
 <a href="../../reference/python-api/">Python API</a>. This example derives a sign placement from a
 semantic map:</p>

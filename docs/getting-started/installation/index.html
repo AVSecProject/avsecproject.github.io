@@ -855,6 +855,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Optional assets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pctnet-harmonization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCTNet harmonization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diffusion-harmonizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion harmonizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sam-person-cutouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAM person cutouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2157,6 +2196,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Optional assets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pctnet-harmonization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCTNet harmonization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diffusion-harmonizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion harmonizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sam-person-cutouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAM person cutouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2419,7 +2497,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2540,6 +2618,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span>
 </code></pre></div>
 <p>See <a href="../../guides/simulators/#reactive-traffic">Reactive traffic</a> for configuration and behavior.</p>
 <h2 id="optional-assets">Optional assets<a class="headerlink" href="#optional-assets" title="Permanent link">&para;</a></h2>
+<h3 id="pctnet-harmonization">PCTNet harmonization<a class="headerlink" href="#pctnet-harmonization" title="Permanent link">&para;</a></h3>
 <p>PCTNet harmonization requires <code>third_party/libcom</code>, <code>einops</code> and <code>huggingface-hub</code>. Only the
 <code>nurec-experiment</code> image includes the latter two dependencies. Initialize libcom with the same HTTPS
 rewrite used for the other submodules:</p>
@@ -2550,6 +2629,24 @@ rewrite used for the other submodules:</p>
 possible. Without a local checkpoint, the harmonizer downloads weights on first use. See the
 <a href="../../reference/python-api/#avsectesterrenderingharmonizers">harmonizer API</a> for
 loading options.</p>
+<h3 id="diffusion-harmonizer">Diffusion harmonizer<a class="headerlink" href="#diffusion-harmonizer" title="Permanent link">&para;</a></h3>
+<p>The service uses the NRE image. Log in and pull it as shown in
+<a href="#nurec-environment">NuRec environment</a>. The checkpoint is distributed under the NVIDIA Open
+Model License. Download and verify it in <code>models/harmonizer/</code>. See the
+<a href="https://huggingface.co/nvidia/Harmonizer">NVIDIA Harmonizer model card</a> for checkpoint details.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>models/harmonizer
+<span class="nv">harmonizer_revision</span><span class="o">=</span>20ca33d4612b1e98e0526b3a7ee604af5b289f58
+curl<span class="w"> </span>-fL<span class="w"> </span>--output<span class="w"> </span>models/harmonizer/harmonizer_nontemporal.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://huggingface.co/nvidia/Harmonizer/resolve/</span><span class="nv">$harmonizer_revision</span><span class="s2">/harmonizer_nontemporal.pt"</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s  %s\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ece8e2daa914e8c2a027a2da94e0eb2064491d5b3fd8514009fae9a442e06e90<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>models/harmonizer/harmonizer_nontemporal.pt<span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>-c
+</code></pre></div>
+<p>The CLI starts the service when a simulator configures <code>DiffusionHarmonizer</code>. The service uses
+the NRE image at a fixed digest and starts only when the checkpoint matches the harmonizer's
+<code>checkpoint_sha256</code>, which defaults to this download. See
+<a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for configuration.</p>
+<h3 id="sam-person-cutouts">SAM person cutouts<a class="headerlink" href="#sam-person-cutouts" title="Permanent link">&para;</a></h3>
 <p>SAM person-cutout preparation accepts a model ID or local model/processor directory. Run it in
 <code>nurec-experiment</code>:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>python<span class="w"> </span>nurec-experiment<span class="w"> </span><span class="se">\</span>
@@ -2558,7 +2655,7 @@ loading options.</p>
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

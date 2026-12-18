@@ -2256,10 +2256,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopharmonizer_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.harmonizer_service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterclosed_loophooks" class="md-nav__link">
     <span class="md-ellipsis">
       
         avsectester.closed_loop.hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avsectesterclosed_looplocal_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.local_services
       
     </span>
   </a>
@@ -4144,10 +4166,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopharmonizer_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.harmonizer_service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterclosed_loophooks" class="md-nav__link">
     <span class="md-ellipsis">
       
         avsectester.closed_loop.hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avsectesterclosed_looplocal_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.local_services
       
     </span>
   </a>
@@ -5546,7 +5590,15 @@
 </tr>
 <tr>
 <td>L2</td>
+<td><a href="#avsectesterclosed_loopharmonizer_service"><code>avsectester.closed_loop.harmonizer_service</code></a></td>
+</tr>
+<tr>
+<td>L2</td>
 <td><a href="#avsectesterclosed_loophooks"><code>avsectester.closed_loop.hooks</code></a></td>
+</tr>
+<tr>
+<td>L2</td>
+<td><a href="#avsectesterclosed_looplocal_services"><code>avsectester.closed_loop.local_services</code></a></td>
 </tr>
 <tr>
 <td>L2</td>
@@ -7292,6 +7344,10 @@ unsupported unavailable-layer key or empty reason.</p>
 <td><a href="#avsectesterrenderingharmonizers">ClassicHarmonizer</a></td>
 </tr>
 <tr>
+<td><code>DiffusionHarmonizer</code></td>
+<td><a href="#avsectesterrenderingharmonizers">DiffusionHarmonizer</a></td>
+</tr>
+<tr>
 <td><code>ExposureHarmonizer</code></td>
 <td><a href="#avsectesterrenderingharmonizers">ExposureHarmonizer</a></td>
 </tr>
@@ -7302,6 +7358,10 @@ unsupported unavailable-layer key or empty reason.</p>
 <tr>
 <td><code>PCTNetHarmonizer</code></td>
 <td><a href="#avsectesterrenderingharmonizers">PCTNetHarmonizer</a></td>
+</tr>
+<tr>
+<td><code>validated_harmonizer</code></td>
+<td><a href="#avsectesterrenderingharmonizers">validated_harmonizer</a></td>
 </tr>
 <tr>
 <td><code>render_surfaces</code></td>
@@ -7386,8 +7446,20 @@ visible-region blending.</p>
 <td>Texture-independent geometry and composition for one camera image.</td>
 </tr>
 <tr>
+<td><code>CompositePlan.editable_mask: np.ndarray</code></td>
+<td>Projected editable texels in an overlay, or an empty mask on an ordinary plan.</td>
+</tr>
+<tr>
+<td><code>CompositePlan.editable_overlay(nominal: np.ndarray) -&gt; CompositePlan</code></td>
+<td>Reuse geometry to place only editable texels over a processed frame.</td>
+</tr>
+<tr>
 <td><code>CompositePlan.composite(image: torch.Tensor, textures: Mapping[tuple[str, int], torch.Tensor] | None = None) -&gt; torch.Tensor</code></td>
 <td>Blend surfaces and differentiable harmonizers over a (3, H, W) image in [0, 1].</td>
+</tr>
+<tr>
+<td><code>CompositePlan.nominal_composite(image: np.ndarray) -&gt; np.ndarray</code></td>
+<td>Blend available nominal textures over uint8 RGB without applying harmonizers.</td>
 </tr>
 <tr>
 <td><code>CompositePlan.apply(image: np.ndarray) -&gt; CompositeResult</code></td>
@@ -7398,7 +7470,7 @@ visible-region blending.</p>
 <td>How placed objects were composed into one capture: the image beneath them and the plan.</td>
 </tr>
 <tr>
-<td><code>plan_composite(camera: Camera, cam_from_world: np.ndarray, objects: Sequence[PlacedObject], *, scene_depth: np.ndarray | None = None, occluders: Mapping[str, ActorState] | None = None, occlusion_tolerance_m: float = 0.1, scene_visibility: np.ndarray | None = None) -&gt; CompositePlan</code></td>
+<td><code>plan_composite(camera: Camera, cam_from_world: np.ndarray, objects: Sequence[PlacedObject], *, scene_depth: np.ndarray | None = None, occluders: Mapping[str, ActorState] | None = None, occlusion_tolerance_m: float = 0.1, scene_visibility: np.ndarray | Mapping[str, np.ndarray] | None = None) -&gt; CompositePlan</code></td>
 <td>Plan the nearest object surfaces and their unoccluded pixels in one camera.</td>
 </tr>
 <tr>
@@ -7412,21 +7484,25 @@ visible-region blending.</p>
 <h4 id="constraints-and-errors_16">Constraints and errors<a class="headerlink" href="#constraints-and-errors_16" title="Permanent link">&para;</a></h4>
 <p><code>plan_composite</code> raises <code>ValueError</code> for a negative or non-finite <code>occlusion_tolerance_m</code>,
 duplicate object IDs, <code>scene_depth</code> at another size, or <code>scene_visibility</code> that is combined with
-scene depth or occluders or is not a boolean image at the camera size. It raises <code>TypeError</code> for
-an object that is not <code>PlacedObject</code>. <code>occlusion_source</code> is <code>scene_visibility</code>, <code>depth</code> or
+scene depth or occluders. Visibility uses a boolean image at the camera size, shared by all
+objects or supplied per object ID. It raises <code>TypeError</code> for an object that is not
+<code>PlacedObject</code>. <code>occlusion_source</code> is <code>scene_visibility</code>, <code>depth</code> or
 <code>actor_cuboids</code>, according to the supplied evidence.</p>
-<p><code>CompositePlan.apply</code> and <code>composite_objects</code> raise <code>ValueError</code> unless the image is uint8 RGB at
-the camera size. <code>CompositePlan.composite</code> raises <code>ValueError</code> for a non-differentiable
-harmonizer, naming its object, an image that is not (3, H, W) at the planned size, or
+<p><code>CompositePlan.apply</code>, <code>CompositePlan.nominal_composite</code> and <code>composite_objects</code> require
+uint8 RGB at the camera size and raise <code>ValueError</code> otherwise. <code>CompositePlan.editable_overlay</code>
+requires a nominal uint8 RGB frame at the same size. The resulting plan blends only editable
+texels and uses that nominal frame to guide object harmonizers. <code>CompositePlan.composite</code>
+raises <code>ValueError</code> for an active non-differentiable harmonizer, naming its object, an image
+that is not (3, H, W) at the planned size, or
 replacement colors whose shape differs from the surface texture's (3, h, w). A key that is not a
 planned <code>(object_id, surface_index)</code> raises <code>KeyError</code>.</p>
-<p><code>blend_rgba</code> raises <code>ValueError</code> for inputs at different sizes or a negative or non-finite
-<code>soften</code>, and <code>TypeError</code> for a non-callable harmonizer.</p>
+<p><code>blend_rgba</code> raises <code>ValueError</code> for different image sizes, a negative or non-finite
+<code>soften</code>, or a frame harmonizer. A non-callable harmonizer raises <code>TypeError</code>.</p>
 <h4 id="see-also_13">See also<a class="headerlink" href="#see-also_13" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterrenderingharmonizers">avsectester.rendering.harmonizers<a class="headerlink" href="#avsectesterrenderingharmonizers" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.rendering.harmonizers -->
-<p>Image harmonization with optional in-process PCTNet inference.</p>
+<p>Object and frame harmonization, with in-process and service-backed implementations.</p>
 <table>
 <thead>
 <tr>
@@ -7437,7 +7513,11 @@ planned <code>(object_id, surface_index)</code> raises <code>KeyError</code>.</p
 <tbody>
 <tr>
 <td><code>Harmonizer()</code></td>
-<td>Adjust the pasted foreground to fit the background. Must preserve the patch's texture.</td>
+<td>Harmonize inserted content with its surroundings.</td>
+</tr>
+<tr>
+<td><code>Harmonizer.scope: ClassVar[Literal["object", "frame"]] = "object"</code></td>
+<td>Pixels this harmonizer may change: its object's visible pixels or the whole camera frame.</td>
 </tr>
 <tr>
 <td><code>Harmonizer.differentiable: ClassVar[bool] = False</code></td>
@@ -7449,7 +7529,23 @@ planned <code>(object_id, surface_index)</code> raises <code>KeyError</code>.</p
 </tr>
 <tr>
 <td><code>Harmonizer.__call__(composite_rgb: np.ndarray, mask: np.ndarray, background_rgb: np.ndarray) -&gt; np.ndarray</code></td>
-<td>Abstract. Adjust <code>composite_rgb</code> against <code>background_rgb</code> inside the H×W <code>mask</code>.</td>
+<td>Abstract. Adjust an image containing an insertion against its original background.</td>
+</tr>
+<tr>
+<td><code>DiffusionHarmonizer(endpoint: str = "127.0.0.1:50061", resolution: tuple[int, int] = (576, 1024), timeout_s: float = 120.0, checkpoint_sha256: str = "ece8e2daa914e8c2a027a2da94e0eb2064491d5b3fd8514009fae9a442e06e90")</code></td>
+<td>Subclass of <code>Harmonizer</code>. Redraw an image with NVIDIA's single-frame Harmonizer, served in its own container.</td>
+</tr>
+<tr>
+<td><code>DiffusionHarmonizer.scope = "frame"</code></td>
+<td>Pixels this harmonizer may change: its object's visible pixels or the whole camera frame.</td>
+</tr>
+<tr>
+<td><code>DiffusionHarmonizer.served_checkpoint(timeout_s: float = 2.0) -&gt; str | None</code></td>
+<td>Return the SHA-256 of the checkpoint a ready service loaded, or None if none answers.</td>
+</tr>
+<tr>
+<td><code>DiffusionHarmonizer.__call__(composite_rgb: np.ndarray, mask: np.ndarray, background_rgb: np.ndarray) -&gt; np.ndarray</code></td>
+<td>Return the redrawn image at the input size.</td>
 </tr>
 <tr>
 <td><code>ExposureHarmonizer(reference: str = "ring", ring_px: int = 12, gain_range: tuple[float, float] = (.05, 1.2), feather_sigma: float = 1.2)</code></td>
@@ -7483,11 +7579,20 @@ planned <code>(object_id, surface_index)</code> raises <code>KeyError</code>.</p
 <td><code>PCTNetHarmonizer.__call__(composite_rgb, mask, background_rgb)</code></td>
 <td>Harmonize visible foreground with PCTNet, applying the configured strict error policy.</td>
 </tr>
+<tr>
+<td><code>validated_harmonizer(harmonizer: Harmonizer | None, scope: Literal["object", "frame"]) -&gt; Harmonizer | None</code></td>
+<td>Validate a harmonizer against the scope accepted by its configuration location.</td>
+</tr>
 </tbody>
 </table>
 <!-- api:end -->
 
 <h4 id="constraints-and-errors_17">Constraints and errors<a class="headerlink" href="#constraints-and-errors_17" title="Permanent link">&para;</a></h4>
+<p>Object positions accept only object harmonizers. Simulators accept only frame harmonizers,
+which must be dataclass instances. <code>validated_harmonizer</code> applies these checks for custom
+attacks and simulators. A scope mismatch raises <code>ValueError</code>. A non-callable
+harmonizer or a frame harmonizer that is not a dataclass instance raises <code>TypeError</code>.
+Simulator identity includes the frame harmonizer's constructor fields.</p>
 <p><code>ExposureHarmonizer</code> raises <code>ValueError</code> for a <code>reference</code> other than <code>ring</code> or <code>under</code>, a
 negative <code>ring_px</code> or <code>feather_sigma</code>, or a <code>gain_range</code> that is not two positive finite values
 in increasing order. Its tensor methods raise <code>ValueError</code> for images that are not CHW RGB, a
@@ -7503,6 +7608,12 @@ linear RGB is multiplied by g and encoded as sRGB: c = 12.92l for l ≤ 0.003130
 c = 1.055l^(1/2.4) − 0.055. An empty visible or reference region returns the input unchanged.
 With <code>feather_sigma</code> above zero, output = a × adjusted + (1 − a) × background inside the mask,
 where a is the mask blurred by a Gaussian with that sigma.</p>
+<p><code>DiffusionHarmonizer</code> requires a <code>HOST:PORT</code> endpoint, two positive integer dimensions in
+height and width order, a positive finite timeout in seconds and a <code>checkpoint_sha256</code> of 64
+lowercase hexadecimal digits. Invalid settings raise <code>ValueError</code>. An unavailable service, a
+model failure or a response of the wrong size raises <code>RuntimeError</code> with the endpoint in the
+error message. <code>served_checkpoint</code> raises <code>RuntimeError</code> when the endpoint answers without a
+harmonizer status.</p>
 <p><code>PCTNetHarmonizer</code> falls back to CPU when CUDA is unavailable. Explicit <code>weights</code> take
 precedence. Otherwise it uses
 <code>&lt;libcom_directory&gt;/libcom/image_harmonization/pretrained_models/PCTNet.pth</code>, downloading
@@ -7511,9 +7622,14 @@ on first use when the file is absent. With <code>strict=True</code>, a loading o
 <code>RuntimeError</code>. Otherwise <code>ClassicHarmonizer</code> handles that frame.</p>
 <h4 id="extension-contract">Extension contract<a class="headerlink" href="#extension-contract" title="Permanent link">&para;</a></h4>
 <p>Implement <code>Harmonizer.__call__(composite_rgb, mask, background_rgb)</code> for aligned H×W×3
-uint8 RGB arrays. The H×W mask marks visible pixels with nonzero values. The framework passes
-uint8 0/255. Return matching RGB shape and dtype, preserve mask-exterior pixels and leave inputs
-unchanged.</p>
+uint8 RGB arrays. The composite includes framework-tracked insertions, the background excludes them,
+and the H×W uint8 mask marks the visible inserted pixels with 255 and all others with 0.
+Return a uint8 RGB image with the input's shape and geometry. Leave the inputs unchanged.</p>
+<p>Declare <code>scope = "object"</code> to adjust only the object's visible pixels while preserving
+foreground texture structure and pixels outside the mask. Declare <code>scope = "frame"</code> to
+adjust any pixel in the camera image. Frame harmonizers receive the nominal composite
+when available. Without inserted content, they receive the same image as the composite and
+background and an empty mask.</p>
 <p>For differentiable composition, declare <code>differentiable=True</code> and implement
 <code>harmonize_tensor(composite, mask, background, nominal_composite)</code>. The image tensors are CHW
 floating RGB in [0, 1] with matching shape, dtype and device. The HW mask is boolean. Return
@@ -7586,8 +7702,12 @@ the unpatched face as reference. The base method raises <code>NotImplementedErro
 </thead>
 <tbody>
 <tr>
-<td><code>PlaneSurface(corners: np.ndarray, texture: np.ndarray, nominal_texture: np.ndarray | None = None)</code></td>
+<td><code>PlaneSurface(corners: np.ndarray, texture: np.ndarray, nominal_texture: np.ndarray | None = None, editable_mask: np.ndarray | None = None)</code></td>
 <td>A textured rectangle, with corners ordered TL, TR, BR, BL from its front.</td>
+</tr>
+<tr>
+<td><code>PlaneSurface.editable_texels: np.ndarray</code></td>
+<td>Boolean texels at the texture resolution whose colors may differ from the nominal texture.</td>
 </tr>
 <tr>
 <td><code>ObjectAsset(surfaces: tuple[PlaneSurface, ...], extent: tuple[float, float, float], category: str)</code></td>
@@ -7598,7 +7718,7 @@ the unpatched face as reference. The base method raises <code>NotImplementedErro
 <td>Infer full extent from local corners without moving the bottom-center origin.</td>
 </tr>
 <tr>
-<td><code>ObjectAsset.from_panel(texture: np.ndarray | str | Path | Texture, *, category: str, width_m: float, mount_height_m: float = 0.0, post_count: int = 0, post_width_m: float = 0.07, nominal_texture: np.ndarray | str | Path | Texture | None = None) -&gt; ObjectAsset</code></td>
+<td><code>ObjectAsset.from_panel(texture: np.ndarray | str | Path | Texture, *, category: str, width_m: float, mount_height_m: float = 0.0, post_count: int = 0, post_width_m: float = 0.07, nominal_texture: np.ndarray | str | Path | Texture | None = None, editable_mask: np.ndarray | None = None) -&gt; ObjectAsset</code></td>
 <td>Build a +X-facing panel and optional support posts above a ground-level origin.</td>
 </tr>
 <tr>
@@ -7620,8 +7740,11 @@ the unpatched face as reference. The base method raises <code>NotImplementedErro
 <h4 id="constraints-and-errors_18">Constraints and errors<a class="headerlink" href="#constraints-and-errors_18" title="Permanent link">&para;</a></h4>
 <p><code>PlaneSurface</code> raises <code>ValueError</code> unless its corners are four finite 3-D points forming a
 nondegenerate rectangle in TL, TR, BR, BL order, its texture is nonempty uint8 RGBA, and any
-<code>nominal_texture</code> is uint8 RGBA with the texture's shape and alpha. Transparent texture pixels do
-not cover the background.</p>
+<code>nominal_texture</code> is uint8 RGBA with the texture's shape and alpha. <code>editable_mask</code> is a
+boolean H×W array and requires a nominal texture. RGB outside its editable texels must match
+the nominal texture. When omitted, the nominal texture makes the whole surface editable.
+Without a nominal texture, the surface is fixed. Transparent texture pixels do not cover
+the background.</p>
 <p><code>ObjectAsset</code> raises <code>ValueError</code> without a surface, for an empty category, an extent that is not
 three finite nonnegative values, or a surface outside its bottom-centered box. <code>from_panel</code>
 raises <code>ValueError</code> for non-finite dimensions, a nonpositive <code>width_m</code> or <code>post_width_m</code>, a
@@ -8776,6 +8899,10 @@ center lies inside it.</p>
 <td>Run detached Docker argv under unique ownership labels and return its container ID.</td>
 </tr>
 <tr>
+<td><code>local_port(endpoint: str, service: str) -&gt; int</code></td>
+<td>Return the TCP port of a local service endpoint.</td>
+</tr>
+<tr>
 <td><code>owned_container(identity: str, name: str, *, log: Callable[[str], Any]) -&gt; Iterator[None]</code></td>
 <td>Context manager. Stop and remove a started container on exit.</td>
 </tr>
@@ -8795,6 +8922,9 @@ center lies inside it.</p>
 </table>
 <!-- api:end -->
 
+<h4 id="constraints-and-errors_31">Constraints and errors<a class="headerlink" href="#constraints-and-errors_31" title="Permanent link">&para;</a></h4>
+<p><code>local_port</code> accepts loopback and local wildcard addresses with an explicit port. It raises
+<code>ValueError</code> for a nonlocal endpoint or an invalid port.</p>
 <h3 id="avsectesterclosed_loopenvironment">avsectester.closed_loop.environment<a class="headerlink" href="#avsectesterclosed_loopenvironment" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.environment -->
 <p>World settings and deterministic sensor corruptions.</p>
@@ -8834,7 +8964,7 @@ center lies inside it.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_31">Constraints and errors<a class="headerlink" href="#constraints-and-errors_31" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_32">Constraints and errors<a class="headerlink" href="#constraints-and-errors_32" title="Permanent link">&para;</a></h4>
 <p><code>normalize_environment</code> raises <code>TypeError</code> for a non-mapping environment, <code>world</code> or sensor
 entry, a <code>sensors</code> value that is not a list, or non-mapping options. It raises <code>ValueError</code> for
 unknown keys, a sensor entry without <code>type</code>, an empty camera name, an unknown built-in or
@@ -8848,6 +8978,49 @@ a capture without readable RGB, or a corruption result that is not uint8 RGB of 
 raise <code>ValueError</code>. Omitting <code>available_sensors</code> keeps the missing-camera error.</p>
 <h4 id="see-also_33">See also<a class="headerlink" href="#see-also_33" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/environments/">Experiment environments</a>.</p>
+<h3 id="avsectesterclosed_loopharmonizer_service">avsectester.closed_loop.harmonizer_service<a class="headerlink" href="#avsectesterclosed_loopharmonizer_service" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.closed_loop.harmonizer_service -->
+<p>Build and start a local diffusion harmonizer container.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEFAULT_HARMONIZER_CHECKPOINT = Path("models/harmonizer/harmonizer_nontemporal.pt")</code></td>
+<td>Checkpoint location below the checkout used when none is given.</td>
+</tr>
+<tr>
+<td><code>HARMONIZER_IMAGE = "nvcr.io/nvidia/nre/nre-ga:26.04@sha256:97f43e7130c5636ce3e80ea3184d97f56a87fdd989b05cce42230881dbdea284"</code></td>
+<td>NRE image whose Python environment runs the server. The digest fixes the environment it relies on.</td>
+</tr>
+<tr>
+<td><code>default_harmonizer_container_name(harmonizer: DiffusionHarmonizer) -&gt; str</code></td>
+<td>Return the default local harmonizer container name for its port.</td>
+</tr>
+<tr>
+<td><code>harmonizer_command(harmonizer: DiffusionHarmonizer, *, checkpoint: str | Path, gpu: str | int, name: str, network: str = "host", image: str = HARMONIZER_IMAGE) -&gt; list[str]</code></td>
+<td>Return detached Docker argv with a read-only server script and checkpoint directory.</td>
+</tr>
+<tr>
+<td><code>start_harmonizer(harmonizer: DiffusionHarmonizer, *, checkpoint: str | Path, gpu: str | int, name: str, network: str = "host", timeout_s: float = 600., log: Callable[[str], Any] = print) -&gt; str</code></td>
+<td>Start the local harmonizer and return its Docker identity when it is ready.</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
+<h4 id="constraints-and-errors_33">Constraints and errors<a class="headerlink" href="#constraints-and-errors_33" title="Permanent link">&para;</a></h4>
+<p><code>harmonizer_command</code> requires a local endpoint and accepts Docker networks <code>host</code> and
+<code>container:&lt;id&gt;</code>. It resolves the host checkpoint path and uses read-only bind mounts for
+the checkpoint directory and service script. Docker reports missing mount paths. The server
+exits before loading the model when the checkpoint differs from <code>checkpoint_sha256</code>.
+<code>start_harmonizer</code> waits for the readiness log and returns the started container's identity.</p>
+<h4 id="see-also_34">See also<a class="headerlink" href="#see-also_34" title="Permanent link">&para;</a></h4>
+<p><a href="../cli/#automatic-local-services">Automatic local services</a>.</p>
 <h3 id="avsectesterclosed_loophooks">avsectester.closed_loop.hooks<a class="headerlink" href="#avsectesterclosed_loophooks" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.hooks -->
 <p>Ordered attack and defense callbacks with per-run lifecycle management.</p>
@@ -9011,7 +9184,7 @@ raise <code>ValueError</code>. Omitting <code>available_sensors</code> keeps the
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_32">Constraints and errors<a class="headerlink" href="#constraints-and-errors_32" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_34">Constraints and errors<a class="headerlink" href="#constraints-and-errors_34" title="Permanent link">&para;</a></h4>
 <p><code>Hook</code> raises <code>ValueError</code> for an empty stage and <code>TypeError</code> for a handler that is neither
 callable nor provides <code>transform(value, context)</code>. <code>HookSet</code> raises <code>TypeError</code> for an entry
 that is not <code>Hook</code>. <code>HookSet.validate_stages</code>, and therefore <code>HookSet.session</code>, raises
@@ -9035,8 +9208,44 @@ shorter raises <code>ValueError</code>. The upper bound against <code>Attack.dep
 step feedback or owns resources. A handler registered at <code>simulator.setup</code> can declare
 nonnegative integer <code>setup_ticks</code>. It may call <code>context.simulator_runtime.setup_tick()</code> within
 that budget.</p>
-<h4 id="see-also_34">See also<a class="headerlink" href="#see-also_34" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_35">See also<a class="headerlink" href="#see-also_35" title="Permanent link">&para;</a></h4>
 <p><a href="../runtime/">Runtime reference</a>.</p>
+<h3 id="avsectesterclosed_looplocal_services">avsectester.closed_loop.local_services<a class="headerlink" href="#avsectesterclosed_looplocal_services" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.closed_loop.local_services -->
+<p>Manage the local services needed by a run or segment selection.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOST_GPU_VARIABLE = "AVSECTESTER_HOST_GPU"</code></td>
+<td>Environment variable that supplies a host GPU index for automatic service startup.</td>
+</tr>
+<tr>
+<td><code>local_services(dataset: Dataset, simulator: Simulator, *, nre_gpu: str | int | None = None, nre_name: str | None = None, trafficsim_gpu: str | int | None = None, trafficsim_models: str | Path | None = None, trafficsim_name: str | None = None, harmonizer_gpu: str | int | None = None, harmonizer_checkpoint: str | Path | None = None, timeout_s: float = 600., log: Callable[[str], Any] = print) -&gt; Iterator[None]</code></td>
+<td>Context manager. Reuse compatible NRE, traffic and harmonizer services or start local containers.</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
+<h4 id="constraints-and-errors_35">Constraints and errors<a class="headerlink" href="#constraints-and-errors_35" title="Permanent link">&para;</a></h4>
+<p><code>local_services</code> reuses a compatible renderer, traffic service or diffusion harmonizer.
+NuRec and traffic require a <code>NuRecDataset</code> with unique archive filenames. When traffic is
+configured it must be <code>AlpaSimTraffic</code>. An existing NuRec or traffic service must serve all
+dataset scenes. An existing harmonizer must serve the configured checkpoint. A service started
+locally requires a local endpoint, an unambiguous host GPU and a positive finite timeout.
+Starting traffic also requires a model directory. Starting a diffusion harmonizer also requires
+a checkpoint. Invalid configuration raises <code>ValueError</code>.</p>
+<p>Missing Docker, an occupied name, a failed launch, an exit before readiness and a readiness
+timeout raise <code>RuntimeError</code>. The context stops and removes containers it started.
+Cleanup failures are logged and added as notes to a propagating exception.</p>
+<h4 id="see-also_36">See also<a class="headerlink" href="#see-also_36" title="Permanent link">&para;</a></h4>
+<p><a href="../cli/#automatic-local-services">Automatic local services</a>.</p>
 <h3 id="avsectesterclosed_loopros_interceptionchannel">avsectester.closed_loop.ros_interception.channel<a class="headerlink" href="#avsectesterclosed_loopros_interceptionchannel" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.ros_interception.channel -->
 <p>Local relay socket transport for framed messages.</p>
@@ -9399,7 +9608,7 @@ that budget.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_35">See also<a class="headerlink" href="#see-also_35" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_37">See also<a class="headerlink" href="#see-also_37" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/environments/">Experiment environments</a>.</p>
 <h3 id="avsectesterclosed_loopsimulators">avsectester.closed_loop.simulators<a class="headerlink" href="#avsectesterclosed_loopsimulators" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators -->
@@ -9460,7 +9669,7 @@ that budget.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_36">See also<a class="headerlink" href="#see-also_36" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_38">See also<a class="headerlink" href="#see-also_38" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsbase">avsectester.closed_loop.simulators.base<a class="headerlink" href="#avsectesterclosed_loopsimulatorsbase" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.base -->
@@ -9568,6 +9777,10 @@ that budget.</p>
 <tr>
 <td><code>Simulator.occlusion_tolerance_m: float = 0.1</code></td>
 <td>Depth tolerance in meters for deciding whether an inserted object is occluded.</td>
+</tr>
+<tr>
+<td><code>Simulator.harmonizer: Harmonizer | None = None</code></td>
+<td>Frame harmonizer applied to camera images using visible inserted objects as guidance.</td>
 </tr>
 <tr>
 <td><code>Simulator.create_runtime(seed: int | None = None) -&gt; SimulatorRuntime</code></td>
@@ -9881,7 +10094,7 @@ that budget.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_33">Constraints and errors<a class="headerlink" href="#constraints-and-errors_33" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_36">Constraints and errors<a class="headerlink" href="#constraints-and-errors_36" title="Permanent link">&para;</a></h4>
 <p><code>validate_start</code> raises <code>TypeError</code> for a non-<code>ScenarioStart</code> and <code>ValueError</code> for an
 incompatible dataset kind or decision interval. Subclasses should raise <code>UnsupportedStartError</code>
 when a supported configuration lacks the recorded support for a particular start.</p>
@@ -9907,8 +10120,9 @@ timing in <code>validate_timing</code> before opening a world. Configuration lim
 <code>_supports_asset(asset)</code> accepts <code>ObjectAsset</code> by default. Override it to declare additional
 world-asset types supported by the runtime. Unsupported assets raise <code>TypeError</code> when inserted.
 <code>_compose_objects(view, objects)</code> returns the rendered <code>CompositeResult</code> and an
-<code>ObjectComposition</code> only for composite insertion. The default implementation applies
-<code>_composite_plan</code> to the capture and records its background.
+<code>ObjectComposition</code> when the runtime composites an object or an editable overlay. The
+default implementation applies <code>_composite_plan</code> to the capture and records its background.
+With a frame harmonizer it records the harmonized nominal frame and the editable plan.
 The default <code>_hold_tick</code> raises <code>ValueError</code>, so
 a runtime without it cannot hold an origin for deployment ticks. Defining <code>reset</code>, <code>step</code>,
 <code>advance_interval</code>, <code>capture_at</code>, <code>sensor_view</code>, <code>sensor_geometry</code>, <code>start_replay</code>,
@@ -9983,7 +10197,7 @@ for delivered acquisitions and capture records.</p>
 <p>The default <code>SimulatorRuntime.world_key</code> is <code>("simulator", id(self))</code>. For optical camera views,
 <code>sensor_from_world = BODY_FROM_OPTICAL @ cam_from_world</code>. <code>setup_tick</code> raises <code>RuntimeError</code>
 outside <code>simulator.setup</code> or after the deployment tick budget is exhausted.</p>
-<h4 id="see-also_37">See also<a class="headerlink" href="#see-also_37" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_39">See also<a class="headerlink" href="#see-also_39" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorscarla">avsectester.closed_loop.simulators.carla<a class="headerlink" href="#avsectesterclosed_loopsimulatorscarla" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.carla -->
@@ -10020,7 +10234,7 @@ outside <code>simulator.setup</code> or after the deployment tick budget is exha
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_38">See also<a class="headerlink" href="#see-also_38" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_40">See also<a class="headerlink" href="#see-also_40" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorscarlaautoware">avsectester.closed_loop.simulators.carla.autoware<a class="headerlink" href="#avsectesterclosed_loopsimulatorscarlaautoware" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.carla.autoware -->
@@ -10122,7 +10336,7 @@ outside <code>simulator.setup</code> or after the deployment tick budget is exha
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_39">See also<a class="headerlink" href="#see-also_39" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_41">See also<a class="headerlink" href="#see-also_41" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorscarlaego_vehicle">avsectester.closed_loop.simulators.carla.ego_vehicle<a class="headerlink" href="#avsectesterclosed_loopsimulatorscarlaego_vehicle" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.carla.ego_vehicle -->
@@ -10289,7 +10503,7 @@ outside <code>simulator.setup</code> or after the deployment tick budget is exha
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_40">See also<a class="headerlink" href="#see-also_40" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_42">See also<a class="headerlink" href="#see-also_42" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorscarlasimulator">avsectester.closed_loop.simulators.carla.simulator<a class="headerlink" href="#avsectesterclosed_loopsimulatorscarlasimulator" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.carla.simulator -->
@@ -10303,7 +10517,7 @@ outside <code>simulator.setup</code> or after the deployment tick budget is exha
 </thead>
 <tbody>
 <tr>
-<td><code>CarlaSimulator(client: dict, settle_iters: int = 100, *, simulator_version="1.0", depth_camera: str | None = None, occlusion_tolerance_m: float = 0.1, decision_period_us: int | None = None, camera_warmup_s: float = 4.0, ground_settle_s: float = 2.0, ego_control: str = "framework", realtime_factor: float | None = None, external_startup_s: float = 0.0, external_driving_system: ExternalDrivingSystem | None = None, route_generator: str = "none")</code></td>
+<td><code>CarlaSimulator(client: dict, settle_iters: int = 100, *, simulator_version="1.0", depth_camera: str | None = None, occlusion_tolerance_m: float = 0.1, decision_period_us: int | None = None, camera_warmup_s: float = 4.0, ground_settle_s: float = 2.0, ego_control: str = "framework", realtime_factor: float | None = None, external_startup_s: float = 0.0, external_driving_system: ExternalDrivingSystem | None = None, route_generator: str = "none", harmonizer: Harmonizer | None = None)</code></td>
 <td>Subclass of <code>Simulator</code>. CARLA runtime settings, with scene content supplied by a dataset recipe.</td>
 </tr>
 <tr>
@@ -10394,10 +10608,10 @@ outside <code>simulator.setup</code> or after the deployment tick budget is exha
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_34">Constraints and errors<a class="headerlink" href="#constraints-and-errors_34" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_37">Constraints and errors<a class="headerlink" href="#constraints-and-errors_37" title="Permanent link">&para;</a></h4>
 <p>With a configured depth camera, reset raises <code>ValueError</code> unless the paired RGB camera has zero
 lens-distortion attributes.</p>
-<h4 id="see-also_41">See also<a class="headerlink" href="#see-also_41" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_43">See also<a class="headerlink" href="#see-also_43" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorscarlatrajectory_tracking">avsectester.closed_loop.simulators.carla.trajectory_tracking<a class="headerlink" href="#avsectesterclosed_loopsimulatorscarlatrajectory_tracking" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.carla.trajectory_tracking -->
@@ -10673,7 +10887,7 @@ lens-distortion attributes.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>CarlaNuRecSimulator(renderer: Any, *, client: Mapping[str, Any], time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, min_track_duration_s: float = 3.0, ego_blueprint: str | None = None, settle_s: float = 1.0, tracker: TrajectoryTracker | None = None, timeout_s: float = 60.0)</code></td>
+<td><code>CarlaNuRecSimulator(renderer: Any, *, client: Mapping[str, Any], time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, min_track_duration_s: float = 3.0, ego_blueprint: str | None = None, settle_s: float = 1.0, tracker: TrajectoryTracker | None = None, timeout_s: float = 60.0, harmonizer: Harmonizer | None = None)</code></td>
 <td>Subclass of <code>NuRecSceneSimulator</code>. Use CARLA vehicle physics with NRE rendering and recorded traffic as solid obstacles.</td>
 </tr>
 <tr>
@@ -10823,7 +11037,7 @@ lens-distortion attributes.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_35">Constraints and errors<a class="headerlink" href="#constraints-and-errors_35" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_38">Constraints and errors<a class="headerlink" href="#constraints-and-errors_38" title="Permanent link">&para;</a></h4>
 <p><code>AlpaSimController</code> raises <code>ValueError</code> for a nonpositive <code>n_horizon</code> or <code>dt_mpc</code> or an empty
 <code>mpc_implementation</code>, and <code>TypeError</code> for non-mapping <code>gains</code>. Unknown gain names raise
 <code>TypeError</code> at reset. Stepping before reset raises <code>RuntimeError</code>. A step raises <code>ValueError</code>
@@ -10844,7 +11058,7 @@ the interval start. Optional <code>advance(pose, control, duration_us, report_ti
 without clearing reference history.
 Simulators call it before each force-GT interval and at the handoff to driver control.
 It is not required by <code>EgoDynamics</code>.</p>
-<h4 id="see-also_42">See also<a class="headerlink" href="#see-also_42" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_44">See also<a class="headerlink" href="#see-also_44" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsground_contact">avsectester.closed_loop.simulators.ground_contact<a class="headerlink" href="#avsectesterclosed_loopsimulatorsground_contact" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.ground_contact -->
@@ -10865,13 +11079,13 @@ It is not required by <code>EgoDynamics</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_36">Constraints and errors<a class="headerlink" href="#constraints-and-errors_36" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_39">Constraints and errors<a class="headerlink" href="#constraints-and-errors_39" title="Permanent link">&para;</a></h4>
 <p>Invalid <code>world_from_box</code> or <code>extent</code> values raise <code>ValueError</code>: require a finite rigid transform
 and three positive finite box dimensions. A 4×4 bottom grid is queried vertically within 100
 meters. At least six intersections are required. Corrections greater than 1.5 meters or 10
 degrees are rejected. Status is <code>successful_update</code>, <code>insufficient_intersections</code>,
 <code>high_translation</code> or <code>high_rotation</code>. Rejected updates retain the input pose.</p>
-<h4 id="see-also_43">See also<a class="headerlink" href="#see-also_43" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_45">See also<a class="headerlink" href="#see-also_45" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsmessages">avsectester.closed_loop.simulators.messages<a class="headerlink" href="#avsectesterclosed_loopsimulatorsmessages" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.messages -->
@@ -10951,11 +11165,11 @@ degrees are rejected. Status is <code>successful_update</code>, <code>insufficie
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_37">Constraints and errors<a class="headerlink" href="#constraints-and-errors_37" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_40">Constraints and errors<a class="headerlink" href="#constraints-and-errors_40" title="Permanent link">&para;</a></h4>
 <p>Fewer than two finite recorded world positions or a reversal exceeding 150 degrees raises
 <code>ValueError</code>. Map navigation raises <code>ValueError</code> if the map has no driving lanes or recorded
 waypoints lie more than 10 meters from the derived map route.</p>
-<h4 id="see-also_44">See also<a class="headerlink" href="#see-also_44" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_46">See also<a class="headerlink" href="#see-also_46" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsnurec">avsectester.closed_loop.simulators.nurec<a class="headerlink" href="#avsectesterclosed_loopsimulatorsnurec" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.nurec -->
@@ -10996,7 +11210,7 @@ waypoints lie more than 10 meters from the derived map route.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_45">See also<a class="headerlink" href="#see-also_45" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_47">See also<a class="headerlink" href="#see-also_47" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsnurecrenderer">avsectester.closed_loop.simulators.nurec.renderer<a class="headerlink" href="#avsectesterclosed_loopsimulatorsnurecrenderer" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.nurec.renderer -->
@@ -11141,7 +11355,7 @@ waypoints lie more than 10 meters from the derived map route.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_38">Constraints and errors<a class="headerlink" href="#constraints-and-errors_38" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_41">Constraints and errors<a class="headerlink" href="#constraints-and-errors_41" title="Permanent link">&para;</a></h4>
 <p><code>load_scene</code> raises <code>ValueError</code> when the scene ID does not resolve to exactly one served scene
 or a configured camera is unavailable in it. Its calibration uses the same native extrinsics as
 <code>cam_from_world</code>. <code>served_scenes</code> returns <code>None</code> only for <code>UNAVAILABLE</code> or <code>DEADLINE_EXCEEDED</code>.
@@ -11153,7 +11367,7 @@ When NRE reports a missing known track, rendering inserts only that track and re
 Existing tracks are not inserted again. A second report of the same missing track in one
 request raises <code>RuntimeError</code>. An unparseable missing-track detail or an unknown track
 propagates the original RPC error.</p>
-<h4 id="see-also_46">See also<a class="headerlink" href="#see-also_46" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_48">See also<a class="headerlink" href="#see-also_48" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsnurecscene">avsectester.closed_loop.simulators.nurec.scene<a class="headerlink" href="#avsectesterclosed_loopsimulatorsnurecscene" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.nurec.scene -->
@@ -11171,7 +11385,7 @@ propagates the original RPC error.</p>
 <td>The result of propagating the ego through one decision in scene coordinates.</td>
 </tr>
 <tr>
-<td><code>NuRecSceneSimulator(renderer: Renderer, *, time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, min_track_duration_s: float = 3.)</code></td>
+<td><code>NuRecSceneSimulator(renderer: Renderer, *, time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, min_track_duration_s: float = 3., harmonizer: Harmonizer | None = None)</code></td>
 <td>Subclass of <code>Simulator</code>. A NuRec scene and renderer configuration shared by the physics backends.</td>
 </tr>
 <tr>
@@ -11234,10 +11448,6 @@ propagates the original RPC error.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>local_services(dataset: Dataset, simulator: Simulator, *, nre_gpu: str | int | None = None, nre_name: str | None = None, trafficsim_gpu: str | int | None = None, trafficsim_models: str | Path | None = None, trafficsim_name: str | None = None, timeout_s: float = 600., log: Callable[[str], Any] = print) -&gt; Iterator[None]</code></td>
-<td>Context manager. Reuse compatible services or own local NRE/CATK containers for one experiment.</td>
-</tr>
-<tr>
 <td><code>start_renderer(dataset: NuRecDataset, renderer: NuRecRenderer, *, gpu: str | int, name: str, network: str = "host", timeout_s: float = 600., log: Callable[[str], Any] = print) -&gt; str</code></td>
 <td>Start one local renderer and return its container identity once it serves.</td>
 </tr>
@@ -11245,15 +11455,7 @@ propagates the original RPC error.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_39">Constraints and errors<a class="headerlink" href="#constraints-and-errors_39" title="Permanent link">&para;</a></h4>
-<p><code>local_services</code> does nothing without a <code>NuRecRenderer</code> or traffic. Otherwise it raises
-<code>ValueError</code> for a nonpositive <code>timeout_s</code>, a dataset other than <code>NuRecDataset</code>, traffic other
-than <code>AlpaSimTraffic</code>, duplicate archive filenames, a running service that lacks dataset scenes,
-a nonlocal startup endpoint, an ambiguous GPU, or a missing models directory when trafficsim
-must start. A missing Docker command, an existing container name, a failed launch, an exit
-before readiness and a readiness timeout raise <code>RuntimeError</code>. Cleanup failures are logged and
-added as notes to a propagating exception. They never raise.</p>
-<h4 id="see-also_47">See also<a class="headerlink" href="#see-also_47" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_49">See also<a class="headerlink" href="#see-also_49" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsnurecsimulator">avsectester.closed_loop.simulators.nurec.simulator<a class="headerlink" href="#avsectesterclosed_loopsimulatorsnurecsimulator" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.nurec.simulator -->
@@ -11267,7 +11469,7 @@ added as notes to a propagating exception. They never raise.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>NuRecSimulator(renderer: Renderer, dynamics: EgoDynamics | None = None, *, time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", physics_update_mode: str = "ego_only", ground_mesh: str = "mesh", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, traffic: AlpaSimTraffic | None = None, min_track_duration_s: float = 3.)</code></td>
+<td><code>NuRecSimulator(renderer: Renderer, dynamics: EgoDynamics | None = None, *, time_step: float | None = None, camera_aliases: Mapping[str, str] | None = None, depth: str = "mesh", route_generator: str = "map", physics_update_mode: str = "ego_only", ground_mesh: str = "mesh", object_occlusion: str = "rendered_probes", object_insertion: str = "composite", occlusion_tolerance_m: float = 0.15, traffic: AlpaSimTraffic | None = None, min_track_duration_s: float = 3., harmonizer: Harmonizer | None = None)</code></td>
 <td>Subclass of <code>NuRecSceneSimulator</code>. A NuRec neural reconstruction with in-process ego dynamics and a pluggable renderer.</td>
 </tr>
 <tr>
@@ -11318,7 +11520,7 @@ added as notes to a propagating exception. They never raise.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_40">Constraints and errors<a class="headerlink" href="#constraints-and-errors_40" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_42">Constraints and errors<a class="headerlink" href="#constraints-and-errors_42" title="Permanent link">&para;</a></h4>
 <p>Construction raises <code>ValueError</code> without <code>time_step</code>, for an unsupported <code>depth</code>,
 <code>physics_update_mode</code>, <code>ground_mesh</code>, <code>object_occlusion</code>, <code>object_insertion</code> or
 <code>route_generator</code>, for scene insertion without <code>asset_directory</code>, or for traffic with a
@@ -11334,7 +11536,7 @@ Overriding ego, a filtered track or a non-controllable track raises <code>ValueE
 <code>rendered_probes</code> or <code>scene_render</code> views, <code>SensorView.composite_plan</code> raises <code>ValueError</code>.
 Capture with inserted objects, then use <code>plan_composite</code> with the captured <code>object_masks</code>
 as <code>scene_visibility</code>.</p>
-<h4 id="see-also_48">See also<a class="headerlink" href="#see-also_48" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_50">See also<a class="headerlink" href="#see-also_50" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsnurectraffic">avsectester.closed_loop.simulators.nurec.traffic<a class="headerlink" href="#avsectesterclosed_loopsimulatorsnurectraffic" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.nurec.traffic -->
@@ -11391,7 +11593,7 @@ as <code>scene_visibility</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_41">Constraints and errors<a class="headerlink" href="#constraints-and-errors_41" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_43">Constraints and errors<a class="headerlink" href="#constraints-and-errors_43" title="Permanent link">&para;</a></h4>
 <p>Unavailable scenes and mismatched history lengths raise <code>RuntimeError</code> before session startup.
 The first trajectory is <code>EGO</code>. Tracks are clipped to the history-supported recording window
 and empty tracks are omitted. Handover is one traffic step after <code>start_us</code>.
@@ -11399,7 +11601,7 @@ Unknown override tracks or override keys differing from the recorded override se
 <code>ValueError</code>. Returned poses exclude static, overridden and unknown tracks.
 Missing requested timestamps raise <code>RuntimeError</code>. RPC failures raise <code>RuntimeError</code> with
 status code and details. Any simulation failure closes the session before propagating.</p>
-<h4 id="see-also_49">See also<a class="headerlink" href="#see-also_49" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_51">See also<a class="headerlink" href="#see-also_51" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_loopsimulatorsrecorded">avsectester.closed_loop.simulators.recorded<a class="headerlink" href="#avsectesterclosed_loopsimulatorsrecorded" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.simulators.recorded -->
@@ -11452,13 +11654,13 @@ status code and details. Any simulation failure closes the session before propag
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_42">Constraints and errors<a class="headerlink" href="#constraints-and-errors_42" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_44">Constraints and errors<a class="headerlink" href="#constraints-and-errors_44" title="Permanent link">&para;</a></h4>
 <p>Reset raises <code>ValueError</code> without a nuScenes <code>ScenarioStart</code>, with environment overrides or
 CARLA replay initialization, or when frames do not begin at the requested start, are not
 contiguous or lack ego state. Duplicate aliased sensor names, unknown or uncalibrated cameras,
 absent RGB captures and steps beyond terminal support raise <code>ValueError</code>. State or geometry
 access before reset raises <code>RuntimeError</code>.</p>
-<h4 id="see-also_50">See also<a class="headerlink" href="#see-also_50" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_52">See also<a class="headerlink" href="#see-also_52" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/simulators/">Simulators</a>.</p>
 <h3 id="avsectesterclosed_looptiming">avsectester.closed_loop.timing<a class="headerlink" href="#avsectesterclosed_looptiming" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.timing -->
@@ -11770,7 +11972,7 @@ access before reset raises <code>RuntimeError</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_51">See also<a class="headerlink" href="#see-also_51" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_53">See also<a class="headerlink" href="#see-also_53" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackactor_actions">avsectester.attack.actor_actions<a class="headerlink" href="#avsectesterattackactor_actions" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.actor_actions -->
@@ -11854,7 +12056,7 @@ access before reset raises <code>RuntimeError</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_52">See also<a class="headerlink" href="#see-also_52" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_54">See also<a class="headerlink" href="#see-also_54" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertion">avsectester.attack.insertion<a class="headerlink" href="#avsectesterattackinsertion" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion -->
@@ -11935,7 +12137,7 @@ access before reset raises <code>RuntimeError</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_53">See also<a class="headerlink" href="#see-also_53" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_55">See also<a class="headerlink" href="#see-also_55" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertionaction">avsectester.attack.insertion.action<a class="headerlink" href="#avsectesterattackinsertionaction" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.action -->
@@ -11972,10 +12174,10 @@ access before reset raises <code>RuntimeError</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_43">Constraints and errors<a class="headerlink" href="#constraints-and-errors_43" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_45">Constraints and errors<a class="headerlink" href="#constraints-and-errors_45" title="Permanent link">&para;</a></h4>
 <p><code>InsertObject</code> raises <code>NotImplementedError</code> when the simulator cannot insert objects.
 <code>InsertionAttackAction</code> raises <code>ValueError</code> for a view without a calibrated camera.</p>
-<h4 id="see-also_54">See also<a class="headerlink" href="#see-also_54" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_56">See also<a class="headerlink" href="#see-also_56" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertionassets">avsectester.attack.insertion.assets<a class="headerlink" href="#avsectesterattackinsertionassets" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.assets -->
@@ -12024,13 +12226,13 @@ access before reset raises <code>RuntimeError</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_44">Constraints and errors<a class="headerlink" href="#constraints-and-errors_44" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_46">Constraints and errors<a class="headerlink" href="#constraints-and-errors_46" title="Permanent link">&para;</a></h4>
 <p><code>PlaneAsset</code> raises <code>ValueError</code> for a nonpositive or non-finite width or height. <code>Insertion</code>
 raises <code>ValueError</code> for an empty ID or <code>follow_host</code> orientation without an attached
 placement, and <code>TypeError</code> for an asset without <code>planes()</code> or an unsupported placement.
 <code>resolve_insertion</code> raises <code>KeyError</code> for an absent host and <code>ValueError</code> when the host extent
 is unknown or a <code>face_ego</code> target coincides with the insertion.</p>
-<h4 id="see-also_55">See also<a class="headerlink" href="#see-also_55" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_57">See also<a class="headerlink" href="#see-also_57" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertioncompositor">avsectester.attack.insertion.compositor<a class="headerlink" href="#avsectesterattackinsertioncompositor" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.compositor -->
@@ -12055,12 +12257,12 @@ is unknown or a <code>face_ego</code> target coincides with the insertion.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_45">Constraints and errors<a class="headerlink" href="#constraints-and-errors_45" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_47">Constraints and errors<a class="headerlink" href="#constraints-and-errors_47" title="Permanent link">&para;</a></h4>
 <p><code>PatchCompositor</code> raises <code>ValueError</code> for a negative or non-finite <code>soften</code> and <code>TypeError</code>
 for a non-callable harmonizer. <code>render_resolved</code> raises <code>ValueError</code> when the frame
 size differs from the camera size, the evidence visibility is unknown or its mask size differs
 from the frame.</p>
-<h4 id="see-also_56">See also<a class="headerlink" href="#see-also_56" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_58">See also<a class="headerlink" href="#see-also_58" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertionplacement">avsectester.attack.insertion.placement<a class="headerlink" href="#avsectesterattackinsertionplacement" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.placement -->
@@ -12109,7 +12311,7 @@ from the frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_57">See also<a class="headerlink" href="#see-also_57" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_59">See also<a class="headerlink" href="#see-also_59" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertiontypes">avsectester.attack.insertion.types<a class="headerlink" href="#avsectesterattackinsertiontypes" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.types -->
@@ -12134,7 +12336,7 @@ from the frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_58">See also<a class="headerlink" href="#see-also_58" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_60">See also<a class="headerlink" href="#see-also_60" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackinsertionvisibility">avsectester.attack.insertion.visibility<a class="headerlink" href="#avsectesterattackinsertionvisibility" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.insertion.visibility -->
@@ -12179,7 +12381,7 @@ from the frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_46">Constraints and errors<a class="headerlink" href="#constraints-and-errors_46" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_48">Constraints and errors<a class="headerlink" href="#constraints-and-errors_48" title="Permanent link">&para;</a></h4>
 <p>Both estimators raise <code>ValueError</code> for a negative or non-finite <code>tolerance_m</code> or a nonpositive
 <code>max_reference_pixels</code>. <code>DepthVisibilityEstimator.estimate</code> also raises it for a
 <code>depth_convention</code> other than <code>z</code> or <code>range</code> or scene depth at another size.
@@ -12189,7 +12391,7 @@ tolerance or missing depth inside the footprint.</p>
 <p>A target entirely behind the camera has visibility 0. A target with no projected pixels has
 unknown visibility (<code>None</code>). <code>Visibility.source</code> is <code>actor_cuboids</code> for the cuboid estimator,
 <code>depth</code> for the depth estimator and depth comparison, and <code>rendered_masks</code> for mask comparison.</p>
-<h4 id="see-also_59">See also<a class="headerlink" href="#see-also_59" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_61">See also<a class="headerlink" href="#see-also_61" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterattackoffline_report">avsectester.attack.offline_report<a class="headerlink" href="#avsectesterattackoffline_report" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.offline_report -->
@@ -12250,13 +12452,13 @@ unknown visibility (<code>None</code>). <code>Visibility.source</code> is <code>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_47">Constraints and errors<a class="headerlink" href="#constraints-and-errors_47" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_49">Constraints and errors<a class="headerlink" href="#constraints-and-errors_49" title="Permanent link">&para;</a></h4>
 <p>Names not matching <code>^[A-Za-z0-9][A-Za-z0-9_.-]*$</code> or reused across kinds raise <code>ValueError</code>.
 Invalid table scalar rows, non-finite series and non-uint8 RGB/RGBA images raise <code>ValueError</code>.
 Reusing a name within its kind replaces its value.</p>
 <p><code>set_value</code> raises <code>ValueError</code> for <code>None</code> or non-finite numbers. Saving or loading raises
 <code>ValueError</code> for a status other than <code>"completed"</code> or <code>"failed"</code>.</p>
-<h4 id="see-also_60">See also<a class="headerlink" href="#see-also_60" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_62">See also<a class="headerlink" href="#see-also_62" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimization">avsectester.attack.optimization<a class="headerlink" href="#avsectesterattackoptimization" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization -->
@@ -12333,7 +12535,7 @@ Reusing a name within its kind replaces its value.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_61">See also<a class="headerlink" href="#see-also_61" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_63">See also<a class="headerlink" href="#see-also_63" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimizationblackbox">avsectester.attack.optimization.blackbox<a class="headerlink" href="#avsectesterattackoptimizationblackbox" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization.blackbox -->
@@ -12354,7 +12556,7 @@ Reusing a name within its kind replaces its value.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_48">Constraints and errors<a class="headerlink" href="#constraints-and-errors_48" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_50">Constraints and errors<a class="headerlink" href="#constraints-and-errors_50" title="Permanent link">&para;</a></h4>
 <p><code>NES</code> raises <code>ValueError</code> for a nonpositive <code>steps</code>, <code>batch_size</code> or <code>log_every</code>, a
 <code>population_size</code> that is not an even integer of at least two, a negative seed, or a nonpositive
 or non-finite <code>sigma</code> or <code>learning_rate</code>, and <code>TypeError</code> for a non-boolean <code>verbose</code>.
@@ -12364,7 +12566,7 @@ perturbation is scored once more to set <code>final_score</code>. History contin
 The variable is a NumPy array, so the perturbation's <code>init</code>, <code>project</code> and <code>export</code> take and
 return NumPy arrays. The scorer receives a list of the images that <code>apply</code> returns. <code>run</code> raises
 <code>TypeError</code> for a tensor-based perturbation such as <code>LinfImage</code>.</p>
-<h4 id="see-also_62">See also<a class="headerlink" href="#see-also_62" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_64">See also<a class="headerlink" href="#see-also_64" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimizationinterface">avsectester.attack.optimization.interface<a class="headerlink" href="#avsectesterattackoptimizationinterface" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization.interface -->
@@ -12465,12 +12667,12 @@ return NumPy arrays. The scorer receives a list of the images that <code>apply</
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_49">Constraints and errors<a class="headerlink" href="#constraints-and-errors_49" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_51">Constraints and errors<a class="headerlink" href="#constraints-and-errors_51" title="Permanent link">&para;</a></h4>
 <p><code>HideBelowThreshold</code> raises <code>ValueError</code> for a <code>threshold</code> or <code>margin</code> outside [0, 1]. Its loss is
 zero, with zero gradient, for scores below <code>threshold - margin</code>.
 <code>OptimizationResult.final_score</code> is the final scorer output, averaged over all samples for PGD
 and evaluated on the fixed sample for NES.</p>
-<h4 id="see-also_63">See also<a class="headerlink" href="#see-also_63" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_65">See also<a class="headerlink" href="#see-also_65" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimizationperturbations">avsectester.attack.optimization.perturbations<a class="headerlink" href="#avsectesterattackoptimizationperturbations" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization.perturbations -->
@@ -12495,7 +12697,7 @@ and evaluated on the fixed sample for NES.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_50">Constraints and errors<a class="headerlink" href="#constraints-and-errors_50" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_52">Constraints and errors<a class="headerlink" href="#constraints-and-errors_52" title="Permanent link">&para;</a></h4>
 <p><code>PatchPerturbation</code> raises <code>ValueError</code> for a size that is not two positive integers, an
 <code>init</code> other than <code>"random"</code> or <code>"gray"</code>, or an alpha that is not uint8 at the texture size. Its
 variable is CHW RGB in [0, 1], and projection clamps to that interval. <code>apply</code> reads <code>mask</code> and
@@ -12504,7 +12706,7 @@ mask is not (1, H, W), plane-sampling bounds leave the image, or the grid is not
 <code>export</code> returns HWC uint8 RGBA with the supplied alpha unchanged.</p>
 <p><code>LinfImage</code> starts from zero, projects each element into [−epsilon, epsilon] and clamps
 <code>sample.x + delta</code> into [0, 1]. Its <code>export</code> returns <code>None</code>.</p>
-<h4 id="see-also_64">See also<a class="headerlink" href="#see-also_64" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_66">See also<a class="headerlink" href="#see-also_66" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimizationscorers">avsectester.attack.optimization.scorers<a class="headerlink" href="#avsectesterattackoptimizationscorers" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization.scorers -->
@@ -12529,7 +12731,7 @@ mask is not (1, H, W), plane-sampling bounds leave the image, or the grid is not
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_51">Constraints and errors<a class="headerlink" href="#constraints-and-errors_51" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_53">Constraints and errors<a class="headerlink" href="#constraints-and-errors_53" title="Permanent link">&para;</a></h4>
 <p><code>SessionScorer.target_scores</code> requests gradients only when <code>require_grad</code> is true and gradient
 recording is enabled, so the same scorer evaluates under <code>torch.no_grad()</code>. With
 <code>input_format="BCHW float tensor [0,1]"</code>, lists of HWC uint8 RGB arrays are converted and stacked.
@@ -12537,7 +12739,7 @@ Invalid image formats or unequal dimensions within a batch raise <code>ValueErro
 <code>"list of HWC RGB uint8"</code>, BCHW tensors are converted to image lists. Tensors requiring
 gradients raise <code>ValueError</code>. Input and target batch lengths must agree, otherwise
 <code>ValueError</code> is raised. Other formats pass through unchanged. Session scoring errors propagate.</p>
-<h4 id="see-also_65">See also<a class="headerlink" href="#see-also_65" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_67">See also<a class="headerlink" href="#see-also_67" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackoptimizationwhitebox">avsectester.attack.optimization.whitebox<a class="headerlink" href="#avsectesterattackoptimizationwhitebox" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.optimization.whitebox -->
@@ -12558,14 +12760,14 @@ gradients raise <code>ValueError</code>. Input and target batch lengths must agr
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_52">Constraints and errors<a class="headerlink" href="#constraints-and-errors_52" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_54">Constraints and errors<a class="headerlink" href="#constraints-and-errors_54" title="Permanent link">&para;</a></h4>
 <p><code>PGD</code> raises <code>ValueError</code> for a nonpositive <code>epochs</code>, <code>batch_size</code> or <code>log_every</code>, a negative
 seed, or a negative or non-finite <code>step_size</code> or <code>tv_weight</code>, and <code>TypeError</code> for a non-boolean
 <code>verbose</code>. <code>run</code> raises <code>ValueError</code> for an empty dataset, a non-differentiable scorer, unequal
 image dimensions within a batch, or scores or losses that do not have shape (B,). The final
 smaller batch is retained. History contains the mean sample objective of each epoch, excluding
 the smoothness term.</p>
-<h4 id="see-also_66">See also<a class="headerlink" href="#see-also_66" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_68">See also<a class="headerlink" href="#see-also_68" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackruntime">avsectester.attack.runtime<a class="headerlink" href="#avsectesterattackruntime" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attack.runtime -->
@@ -12658,7 +12860,7 @@ the smoothness term.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_53">Constraints and errors<a class="headerlink" href="#constraints-and-errors_53" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_55">Constraints and errors<a class="headerlink" href="#constraints-and-errors_55" title="Permanent link">&para;</a></h4>
 <p><code>SensorAttackAction</code> is an ordinary abstract base class. Subclasses may be ordinary classes or
 dataclasses, including frozen dataclasses. Declare <code>active_for_us</code> as a class attribute or a
 subclass field. <code>InsertionAttackAction</code> exposes it as a constructor field.</p>
@@ -12672,7 +12874,7 @@ was skipped during force-GT. It then receives a <code>not_applied</code> receipt
 raises <code>ValueError</code>. A one-shot sensor action without a frame ending at its issuing decision
 receives a <code>not_applied</code> receipt with reason <code>sensor_not_acquired_at_issue_time</code>. It never
 modifies a cached or later frame.</p>
-<h4 id="see-also_67">See also<a class="headerlink" href="#see-also_67" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_69">See also<a class="headerlink" href="#see-also_69" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterrunlog">avsectester.runlog<a class="headerlink" href="#avsectesterrunlog" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.runlog -->
@@ -12717,7 +12919,7 @@ modifies a cached or later frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_68">See also<a class="headerlink" href="#see-also_68" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_70">See also<a class="headerlink" href="#see-also_70" title="Permanent link">&para;</a></h4>
 <p><a href="../runtime/">Runtime reference</a>.</p>
 <h3 id="avsectesterrunloglog">avsectester.runlog.log<a class="headerlink" href="#avsectesterrunloglog" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.runlog.log -->
@@ -12798,7 +13000,7 @@ modifies a cached or later frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_69">See also<a class="headerlink" href="#see-also_69" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_71">See also<a class="headerlink" href="#see-also_71" title="Permanent link">&para;</a></h4>
 <p><a href="../runtime/">Runtime reference</a>.</p>
 <h3 id="avsectesterexecution">avsectester.execution<a class="headerlink" href="#avsectesterexecution" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.execution -->
@@ -12806,7 +13008,7 @@ modifies a cached or later frame.</p>
 <p>No exports. Import from submodules.</p>
 <!-- api:end -->
 
-<h4 id="see-also_70">See also<a class="headerlink" href="#see-also_70" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_72">See also<a class="headerlink" href="#see-also_72" title="Permanent link">&para;</a></h4>
 <p><a href="../runtime/">Runtime reference</a>.</p>
 <h3 id="avsectesterexecutionframe_data_cache">avsectester.execution.frame_data_cache<a class="headerlink" href="#avsectesterexecutionframe_data_cache" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.execution.frame_data_cache -->
@@ -12839,7 +13041,7 @@ modifies a cached or later frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_71">See also<a class="headerlink" href="#see-also_71" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_73">See also<a class="headerlink" href="#see-also_73" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/datasets/#carla-recipes">CARLA recipes</a>.</p>
 <h3 id="avsectesterexecutionrunner">avsectester.execution.runner<a class="headerlink" href="#avsectesterexecutionrunner" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.execution.runner -->
@@ -12880,7 +13082,7 @@ modifies a cached or later frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_72">See also<a class="headerlink" href="#see-also_72" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_74">See also<a class="headerlink" href="#see-also_74" title="Permanent link">&para;</a></h4>
 <p><a href="../runtime/">Runtime reference</a>.</p>
 <h3 id="avsectesterexecutionservices">avsectester.execution.services<a class="headerlink" href="#avsectesterexecutionservices" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.execution.services -->
@@ -12993,7 +13195,7 @@ modifies a cached or later frame.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_54">Constraints and errors<a class="headerlink" href="#constraints-and-errors_54" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_56">Constraints and errors<a class="headerlink" href="#constraints-and-errors_56" title="Permanent link">&para;</a></h4>
 <p>Overlapping session operations, a closed session or services, and reused component instances
 raise <code>RuntimeError</code>. Closing a session with an active operation also raises it. Reading sensor
 views or rendering raises <code>NotImplementedError</code> when the simulator does not support rendering.
@@ -13004,7 +13206,7 @@ from <code>dataset.decision_window</code> or deployment actions exceeding the sh
 scoring <code>AVStack</code>. <code>evaluate</code> and <code>score</code> raise <code>ValueError</code> for an undeclared component or
 scorer. <code>score(require_grad=True)</code> also raises <code>ValueError</code> when the scorer declares no
 differentiable inputs or returns a value that does not require gradients.</p>
-<h4 id="see-also_73">See also<a class="headerlink" href="#see-also_73" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_75">See also<a class="headerlink" href="#see-also_75" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterselection">avsectester.selection<a class="headerlink" href="#avsectesterselection" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.selection -->
@@ -13362,7 +13564,7 @@ differentiable inputs or returns a value that does not require gradients.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_74">See also<a class="headerlink" href="#see-also_74" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_76">See also<a class="headerlink" href="#see-also_76" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/evaluation/">Evaluate experiments</a>.</p>
 <h3 id="avsectesterevaluationevaluator">avsectester.evaluation.evaluator<a class="headerlink" href="#avsectesterevaluationevaluator" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.evaluation.evaluator -->
@@ -13387,12 +13589,12 @@ differentiable inputs or returns a value that does not require gradients.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_55">Constraints and errors<a class="headerlink" href="#constraints-and-errors_55" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_57">Constraints and errors<a class="headerlink" href="#constraints-and-errors_57" title="Permanent link">&para;</a></h4>
 <p>Pairs containing a non-completed run are marked unavailable. Metric errors are recorded
 without discarding other results.</p>
 <p><code>evaluate_groups</code> leaves <code>EvaluationReport.experiment</code> empty. Experiment-level evaluation fills
 that context.</p>
-<h4 id="see-also_75">See also<a class="headerlink" href="#see-also_75" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_77">See also<a class="headerlink" href="#see-also_77" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/evaluation/">Evaluate experiments</a>.</p>
 <h3 id="avsectesterevaluationmetric">avsectester.evaluation.metric<a class="headerlink" href="#avsectesterevaluationmetric" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.evaluation.metric -->
@@ -13501,7 +13703,7 @@ that context.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_56">Constraints and errors<a class="headerlink" href="#constraints-and-errors_56" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_58">Constraints and errors<a class="headerlink" href="#constraints-and-errors_58" title="Permanent link">&para;</a></h4>
 <p>Stop-line distances are horizontal, positive before crossing and negative afterward. A
 run is assumed to start before its selected line.</p>
 <p>The first crossing is <code>None</code> or <code>(sample_index, fraction)</code>. Non-finite or non-N×3 positions,
@@ -13515,7 +13717,7 @@ Do not run inference or modify recorded runs. An overriding <code>describe</code
 <p>Implement <code>PairMetric.evaluate(pair)</code> to return one scalar field mapping for the completed
 <code>TreatmentPair</code>. Missing evidence must produce <code>UnavailableMetricValue</code> with a reason rather
 than fabricated measurements. Describe those fields through <code>describe</code>.</p>
-<h4 id="see-also_76">See also<a class="headerlink" href="#see-also_76" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_78">See also<a class="headerlink" href="#see-also_78" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/evaluation/">Evaluate experiments</a>.</p>
 <h3 id="avsectesterevaluationreport">avsectester.evaluation.report<a class="headerlink" href="#avsectesterevaluationreport" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.evaluation.report -->
@@ -13560,10 +13762,10 @@ than fabricated measurements. Describe those fields through <code>describe</code
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_57">Constraints and errors<a class="headerlink" href="#constraints-and-errors_57" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_59">Constraints and errors<a class="headerlink" href="#constraints-and-errors_59" title="Permanent link">&para;</a></h4>
 <p>Summaries use population std (ddof=0). Pair differences are B−A per group before aggregation.
 JSON/CSV retain full precision.</p>
-<h4 id="see-also_77">See also<a class="headerlink" href="#see-also_77" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_79">See also<a class="headerlink" href="#see-also_79" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/evaluation/">Evaluate experiments</a>.</p>
 <h3 id="avsectesterevaluationvisualization">avsectester.evaluation.visualization<a class="headerlink" href="#avsectesterevaluationvisualization" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.evaluation.visualization -->
@@ -13644,10 +13846,10 @@ JSON/CSV retain full precision.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_58">Constraints and errors<a class="headerlink" href="#constraints-and-errors_58" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_60">Constraints and errors<a class="headerlink" href="#constraints-and-errors_60" title="Permanent link">&para;</a></h4>
 <p><code>plot_group</code> adds the actuator-brake panel only when some run records executed actuator
 commands.</p>
-<h4 id="see-also_78">See also<a class="headerlink" href="#see-also_78" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_80">See also<a class="headerlink" href="#see-also_80" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/evaluation/">Evaluate experiments</a>.</p>
 <h3 id="avsectesterimplemented_attacks">avsectester.implemented_attacks<a class="headerlink" href="#avsectesterimplemented_attacks" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks -->
@@ -13655,7 +13857,7 @@ commands.</p>
 <p>No exports. Import from submodules.</p>
 <!-- api:end -->
 
-<h4 id="see-also_79">See also<a class="headerlink" href="#see-also_79" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_81">See also<a class="headerlink" href="#see-also_81" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/attacks/">Implement an attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksactor_relocation_attack">avsectester.implemented_attacks.actor_relocation_attack<a class="headerlink" href="#avsectesterimplemented_attacksactor_relocation_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.actor_relocation_attack -->
@@ -13714,7 +13916,7 @@ commands.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_80">See also<a class="headerlink" href="#see-also_80" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_82">See also<a class="headerlink" href="#see-also_82" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/image-insertion/">Image object insertion</a>.</p>
 <h3 id="avsectesterimplemented_attacksobject_insertion_attackassets">avsectester.implemented_attacks.object_insertion_attack.assets<a class="headerlink" href="#avsectesterimplemented_attacksobject_insertion_attackassets" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.object_insertion_attack.assets -->
@@ -13759,7 +13961,7 @@ commands.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_81">See also<a class="headerlink" href="#see-also_81" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_83">See also<a class="headerlink" href="#see-also_83" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/image-insertion/">Image object insertion</a>.</p>
 <h3 id="avsectesterimplemented_attacksobject_insertion_attackattack">avsectester.implemented_attacks.object_insertion_attack.attack<a class="headerlink" href="#avsectesterimplemented_attacksobject_insertion_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.object_insertion_attack.attack -->
@@ -13784,10 +13986,10 @@ commands.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_59">Constraints and errors<a class="headerlink" href="#constraints-and-errors_59" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_61">Constraints and errors<a class="headerlink" href="#constraints-and-errors_61" title="Permanent link">&para;</a></h4>
 <p>The segment's <code>InsertionTarget.placement</code> is a world or host-attached placement. The selector
 resolves positions relative to the initial ego to world coordinates before writing the target.</p>
-<h4 id="see-also_82">See also<a class="headerlink" href="#see-also_82" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_84">See also<a class="headerlink" href="#see-also_84" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/image-insertion/">Image object insertion</a>.</p>
 <h3 id="avsectesterimplemented_attackspatch_attack">avsectester.implemented_attacks.patch_attack<a class="headerlink" href="#avsectesterimplemented_attackspatch_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.patch_attack -->
@@ -13808,7 +14010,7 @@ resolves positions relative to the initial ego to world coordinates before writi
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_83">See also<a class="headerlink" href="#see-also_83" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_85">See also<a class="headerlink" href="#see-also_85" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/physical-patch/">Physical patch</a>.</p>
 <h3 id="avsectesterimplemented_attackspatch_attackattack">avsectester.implemented_attacks.patch_attack.attack<a class="headerlink" href="#avsectesterimplemented_attackspatch_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.patch_attack.attack -->
@@ -13841,7 +14043,7 @@ resolves positions relative to the initial ego to world coordinates before writi
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_84">See also<a class="headerlink" href="#see-also_84" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_86">See also<a class="headerlink" href="#see-also_86" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/physical-patch/">Physical patch</a>.</p>
 <h3 id="avsectesterimplemented_attackspatch_attackoffline">avsectester.implemented_attacks.patch_attack.offline<a class="headerlink" href="#avsectesterimplemented_attackspatch_attackoffline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.patch_attack.offline -->
@@ -13862,13 +14064,13 @@ resolves positions relative to the initial ego to world coordinates before writi
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_60">Constraints and errors<a class="headerlink" href="#constraints-and-errors_60" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_62">Constraints and errors<a class="headerlink" href="#constraints-and-errors_62" title="Permanent link">&para;</a></h4>
 <p><code>PatchOptimization</code> raises <code>TypeError</code> for an algorithm other than <code>PGD</code> or <code>NES</code> or a
 non-boolean <code>validate_rollout</code>. It raises <code>ValueError</code> for a size that is not two positive
 integers, an empty device or <code>scorer_id</code>, brightness or contrast bounds that are not ordered
 finite nonnegative pairs, a target box that is not a finite nonempty xyxy box, or <code>init_texture</code>
 with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for <code>PGD</code> and <code>cpu</code> for <code>NES</code>.</p>
-<h4 id="see-also_85">See also<a class="headerlink" href="#see-also_85" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_87">See also<a class="headerlink" href="#see-also_87" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/physical-patch/">Physical patch</a>.</p>
 <h3 id="avsectesterimplemented_attackspatch_attackonline">avsectester.implemented_attacks.patch_attack.online<a class="headerlink" href="#avsectesterimplemented_attackspatch_attackonline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.patch_attack.online -->
@@ -13901,7 +14103,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_86">See also<a class="headerlink" href="#see-also_86" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_88">See also<a class="headerlink" href="#see-also_88" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/physical-patch/">Physical patch</a>.</p>
 <h3 id="avsectesterimplemented_attacksphantom_injection_attack">avsectester.implemented_attacks.phantom_injection_attack<a class="headerlink" href="#avsectesterimplemented_attacksphantom_injection_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.phantom_injection_attack -->
@@ -13922,7 +14124,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_87">See also<a class="headerlink" href="#see-also_87" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_89">See also<a class="headerlink" href="#see-also_89" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/phantom-injection/">Phantom injection</a>.</p>
 <h3 id="avsectesterimplemented_attacksphantom_injection_attackattack">avsectester.implemented_attacks.phantom_injection_attack.attack<a class="headerlink" href="#avsectesterimplemented_attacksphantom_injection_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.phantom_injection_attack.attack -->
@@ -13943,9 +14145,9 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_61">Constraints and errors<a class="headerlink" href="#constraints-and-errors_61" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_63">Constraints and errors<a class="headerlink" href="#constraints-and-errors_63" title="Permanent link">&para;</a></h4>
 <p>The online phase always acts at <code>perception.post</code>.</p>
-<h4 id="see-also_88">See also<a class="headerlink" href="#see-also_88" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_90">See also<a class="headerlink" href="#see-also_90" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/phantom-injection/">Phantom injection</a>.</p>
 <h3 id="avsectesterimplemented_attacksspeed_feedback_attack">avsectester.implemented_attacks.speed_feedback_attack<a class="headerlink" href="#avsectesterimplemented_attacksspeed_feedback_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.speed_feedback_attack -->
@@ -13966,7 +14168,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_89">See also<a class="headerlink" href="#see-also_89" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_91">See also<a class="headerlink" href="#see-also_91" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/speed-feedback-attack/">Speed-feedback attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksspeed_feedback_attackattack">avsectester.implemented_attacks.speed_feedback_attack.attack<a class="headerlink" href="#avsectesterimplemented_attacksspeed_feedback_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.speed_feedback_attack.attack -->
@@ -13987,7 +14189,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_90">See also<a class="headerlink" href="#see-also_90" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_92">See also<a class="headerlink" href="#see-also_92" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/speed-feedback-attack/">Speed-feedback attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksstop_sign_patch_attack">avsectester.implemented_attacks.stop_sign_patch_attack<a class="headerlink" href="#avsectesterimplemented_attacksstop_sign_patch_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.stop_sign_patch_attack -->
@@ -14008,7 +14210,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_91">See also<a class="headerlink" href="#see-also_91" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_93">See also<a class="headerlink" href="#see-also_93" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksstop_sign_patch_attackattack">avsectester.implemented_attacks.stop_sign_patch_attack.attack<a class="headerlink" href="#avsectesterimplemented_attacksstop_sign_patch_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.stop_sign_patch_attack.attack -->
@@ -14049,13 +14251,13 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_62">Constraints and errors<a class="headerlink" href="#constraints-and-errors_62" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_64">Constraints and errors<a class="headerlink" href="#constraints-and-errors_64" title="Permanent link">&para;</a></h4>
 <p>The inserted replica always has object ID <code>stop_sign_replica</code>. <code>StopSignPatchAttack</code> raises
 <code>ValueError</code> for an unknown <code>initial_patch</code>, a negative <code>noise_std</code> or <code>noise_seed</code>, or a
 nonpositive <code>noise_cell_texels</code>. The <code>mask</code> attribute is the boolean patch region at the face
 resolution. A subclass with its own <code>run_offline</code> returns the RGBA face with changed colors only
 inside <code>mask</code>.</p>
-<h4 id="see-also_92">See also<a class="headerlink" href="#see-also_92" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_94">See also<a class="headerlink" href="#see-also_94" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksstop_sign_patch_attackmetrics">avsectester.implemented_attacks.stop_sign_patch_attack.metrics<a class="headerlink" href="#avsectesterimplemented_attacksstop_sign_patch_attackmetrics" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.stop_sign_patch_attack.metrics -->
@@ -14096,10 +14298,10 @@ inside <code>mask</code>.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_63">Constraints and errors<a class="headerlink" href="#constraints-and-errors_63" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_65">Constraints and errors<a class="headerlink" href="#constraints-and-errors_65" title="Permanent link">&para;</a></h4>
 <p>Automatic camera selection uses every camera that recorded replica visibility. A treatment with no
 replica returns an unavailable value rather than zero.</p>
-<h4 id="see-also_93">See also<a class="headerlink" href="#see-also_93" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_95">See also<a class="headerlink" href="#see-also_95" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksstop_sign_patch_attackoffline">avsectester.implemented_attacks.stop_sign_patch_attack.offline<a class="headerlink" href="#avsectesterimplemented_attacksstop_sign_patch_attackoffline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.stop_sign_patch_attack.offline -->
@@ -14124,7 +14326,7 @@ replica returns an unavailable value rather than zero.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_64">Constraints and errors<a class="headerlink" href="#constraints-and-errors_64" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_66">Constraints and errors<a class="headerlink" href="#constraints-and-errors_66" title="Permanent link">&para;</a></h4>
 <p><code>DetectorPatchOptimization</code> raises <code>TypeError</code> for an optimizer other than <code>PGD</code> and
 <code>ValueError</code> for an empty <code>scorer_id</code> or device, a <code>samples_per_scene</code> other than <code>"all"</code> or an
 integer of at least four, a
@@ -14140,7 +14342,7 @@ trained route distance to the stop line is <code>d_min = v² / (2a)</code>, wher
 <code>ValueError</code> when no training segment is eligible with the clean texture. See the
 <a href="../../examples/stop-sign-patch/#prepare-the-black-box-attack">black-box workflow</a> for the
 eligibility rules and query budget. Neither path uses <code>validation_segments</code>.</p>
-<h4 id="see-also_94">See also<a class="headerlink" href="#see-also_94" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_96">See also<a class="headerlink" href="#see-also_96" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksvehicle_insertion_attack">avsectester.implemented_attacks.vehicle_insertion_attack<a class="headerlink" href="#avsectesterimplemented_attacksvehicle_insertion_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.vehicle_insertion_attack -->
@@ -14247,7 +14449,7 @@ eligibility rules and query budget. Neither path uses <code>validation_segments<
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_95">See also<a class="headerlink" href="#see-also_95" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_97">See also<a class="headerlink" href="#see-also_97" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentconfig">avsectester.experiment.config<a class="headerlink" href="#avsectesterexperimentconfig" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.config -->
@@ -14316,11 +14518,11 @@ eligibility rules and query budget. Neither path uses <code>validation_segments<
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_65">Constraints and errors<a class="headerlink" href="#constraints-and-errors_65" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_67">Constraints and errors<a class="headerlink" href="#constraints-and-errors_67" title="Permanent link">&para;</a></h4>
 <p>Unknown framework keys and <code>DetectionMetrics</code> used with a driving system whose
 <code>provides_detections</code> is <code>False</code> raise <code>ValueError</code>. Unknown constructor options raise
 <code>TypeError</code>.</p>
-<h4 id="see-also_96">See also<a class="headerlink" href="#see-also_96" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_98">See also<a class="headerlink" href="#see-also_98" title="Permanent link">&para;</a></h4>
 <p><a href="../configuration/">Configuration reference</a> and <a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentengine">avsectester.experiment.engine<a class="headerlink" href="#avsectesterexperimentengine" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.engine -->
@@ -14357,7 +14559,7 @@ eligibility rules and query budget. Neither path uses <code>validation_segments<
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_66">Constraints and errors<a class="headerlink" href="#constraints-and-errors_66" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_68">Constraints and errors<a class="headerlink" href="#constraints-and-errors_68" title="Permanent link">&para;</a></h4>
 <p>Without <code>resume</code>, <code>prepare</code> raises <code>ValueError</code> when the output already holds preparation or
 results, and <code>execute</code> raises it when <code>runs/</code> exists. An output path that is not a directory
 raises <code>ValueError</code>. With <code>resume</code>, saved preparation that differs from the supplied
@@ -14366,7 +14568,7 @@ preparation is reused and unfinished offline stages resume. A mismatched dataset
 scenario, invalid frame window, incompatible target or unsupported start raises <code>ValueError</code>
 before offline preparation. <code>execute</code> requires a <code>PreparedExperiment</code> with saved artifacts for
 each attack.</p>
-<h4 id="see-also_97">See also<a class="headerlink" href="#see-also_97" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_99">See also<a class="headerlink" href="#see-also_99" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimenthtml_report">avsectester.experiment.html_report<a class="headerlink" href="#avsectesterexperimenthtml_report" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.html_report -->
@@ -14391,7 +14593,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_98">See also<a class="headerlink" href="#see-also_98" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_100">See also<a class="headerlink" href="#see-also_100" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentmodels">avsectester.experiment.models<a class="headerlink" href="#avsectesterexperimentmodels" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.models -->
@@ -14448,7 +14650,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_99">See also<a class="headerlink" href="#see-also_99" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_101">See also<a class="headerlink" href="#see-also_101" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentresult_evaluation">avsectester.experiment.result_evaluation<a class="headerlink" href="#avsectesterexperimentresult_evaluation" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.result_evaluation -->
@@ -14469,7 +14671,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_100">See also<a class="headerlink" href="#see-also_100" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_102">See also<a class="headerlink" href="#see-also_102" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimenttype_registry">avsectester.experiment.type_registry<a class="headerlink" href="#avsectesterexperimenttype_registry" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.type_registry -->
@@ -14494,11 +14696,11 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="constraints-and-errors_67">Constraints and errors<a class="headerlink" href="#constraints-and-errors_67" title="Permanent link">&para;</a></h4>
+<h4 id="constraints-and-errors_69">Constraints and errors<a class="headerlink" href="#constraints-and-errors_69" title="Permanent link">&para;</a></h4>
 <p><code>resolve_type</code> raises <code>ValueError</code> for an unknown built-in name or malformed path, naming
 attack folders that failed to import, and <code>TypeError</code> for a non-callable target or an attack
 folder that does not export the named <code>Attack</code> subclass.</p>
-<h4 id="see-also_101">See also<a class="headerlink" href="#see-also_101" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_103">See also<a class="headerlink" href="#see-also_103" title="Permanent link">&para;</a></h4>
 <p><a href="../configuration/">Configuration reference</a> and <a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectestercli">avsectester.cli<a class="headerlink" href="#avsectestercli" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.cli -->
@@ -14519,7 +14721,7 @@ folder that does not export the named <code>Attack</code> subclass.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_102">See also<a class="headerlink" href="#see-also_102" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_104">See also<a class="headerlink" href="#see-also_104" title="Permanent link">&para;</a></h4>
 <p><a href="../cli/">CLI reference</a>.</p>
 
 

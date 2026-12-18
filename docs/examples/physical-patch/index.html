@@ -2004,13 +2004,15 @@ and defaults to <code>static.prop.mesh</code> with the packaged IronPlank asset 
 Set <code>PatchAttack.prop_mesh_path</code> to select another mesh. Other prop blueprints require
 <code>prop_mesh_path=None</code>. The installation orientation is calibrated for the default mesh and is
 not guaranteed for other meshes or props. The default mesh's native UV mapping crops the right
-edge of the texture.
-The NuRec configuration uses <code>deployment: sensor</code> to composite into the selected camera capture.
+edge of the texture.</p>
+<p>The NuRec configuration uses <code>deployment: sensor</code> to composite into the selected camera capture.
 See <a href="../../guides/simulators/">Simulators</a> for geometry and occlusion behavior.
 The CARLA mesh requires the mounted AdditionalMaps pack on both maps, including <code>Town10HD_Opt</code>.
 See <a href="../../getting-started/installation/#carla-map-packs">CARLA map packs</a>.</p>
+<p>The CARLA world deployment is unavailable with frame harmonization. See
+<a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for compatible insertion.</p>
 <p>Scaling a CARLA prop mesh to arbitrary requested panel dimensions is <strong>Not yet implemented.</strong>
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>Use the recorded camera input, deployment receipts and driving metrics described in
 <a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains the

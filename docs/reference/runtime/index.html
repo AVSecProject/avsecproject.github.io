@@ -2455,8 +2455,9 @@ cameras. <code>SimulatorRuntime.sensors</code> lists all views. <code>camera_sen
 <code>SensorView.objects</code> contains the inserted objects associated with the capture.</p>
 <p><code>object_masks</code> maps those same object IDs to boolean H×W masks of visible pixels in <code>data</code>.
 Each mask's pixel count equals the corresponding <code>ObjectVisibility.visible_pixels</code>.
-<code>composition</code> exists only for composite insertion. It describes how the framework composed
-objects into <code>data</code>, and <code>composition.plan.apply(composition.background).image</code> reproduces it.
+<code>composition</code> describes how the framework composed objects into <code>data</code>.
+<code>composition.plan.apply(composition.background).image</code> reproduces it. The record is
+available for composite insertion and for scene insertion with a visible editable overlay.
 Other captures have <code>composition=None</code>. <code>object_occlusion</code> is <code>geometry</code>, <code>rendered_probes</code> or
 <code>scene_render</code>. Scene insertion uses <code>occlusion_tolerance_m=0.0</code>. See
 <a href="../../guides/simulators/#inserted-world-objects">Simulators</a> for insertion and visibility behavior.</p>

@@ -2509,7 +2509,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -2931,7 +2931,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3074,6 +3074,11 @@ set them.</p>
 <td><code>external_driving_system</code></td>
 <td><code>null</code></td>
 <td>Lifecycle plugin for <code>ego_control: ros2</code></td>
+</tr>
+<tr>
+<td><code>harmonizer</code></td>
+<td><code>null</code></td>
+<td><a href="../../guides/simulators/#image-harmonization">Frame harmonizer</a> for <code>ego_control: framework</code></td>
 </tr>
 </tbody>
 </table>
@@ -3337,6 +3342,11 @@ from <code>NuRecDataset</code>. Reset requires <code>ScenarioStart</code>. Const
 <td>Nonnegative scene occlusion tolerance in meters. Applies only to composite insertion</td>
 </tr>
 <tr>
+<td><code>harmonizer</code></td>
+<td><code>null</code></td>
+<td><a href="../../guides/simulators/#image-harmonization">Frame harmonizer</a></td>
+</tr>
+<tr>
 <td><code>traffic</code></td>
 <td><code>null</code></td>
 <td>Optional <code>AlpaSimTraffic</code></td>
@@ -3424,7 +3434,8 @@ multiples of that step. Selection requires <code>history_steps - 1</code> preced
 Traffic configuration affects preparation identity. One segment file can describe both modes.
 <a href="../cli/#automatic-local-services">Run</a> manages the services.</p>
 <h3 id="carla-with-nurec-settings">CARLA with NuRec settings<a class="headerlink" href="#carla-with-nurec-settings" title="Permanent link">&para;</a></h3>
-<p><code>CarlaNuRecSimulator</code> accepts the NuRec scene, renderer, navigation and object options above.
+<p><code>CarlaNuRecSimulator</code> accepts the NuRec scene, renderer, navigation, object and <code>harmonizer</code>
+options above.
 CARLA supplies physics, so <code>dynamics</code>, <code>physics_update_mode</code>, <code>ground_mesh</code> and <code>traffic</code> are
 not options for this simulator. The decision period must be a whole number of CARLA physics ticks.</p>
 <table>
@@ -3532,9 +3543,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

@@ -2065,12 +2065,15 @@ pattern.</p>
 <p>Capture a view with the object inserted. Pass its camera, <code>cam_from_world</code>, the placed object
 sequence and <code>object_masks[object_id]</code> as <code>scene_visibility</code> to <code>plan_composite</code>. Composite
 candidate colors over a clean render of the same frame. This works for composite and scene
-insertion. With composite insertion, <code>SensorView.composition</code> also retains the background and plan
-of the capture. In geometry occlusion mode, a clean view can build a plan through <code>composite_plan</code>.
+insertion. When present, <code>SensorView.composition</code> retains the capture's background and plan.
+In geometry occlusion mode, a clean view can build a plan through <code>composite_plan</code>.
 The <a href="../simulators/#inserted-world-objects">Simulator guide</a> describes these views.</p>
 <p>Plans fix object geometry, so gradients reach surface colors only.</p>
 <p><strong>Not yet implemented.</strong> Shape optimization. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/6bd90ec08b7a6b14968d04b88a0f81f547a7974a/docs/development/TODO.md#attacks">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#attacks">TODO</a>.</p>
+<p>With a frame harmonizer, <code>SensorView.composition.background</code> is the harmonized nominal frame
+on which deployment and differentiable composition overlay the editable texels. See
+<a href="../simulators/#image-harmonization">Image harmonization</a>.</p>
 <p>Differentiable harmonizers use the same floating-point computation during optimization and
 deployment, followed by uint8 rounding for deployment. This example checks that equivalence and
 backpropagates through <code>ExposureHarmonizer</code>:</p>
