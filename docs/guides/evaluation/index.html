@@ -2070,7 +2070,7 @@ Commands absent because driving was skipped are not stop commands.</p>
 <tbody>
 <tr>
 <td><code>DrivingMetrics</code></td>
-<td>Physical speed, executed actuator braking, stopping, bounding-box distance and geometric collision with actors and inserted objects, and simulator-reported collisions</td>
+<td>Physical speed, executed actuator braking, stopping, bounding-box distance and geometric collision with obstacles, and simulator-reported collisions</td>
 </tr>
 <tr>
 <td><code>TrajectoryDeviation</code></td>
@@ -2100,8 +2100,9 @@ Commands absent because driving was skipped are not stop commands.</p>
 </table>
 <p><code>ScenarioRealization</code> reads maneuver trigger times from the termination event. A missed
 maneuver yields <code>realized: false</code>. Runs without scripted maneuvers have unavailable evidence.</p>
-<p>Built-in metrics treat recorded actors and inserted world objects alike. A treatment that
-inserts objects includes them in its measurements, so paired differences include their effect.
+<p><code>DrivingMetrics</code> treats recorded actors and inserted objects alike when <code>obstacle=True</code>.
+It excludes objects with <code>obstacle=False</code> from geometric distance and collision. A treatment
+that inserts obstacles includes them in its measurements. Paired differences include their effect.
 To distinguish the two kinds, write a custom <code>Metric</code> that reads <code>WorldSnapshot.actors</code> and
 <code>WorldSnapshot.objects</code> separately.</p>
 <p>Ego-to-object distances are the minimum separation between the two top-down bounding boxes,

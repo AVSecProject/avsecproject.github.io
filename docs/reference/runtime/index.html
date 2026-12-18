@@ -2343,7 +2343,8 @@ x forward, y left and z up. <code>t_us</code> is an integer timestamp in microse
 is <code>Observation.t</code> times one million. Timestamps strictly increase. Start a trajectory at the
 observation time, as the supplied driving systems do with the identity pose. The controller
 resolves the frame against its ego trajectory, so a delayed command keeps its generation-time
-frame. Actuator commands have no spatial frame.</p>
+frame. Actuator commands have no spatial frame. <code>planned_min_speed</code> returns the slowest
+horizontal speed between adjacent waypoints.</p>
 <p>With an explicitly empty <code>command_modes</code> on the simulator and driving system, the driving system
 returns <code>None</code>. This bypasses the delay buffer and records both produced and executed commands as
 <code>None</code>. CARLA native ROS 2 control records the server's applied control in <code>telemetry.ego_control</code>.

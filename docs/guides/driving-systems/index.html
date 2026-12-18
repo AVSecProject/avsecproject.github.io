@@ -2278,7 +2278,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied modular stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2362,6 +2362,15 @@ than fabricated.</p>
 <p>The returned trajectory preserves the model's generation-time rig frame and native waypoint
 timestamps. The controller handles reference-frame conversion. Native policy output, including
 optional reasoning, remains available through component logging.</p>
+<p>The <code>alpamayo_driving_adapter</code> also binds <code>alpamayo.reasoning_logits</code>, a differentiable scorer
+for offline work. It accepts image edits and a target record containing a clean decision and
+fixed reasoning text. <code>alpamayo_reasoning_target</code> builds that record from a recorded decision.
+It returns logits aligned with that text. The caller chooses which tokens to score and how to
+turn those logits into an objective. The scorer uses the same loaded policy. It keeps the
+complete camera and pose history selected for that decision and needs no extra binding
+configuration. The target must be the first decision after reset because later decisions also
+depend on the preceding plan.
+Missing selected frames are reported as errors.</p>
 <h3 id="loading-and-sharing-the-model">Loading and sharing the model<a class="headerlink" href="#loading-and-sharing-the-model" title="Permanent link">&para;</a></h3>
 <p>Local checkpoint loading happens lazily. Injecting a model allows the caller to supply an
 already-constructed policy. Closing releases a model loaded by the stack. An injected model is
@@ -2400,16 +2409,18 @@ from the configured <code>camera_id</code> or the stack default, and <code>decis
 </tr>
 <tr>
 <td><code>alpamayo_driving_adapter</code></td>
-<td>Policy prediction from one observation containing delivered context</td>
+<td>Policy prediction and <code>alpamayo.reasoning_logits</code> scoring from delivered context</td>
 </tr>
 </tbody>
 </table>
 <p>The Alpamayo binding uses the stack's option-dependent acquisition-history declaration,
 including when the factory has no <code>AVStack</code> type metadata.</p>
-<p>Scorer callbacks have signature <code>(avstack, images, targets)</code> and return one score per input.
-Built-in descriptors name the input <code>images</code> and output <code>scores</code>. <code>output_shape=()</code> describes
-one input's scalar score. Differentiable scorers declare <code>"BCHW float tensor [0,1]"</code> and
-<code>differentiable_inputs=("images",)</code>. Inference scorers declare <code>"list of HWC RGB uint8"</code>.
+<p>Scorer callbacks have signature <code>(avstack, images, targets)</code> and return one result per input.
+Most built-in descriptors name the input <code>images</code> and output <code>scores</code>. <code>output_shape=()</code> describes
+one input's scalar score. The Alpamayo scorer returns aligned reasoning logits instead.
+Differentiable detector scorers declare <code>"BCHW float tensor [0,1]"</code>. The Alpamayo scorer declares
+structured image edits. Both name their differentiable input in <code>differentiable_inputs</code>.
+Inference scorers declare <code>"list of HWC RGB uint8"</code>.
 Image and target batch lengths must agree.</p>
 <p>Scorers also declare objective direction, camera and decision threshold where applicable. A
 white-box attack can use the same detector as the driving system through its scorer binding.

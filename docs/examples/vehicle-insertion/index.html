@@ -1915,7 +1915,7 @@ and the YOLOX weights used by the supplied rule-based driving system.</p>
 </blockquote>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <p>Run the supplied configuration from the repository root:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_vehicle_insertion_modular_2604.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_vehicle_insertion_modular_2604.yaml
 </code></pre></div>
 <p>The configuration uses <code>NuRecSimulator</code> with <code>object_insertion: scene</code>, the front-wide camera
 and <code>lidar_gt_top_p128</code>. Its <code>modular</code> name refers to <code>RuleBasedAVStack</code>. Service startup follows
@@ -1945,7 +1945,7 @@ origin, with the wheels resting on z = 0. The file already contains face colors,
 <p>The supplied <code>real_car.ply</code> is a white low-polygon body without wheels.
 <code>real_car_painted.ply</code> scales it to 4.2 m × 1.9 m × 1.6 m and adds body paint, dark window
 panes, lights, a plate and four wheels, with simple shading baked into its colors.
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
 <code>real_car.ply</code>. Both are illustrative assets. Replace the asset specification to use another
 model. The attack has no default model.</p>
 <h2 id="selection-and-placement">Selection and placement<a class="headerlink" href="#selection-and-placement" title="Permanent link">&para;</a></h2>

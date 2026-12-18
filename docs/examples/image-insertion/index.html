@@ -2003,9 +2003,9 @@ dataset.</p>
 </blockquote>
 <h2 id="configurations">Configurations<a class="headerlink" href="#configurations" title="Permanent link">&para;</a></h2>
 <p>For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_object_insertion.yaml
-docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_object_insertion.yaml
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/nuscenes_object_insertion.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_object_insertion.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_object_insertion.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nuscenes_object_insertion.yaml
 </code></pre></div>
 <h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
 <p>The selector checks visibility in clean camera views and stores each placement in an
@@ -2040,7 +2040,7 @@ the insertion covers every due frame in the issuing decision's interval. See
 <a href="../../reference/runtime/#attack-actions">action timing</a>.</p>
 <p>This attack modifies only the selected camera image.
 <strong>Not yet implemented.</strong> Insertion into LiDAR or other non-camera sensors. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
 <h2 id="harmonization-and-custom-assets">Harmonization and custom assets<a class="headerlink" href="#harmonization-and-custom-assets" title="Permanent link">&para;</a></h2>
 <p>Use <code>ExposureHarmonizer</code> for differentiable exposure matching. <code>Harmonizer</code> formulas, nominal
 textures, shared deployment/optimization calculations and custom interfaces are in the

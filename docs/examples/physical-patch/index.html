@@ -1959,9 +1959,9 @@ simulator.</p>
 </blockquote>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <p>For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_patch.yaml
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_patch_optimized.yaml
-docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_patch.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_patch.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_patch_optimized.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_patch.yaml
 </code></pre></div>
 <h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
 <p><code>VisibleHostSelector</code> ranks hosts within each eligible window and stores the placement in an
@@ -2012,7 +2012,7 @@ See <a href="../../getting-started/installation/#carla-map-packs">CARLA map pack
 <p>The CARLA world deployment is unavailable with frame harmonization. See
 <a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for compatible insertion.</p>
 <p>Scaling a CARLA prop mesh to arbitrary requested panel dimensions is <strong>Not yet implemented.</strong>
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>Use the recorded camera input, deployment receipts and driving metrics described in
 <a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains the

@@ -1794,6 +1794,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterlogging_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.logging_config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterserialization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2117,6 +2128,17 @@
     <span class="md-ellipsis">
       
         avsectester.closed_loop.avstacks.implemented.alpamayo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopavstacksimplementedalpamayo_reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.avstacks.implemented.alpamayo_reasoning
       
     </span>
   </a>
@@ -3704,6 +3726,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterlogging_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.logging_config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterserialization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4027,6 +4060,17 @@
     <span class="md-ellipsis">
       
         avsectester.closed_loop.avstacks.implemented.alpamayo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopavstacksimplementedalpamayo_reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.avstacks.implemented.alpamayo_reasoning
       
     </span>
   </a>
@@ -5422,6 +5466,10 @@
 </tr>
 <tr>
 <td>L0</td>
+<td><a href="#avsectesterlogging_config"><code>avsectester.logging_config</code></a></td>
+</tr>
+<tr>
+<td>L0</td>
 <td><a href="#avsectesterserialization"><code>avsectester.serialization</code></a></td>
 </tr>
 <tr>
@@ -5539,6 +5587,10 @@
 <tr>
 <td>L2</td>
 <td><a href="#avsectesterclosed_loopavstacksimplementedalpamayo"><code>avsectester.closed_loop.avstacks.implemented.alpamayo</code></a></td>
+</tr>
+<tr>
+<td>L2</td>
+<td><a href="#avsectesterclosed_loopavstacksimplementedalpamayo_reasoning"><code>avsectester.closed_loop.avstacks.implemented.alpamayo_reasoning</code></a></td>
 </tr>
 <tr>
 <td>L2</td>
@@ -6444,6 +6496,25 @@ or an interpolation fraction outside [0, 1].</p>
 <p><code>project_box</code> includes curved f-theta edge projections and returns <code>None</code> when the box lies
 behind the camera or outside the image. It raises <code>ValueError</code> for an extent that is not three
 finite nonnegative values, non-finite poses or an undefined camera projection.</p>
+<h3 id="avsectesterlogging_config">avsectester.logging_config<a class="headerlink" href="#avsectesterlogging_config" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.logging_config -->
+<p>Configure the framework logger for command-line progress messages.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configure_logging() -&gt; None</code></td>
+<td>Configure one stderr handler from <code>AVSECTESTER_LOG_LEVEL</code>.</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
 <h3 id="avsectesterserialization">avsectester.serialization<a class="headerlink" href="#avsectesterserialization" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.serialization -->
 <p>Shared JSON-compatible serialization and independent in-memory snapshots.</p>
@@ -6613,7 +6684,7 @@ attributes raise Python's <code>ImportError</code> and <code>AttributeError</cod
 <td>One ROS message as its interface type and ordinary field values.</td>
 </tr>
 <tr>
-<td><code>ActorState(pose: Any, velocity: tuple[float, float, float] | None = None, category: str | None = None, extent: tuple[float, float, float] | None = None, box_center: tuple[float, float, float] = (0.0, 0.0, 0.0), box_rotation: tuple[float, float, float] = (0.0, 0.0, 0.0))</code></td>
+<td><code>ActorState(pose: Any, velocity: tuple[float, float, float] | None = None, category: str | None = None, extent: tuple[float, float, float] | None = None, box_center: tuple[float, float, float] = (0.0, 0.0, 0.0), box_rotation: tuple[float, float, float] = (0.0, 0.0, 0.0), obstacle: bool = True)</code></td>
 <td>An actor's world-from-origin pose, world velocity in m/s and optional box geometry.</td>
 </tr>
 <tr>
@@ -6679,6 +6750,10 @@ attributes raise Python's <code>ImportError</code> and <code>AttributeError</cod
 <tr>
 <td><code>validate_command_modes(command: Control, modes: frozenset[str] | None) -&gt; None</code></td>
 <td>Validate the fields consumed by a simulator or independently called dynamics model.</td>
+</tr>
+<tr>
+<td><code>planned_min_speed(trajectory: Sequence[Any]) -&gt; float</code></td>
+<td>Return the slowest horizontal speed between adjacent waypoints of <code>Control.trajectory</code>.</td>
 </tr>
 <tr>
 <td><code>read_camera_rgb(observation: Observation, camera: str | None = None) -&gt; tuple[str, np.ndarray] | None</code></td>
@@ -8120,8 +8195,12 @@ differentiable inputs or the returned value does not require gradients.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>ALPASIM_CAMERA_IDS = ("camera_front_wide_120fov", "camera_front_tele_30fov", "camera_cross_left_120fov", "camera_cross_right_120fov")</code></td>
+<td>Cameras of AlpaSim's Alpamayo 1.5 driver configuration.</td>
+</tr>
+<tr>
 <td><code>alpamayo_driving_adapter(factory)</code></td>
-<td>Bind one <code>policy</code> component (observation → Control) and no scorers.</td>
+<td>Bind the policy and differentiable teacher-forced reasoning-logit scorer.</td>
 </tr>
 <tr>
 <td><code>AlpamayoAVStack(checkpoint_path: str | Path | None = None, camera_ids: list[str] | None = None, device: str = "cuda:0", context_length: int = 4, frame_subsample: int = 1, output_frequency_hz: int = 10, model: Any | None = None, seed: int | None = None)</code></td>
@@ -8190,6 +8269,49 @@ before reset, raises <code>RuntimeError</code>.</p>
 <code>observation</code>.</p>
 <h4 id="see-also_23">See also<a class="headerlink" href="#see-also_23" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/driving-systems/">Driving systems</a>.</p>
+<h3 id="avsectesterclosed_loopavstacksimplementedalpamayo_reasoning">avsectester.closed_loop.avstacks.implemented.alpamayo_reasoning<a class="headerlink" href="#avsectesterclosed_loopavstacksimplementedalpamayo_reasoning" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.closed_loop.avstacks.implemented.alpamayo_reasoning -->
+<p>Teacher-forced Alpamayo reasoning logits for white-box image attacks.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALPAMAYO_REASONING_SCORER_ID = "alpamayo.reasoning_logits"</code></td>
+<td>Scorer bound to teacher-forced Alpamayo rationale logits.</td>
+</tr>
+<tr>
+<td><code>AlpamayoImageEdit(image_index: int, image_chw: Any, baseline_chw: Any)</code></td>
+<td>One differentiable CHW image and the clean composite at the same input index.</td>
+</tr>
+<tr>
+<td><code>AlpamayoReasoningMetadata(tokenizer: Any, traj_token_start_idx: int, traj_vocab_size: int)</code></td>
+<td>The local checkpoint's text tokenizer and masked trajectory-token range.</td>
+</tr>
+<tr>
+<td><code>AlpamayoReasoningTarget(observation: Observation, policy_record: Mapping[str, Any], rationale_text: str, camera_ids: tuple[str, ...], inference_seed: int, selected_images: tuple[AlpamayoSelectedImage, ...])</code></td>
+<td>Fixed clean decision conditions for one teacher-forced rationale.</td>
+</tr>
+<tr>
+<td><code>AlpamayoSelectedImage(camera_id: str, capture_time_s: float, image_index: int, image_hwc: Any)</code></td>
+<td>One selected camera image, on the local decision clock, in model input order.</td>
+</tr>
+<tr>
+<td><code>alpamayo_reasoning_metadata(adapter: driving_adapter.DrivingAdapter) -&gt; AlpamayoReasoningMetadata</code></td>
+<td>Read tokenizer and masked trajectory-token range from the local checkpoint.</td>
+</tr>
+<tr>
+<td><code>alpamayo_reasoning_target(observation: Observation, components: Mapping[str, Any], camera_ids: Sequence[str]) -&gt; AlpamayoReasoningTarget</code></td>
+<td>Build a scorer-defined target from a first clean decision after reset.</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
 <h3 id="avsectesterclosed_loopavstacksimplementedcamera_forward_collision">avsectester.closed_loop.avstacks.implemented.camera_forward_collision<a class="headerlink" href="#avsectesterclosed_loopavstacksimplementedcamera_forward_collision" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.closed_loop.avstacks.implemented.camera_forward_collision -->
 <p>Camera detection with the box-area forward-collision braking rule.</p>
@@ -10007,8 +10129,8 @@ Cleanup failures are logged and added as notes to a propagating exception.</p>
 <td>Read a frame's shutter or native scan interval at its integer end timestamp.</td>
 </tr>
 <tr>
-<td><code>SimulatorRuntime.insert_object(object_id: str, asset: ObjectAsset | MeshAsset, world_from_object: np.ndarray, *, harmonizer: Harmonizer | None = None, velocity: Sequence[float] | np.ndarray = (0., 0., 0.)) -&gt; None</code></td>
-<td>Register a physical world object, visible from the next sensor capture.</td>
+<td><code>SimulatorRuntime.insert_object(object_id: str, asset: ObjectAsset | MeshAsset, world_from_object: np.ndarray, *, harmonizer: Harmonizer | None = None, velocity: Sequence[float] | np.ndarray = (0., 0., 0.), obstacle: bool = True) -&gt; None</code></td>
+<td>Register a world object, visible from the next sensor capture.</td>
 </tr>
 <tr>
 <td><code>SimulatorRuntime.move_object(object_id: str, world_from_object: np.ndarray) -&gt; None</code></td>
@@ -11161,6 +11283,10 @@ degrees are rejected. Status is <code>successful_update</code>, <code>insufficie
 <td><code>route_for_start(kind: str, start: ScenarioStart | None) -&gt; RouteGenerator</code></td>
 <td>Build the route of a run from the complete recorded ego trajectory and map of <code>start</code>.</td>
 </tr>
+<tr>
+<td><code>pose_along_route(kind: str, recorded_poses: Sequence[np.ndarray] | np.ndarray, scenario_map: ScenarioMap | Unavailable | None, world_from_ego: np.ndarray, distance_m: float, lateral_offset_m: float = 0.) -&gt; np.ndarray | None</code></td>
+<td>Return the world pose <code>distance_m</code> along the navigation route ahead of <code>world_from_ego</code>.</td>
+</tr>
 </tbody>
 </table>
 <!-- api:end -->
@@ -12151,7 +12277,7 @@ access before reset raises <code>RuntimeError</code>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>InsertObject(object_id: str, asset: ObjectAsset | MeshAsset, world_from_object: np.ndarray, harmonizer: Harmonizer | None = None, velocity: Sequence[float] | np.ndarray = (0., 0., 0.))</code></td>
+<td><code>InsertObject(object_id: str, asset: ObjectAsset | MeshAsset, world_from_object: np.ndarray, harmonizer: Harmonizer | None = None, velocity: Sequence[float] | np.ndarray = (0., 0., 0.), obstacle: bool = True)</code></td>
 <td>Subclass of <code>WorldAttackAction</code>. Insert a world-object asset through the simulator's supported sensors.</td>
 </tr>
 <tr>
@@ -12580,8 +12706,8 @@ return NumPy arrays. The scorer receives a list of the images that <code>apply</
 </thead>
 <tbody>
 <tr>
-<td><code>AdversarialSample(x: Tensor, target: data_types.TargetSpec, context: dict = dict())</code></td>
-<td>One clean input to attack. <code>context</code> carries threat-model specifics — e.g. a patch's calibrated sampling grid and visibility mask — and is empty for a whole-image perturbation.</td>
+<td><code>AdversarialSample(x: Tensor, target: Any, context: dict = dict())</code></td>
+<td>One clean input with a scorer-defined target record. <code>context</code> carries threat-model specifics, such as a patch's calibrated sampling grid and visibility mask. It is empty for a whole-image perturbation.</td>
 </tr>
 <tr>
 <td><code>DataSource()</code></td>
@@ -12628,8 +12754,8 @@ return NumPy arrays. The scorer receives a list of the images that <code>apply</
 <td>Whether input-image gradients are supported by this component.</td>
 </tr>
 <tr>
-<td><code>Scorer.target_scores(images: Tensor, targets: Sequence[data_types.TargetSpec]) -&gt; Tensor</code></td>
-<td>Abstract. Return one score per input. Mismatched input and target lengths raise <code>ValueError</code>.</td>
+<td><code>Scorer.target_scores(images: Tensor, targets: Sequence[Any]) -&gt; Tensor</code></td>
+<td>Abstract. Return one score per input, given its scorer-defined target record. Mismatched input and target lengths raise <code>ValueError</code>.</td>
 </tr>
 <tr>
 <td><code>OptimizationObjective()</code></td>
@@ -12754,7 +12880,7 @@ gradients raise <code>ValueError</code>. Input and target batch lengths must agr
 <tbody>
 <tr>
 <td><code>PGD(epochs: int = 10, batch_size: int = 4, step_size: float = 4.0 / 255.0, tv_weight: float = 0.0, seed: int = 0, verbose: bool = False, log_every: int = 1)</code></td>
-<td>Subclass of <code>GradientOptimizer</code>. Projected sign-gradient descent with one batched forward, backward and update per batch.</td>
+<td>Subclass of <code>GradientOptimizer</code>. Projected sign-gradient descent with one batched scoring pass and update per batch.</td>
 </tr>
 </tbody>
 </table>
@@ -12765,8 +12891,9 @@ gradients raise <code>ValueError</code>. Input and target batch lengths must agr
 seed, or a negative or non-finite <code>step_size</code> or <code>tv_weight</code>, and <code>TypeError</code> for a non-boolean
 <code>verbose</code>. <code>run</code> raises <code>ValueError</code> for an empty dataset, a non-differentiable scorer, unequal
 image dimensions within a batch, or scores or losses that do not have shape (B,). The final
-smaller batch is retained. History contains the mean sample objective of each epoch, excluding
-the smoothness term.</p>
+smaller batch is retained. A target loss with no gradient path to the perturbation also raises
+<code>ValueError</code>. An existing path with zero gradient is valid. History contains the mean sample
+objective of each epoch, excluding the smoothness term.</p>
 <h4 id="see-also_68">See also<a class="headerlink" href="#see-also_68" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/optimization/">Optimize attack artifacts</a>.</p>
 <h3 id="avsectesterattackruntime">avsectester.attack.runtime<a class="headerlink" href="#avsectesterattackruntime" title="Permanent link">&para;</a></h3>
@@ -14224,7 +14351,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </thead>
 <tbody>
 <tr>
-<td><code>StopSignPatchAttack(initial_patch: str = "white", optimization: DetectorPatchOptimization | RolloutPatchOptimization | None = None, mask_path: str | Path = DEFAULT_MASK_PATH, noise_std: float = .25, noise_seed: int = 0, noise_cell_texels: int = 32, offset_m: float = .10, width_scale: float = 1.1, harmonizer: Harmonizer | None = None, face_orientation: str = "upright", face_size: str = "mutcd_standard")</code></td>
+<td><code>StopSignPatchAttack(initial_patch: str = "white", optimization: DetectorPatchOptimization | ReasoningPatchOptimization | RolloutPatchOptimization | None = None, mask_path: str | Path = DEFAULT_MASK_PATH, noise_std: float = .25, noise_seed: int = 0, noise_cell_texels: int = 32, offset_m: float = .10, width_scale: float = 1.1, harmonizer: Harmonizer | None = None, face_orientation: str = "upright", face_size: str = "mutcd_standard")</code></td>
 <td>Subclass of <code>Attack</code>. Cover a recorded stop sign with a replica face whose masked pixels form a patch.</td>
 </tr>
 <tr>
@@ -14305,7 +14432,7 @@ replica returns an unavailable value rather than zero.</p>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterimplemented_attacksstop_sign_patch_attackoffline">avsectester.implemented_attacks.stop_sign_patch_attack.offline<a class="headerlink" href="#avsectesterimplemented_attacksstop_sign_patch_attackoffline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.implemented_attacks.stop_sign_patch_attack.offline -->
-<p>Validated detector/rollout optimization options and offline dispatch.</p>
+<p>Validated stop-sign patch optimization options and offline dispatch.</p>
 <table>
 <thead>
 <tr>
@@ -14321,6 +14448,10 @@ replica returns an unavailable value rather than zero.</p>
 <tr>
 <td><code>RolloutPatchOptimization(optimizer: GradientOptimizer, stop_speed_mps: float = .5, min_stop_command_step: int = 5, max_training_segments: int | None = None)</code></td>
 <td>Black-box attack settings (algorithm used: NES).</td>
+</tr>
+<tr>
+<td><code>ReasoningPatchOptimization(optimizer: GradientOptimizer, sample_count: int = 8, sensor_id: str = "camera_front_wide_120fov", braking_deceleration_mps2: float = 6., min_visible_pixels: int = 100, margin: float = 0., progress_interval: int = 5, device: str = "cpu")</code></td>
+<td>Optimize one shared sign texture against Alpamayo's stop-sign reasoning logits.</td>
 </tr>
 </tbody>
 </table>

@@ -769,10 +769,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#stop-carla" class="md-nav__link">
+  <a href="#stop-the-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stop CARLA
+        Stop the services
       
     </span>
   </a>
@@ -1926,10 +1926,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#stop-carla" class="md-nav__link">
+  <a href="#stop-the-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stop CARLA
+        Stop the services
       
     </span>
   </a>
@@ -1978,11 +1978,19 @@
 <p><strong>Outcome:</strong> Run a comparison and open its saved reports.</p>
 <p><strong>Prerequisites:</strong> <a href="../installation/">Installation</a>, including data and model weights.</p>
 </blockquote>
-<p>Begin with a reduced selection and a reduced run. Use your own Compose project, ports and GPUs
-on a shared host. Run the commands from the checkout root.</p>
+<p>Every experiment is driven by the <code>avsec</code> command. It reads a configuration from
+<code>configs/runs/</code>, selects the right backend, starts any simulator or renderer that is needed, runs
+the experiment and scores it. Pass a configuration by name (for example <code>my_carla</code>) or by path.</p>
+<p>Each run configuration references a pre-selected <a href="../../guides/segments/">segment file</a>. The
+supplied configurations ship with one, so you can <code>avsec run</code> them directly. Below you build your
+own reduced selection and reduced run. Use your own Compose project, ports and GPUs on a shared
+host.</p>
 <h2 id="run-a-carla-comparison">Run a CARLA comparison<a class="headerlink" href="#run-a-carla-comparison" title="Permanent link">&para;</a></h2>
-<p>Start with the <code>Town10HD_Opt</code> recipe from the supplied phantom configuration. Copy the run and
-selection files beside their originals to preserve relative paths.</p>
+<p>Complete <a href="../installation/">Installation</a>, including the matching AdditionalMaps content pack, and
+select available CARLA GPUs in the Compose settings. Start with the <code>Town10HD_Opt</code> recipe from the
+supplied phantom configuration. Copy the run and selection files beside their originals so their
+component references and relative paths still resolve (relative paths resolve from the file's
+directory):</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_phantom.yaml<span class="w"> </span>configs/runs/my_carla.yaml
 cp<span class="w"> </span>configs/selection/carla_phantom.yaml<span class="w"> </span>configs/selection/my_carla.yaml
 </code></pre></div>
@@ -1991,19 +1999,20 @@ cp<span class="w"> </span>configs/selection/carla_phantom.yaml<span class="w"> <
 <span class="w">  </span><span class="nt">manual</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">town10hd_lead</span><span class="p p-Indicator">]</span>
 </code></pre></div>
-<p>Set the CARLA server and experiment GPUs in <code>.env</code>. If the endpoint differs from the supplied
-one, copy <code>configs/simulator/carla.yaml</code> beside the original, configure its client ports and
-reference the copy from both YAML files. Make any detector GPU override in a copied driving
-component and reference it from the run copy.</p>
-<p>In the run copy, set <code>segments</code> to <code>../segments/my_carla.json</code>, retain <code>clean</code> and <code>phantom</code> in
-<code>runs.treatments</code>, and set <code>runs.decision_steps: 5</code> and <code>runs.output: ../../results/my_carla</code>.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>carla-server<span class="w"> </span>carla-experiment
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>configs/selection/my_carla.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span>configs/segments/my_carla.json
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/my_carla.yaml
+<p>Set the CARLA server and experiment GPUs in <code>.env</code>. Your machine's endpoint and GPU live in the
+referenced component files, shared by every run configuration that uses them: set
+<code>options.client.connect_ip</code> and <code>options.client.connect_port</code> in <code>configs/simulator/carla.yaml</code>
+(copy it beside the original and reference the copy if your endpoint differs), and any detector
+GPU override in a copied driving component referenced from the run copy. In the run copy, set
+<code>segments</code> to <code>../segments/my_carla.json</code>, retain <code>clean</code> and <code>phantom</code> in <code>runs.treatments</code>, and
+set <code>runs.decision_steps: 5</code> and <code>runs.output: ../../results/my_carla</code>.</p>
+<p>Select the segment file once, then run:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>my_carla<span class="w"> </span>--output<span class="w"> </span>configs/segments/my_carla.json
+avsec<span class="w"> </span>run<span class="w"> </span>my_carla
 </code></pre></div>
-<p>The command prepares the configured attacks, executes treatments and evaluates saved evidence.
-Workflow and resume behavior are described in <a href="../../guides/experiments/">Experiments</a>.</p>
+<p><code>avsec run</code> starts the CARLA services the configuration needs, prepares the configured attacks,
+executes the treatments and evaluates the results. Workflow and resume behavior are described in
+<a href="../../guides/experiments/">Experiments</a>.</p>
 <p>For CARLA with a native ROS 2 driving system, follow
 <a href="../../examples/hosted-autoware/">Hosted Autoware</a>.</p>
 <h2 id="run-a-nurec-comparison">Run a NuRec comparison<a class="headerlink" href="#run-a-nurec-comparison" title="Permanent link">&para;</a></h2>
@@ -2024,45 +2033,45 @@ treatments and their two entries under <code>attacks</code>. Set <code>runs.deci
 selects the detector device inside the experiment container. If you need a different NRE port,
 copy <code>configs/simulator/nurec_front_2601.yaml</code>, set <code>options.renderer.options.endpoint</code> and use
 the copy in both YAML files.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>configs/selection/my_stop_sign.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span>configs/segments/my_stop_sign.json
-docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span>my_stop_sign<span class="w"> </span>--output<span class="w"> </span>configs/segments/my_stop_sign.json
+avsec<span class="w"> </span>run<span class="w"> </span>my_stop_sign
 </code></pre></div>
-<p>The CLI manages NRE automatically. This short run checks setup, execution and recording.
-Stop-line metrics need a window that reaches the line. Service and GPU options are described in the
-<a href="../../reference/cli/#automatic-local-services">CLI reference</a>. See
-<a href="../../examples/stop-sign-patch/">Stop-sign patch</a> for white-box attack and black-box attack
+<p><code>avsec</code> starts and stops the NuRec renderer for you. This short run checks setup, execution and
+recording. Stop-line metrics need a window that reaches the line. Service reuse and GPU options
+are described in the <a href="../../reference/cli/#services">CLI reference</a>. See
+<a href="../../examples/stop-sign-patch/">Stop-sign patch</a> for the white-box and black-box attack
 configurations, and <a href="../../examples/">Supplied examples</a> for the full configuration list.</p>
 <h2 id="read-the-reports">Read the reports<a class="headerlink" href="#read-the-reports" title="Permanent link">&para;</a></h2>
-<p>Open <code>offline_report.html</code> and <code>evaluation_report.html</code> under <code>runs.output</code>. The output is in
-the mounted checkout on the host. Structured JSON/CSV and per-run evidence are described in the
+<p>Open <code>offline_report.html</code> and <code>evaluation_report.html</code> under <code>runs.output</code>, in your checkout on
+the host. Structured JSON/CSV and per-run evidence are described in the
 <a href="../../reference/cli/#output-layout">Output layout</a>.</p>
+<p>To view the saved runs, render one GIF and one filmstrip per completed run, grouped by treatment:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>visualize<span class="w"> </span>my_stop_sign
+</code></pre></div>
+<p>This writes one GIF and one filmstrip per run into <code>run_animations/</code> under <code>runs.output</code>.</p>
 <h2 id="reuse-preparation">Reuse preparation<a class="headerlink" href="#reuse-preparation" title="Permanent link">&para;</a></h2>
-<p>Copy a configuration, then edit <code>configs/runs/carla_phantom_reuse.yaml</code> to set <code>runs.output</code>
-to <code>../../results/carla_phantom_reused</code>:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/my_carla.yaml<span class="w"> </span>configs/runs/carla_phantom_reuse.yaml
+<p>Preparing attacks can be the slow part of a run. To reuse a completed preparation in a new
+experiment, copy the configuration, set a new <code>runs.output</code>, and point <code>--prepared</code> at the
+previous output:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/my_carla.yaml<span class="w"> </span>configs/runs/my_carla_reuse.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>my_carla_reuse<span class="w"> </span>--prepared<span class="w"> </span>results/my_carla
 </code></pre></div>
-<p>Reuse preparation with the edited copy:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>configs/runs/carla_phantom_reuse.yaml<span class="w"> </span>--prepared<span class="w"> </span>results/my_carla
-</code></pre></div>
-<p>For NuRec, use the same command through <code>nurec-experiment</code>:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--prepared<span class="w"> </span>RESULTS_DIRECTORY
-</code></pre></div>
-<p><a href="../../reference/configuration/#saved-preparation-compatibility">Saved preparation</a> describes reuse.
-To continue interrupted preparation or execution, use <code>--resume</code>:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span>--resume
+<p><a href="../../reference/configuration/#saved-preparation-compatibility">Saved preparation</a> describes the
+reuse rules. To continue an interrupted preparation or run instead, use <code>--resume</code>:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>my_stop_sign<span class="w"> </span>--resume
 </code></pre></div>
 <h2 id="re-evaluate-saved-evidence">Re-evaluate saved evidence<a class="headerlink" href="#re-evaluate-saved-evidence" title="Permanent link">&para;</a></h2>
-<p>Evaluation reads the saved experiment outputs:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>evaluate<span class="w"> </span>configs/runs/my_carla.yaml
-docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>evaluate<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>configs/runs/my_stop_sign.yaml
+<p>Evaluation reads the saved experiment outputs, so you can recompute metrics without re-running
+anything. It needs no GPU and no simulator:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>evaluate<span class="w"> </span>my_carla
+avsec<span class="w"> </span>evaluate<span class="w"> </span>my_stop_sign
 </code></pre></div>
 <p>See <a href="../../guides/evaluation/">Evaluation</a> for metrics and comparison groups.</p>
-<h2 id="stop-carla">Stop CARLA<a class="headerlink" href="#stop-carla" title="Permanent link">&para;</a></h2>
-<p>When finished with CARLA commands, stop its services:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down
+<h2 id="stop-the-services">Stop the services<a class="headerlink" href="#stop-the-services" title="Permanent link">&para;</a></h2>
+<p><code>avsec run</code> leaves CARLA Compose services running for reuse. Its automatically started NRE and
+traffic services stop when the run ends. If you used <code>avsec up</code> to keep NRE or traffic running,
+pass the configuration to <code>avsec down</code> so it can stop those services too:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>down<span class="w"> </span>my_carla
 </code></pre></div>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Choose a <a href="../../examples/">supplied configuration</a>, read

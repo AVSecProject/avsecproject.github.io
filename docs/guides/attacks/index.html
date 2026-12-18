@@ -2077,7 +2077,7 @@ path:</p>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
@@ -2227,7 +2227,9 @@ delay messages waiting to be processed. See
 </code></pre></div>
 <h2 id="insert-a-world-object">Insert a world object<a class="headerlink" href="#insert-a-world-object" title="Permanent link">&para;</a></h2>
 <p>Return <code>InsertObject</code> from setup to include an object in the first capture. The action registers
-removal with the run's resources. This example needs no simulator server or model weights:</p>
+removal with the run's resources. Use <code>obstacle=False</code> for a drivable surface so
+<code>DrivingMetrics</code> excludes it from geometric collision and distance checks. This example needs
+no simulator server or model weights:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackRuntime</span>

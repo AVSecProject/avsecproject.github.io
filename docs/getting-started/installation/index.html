@@ -698,6 +698,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#put-avsec-on-your-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put avsec on your PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#user-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2039,6 +2050,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#put-avsec-on-your-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put avsec on your PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#user-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2310,10 +2332,14 @@ git<span class="w"> </span>-C<span class="w"> </span>third_party/avstack-core<sp
 scripts/preparation/write_compose_env.sh
 </code></pre></div>
 <p>The script writes <code>.env</code> with the repository path, user/group IDs, Docker socket group, Docker
-executable and GPU selections. It also names the Compose project and images after your user ID, so
-users of one Docker host do not stop each other's containers or replace each other's images. It
-refuses to overwrite an existing file unless --force is supplied. Before regenerating an older
-<code>.env</code>, stop its services with <code>docker compose down</code>. Choose available host GPUs in <code>.env</code>:
+executable and GPU selections. The Compose project name includes your user ID and checkout path.
+The image name includes your user ID, so users of one Docker host do not stop each other's
+containers or replace each other's images. The script refuses to overwrite an existing file unless
+<code>--force</code> is supplied. <code>avsec</code> requires the Compose project name. Before regenerating an older
+<code>.env</code>, stop its services. Then use <code>./bin/avsec prep compose-env --force</code>. An older <code>.env</code> may
+name images <code>avsectester:&lt;tag&gt;</code>. <code>avsec</code> stops if the new image name is missing. Tag your existing
+images with the new name, for example <code>docker tag avsectester:nurec avsectester-&lt;uid&gt;:nurec</code>, or
+build them. Choose available host GPUs in <code>.env</code>:
 <code>CARLA_SERVER_GPU</code>, <code>CARLA_EXPERIMENT_GPU</code> and <code>NUREC_GPU</code> each default to 0. <code>CARLA_RPC_PORT</code>
 defaults to 2000. <code>CARLA_SERVER_ARGS</code> defaults to an empty string and appends arguments to the CARLA
 server command. This command shows how much memory each GPU has in use:</p>
@@ -2358,6 +2384,16 @@ server command. This command shows how much memory each GPU has in use:</p>
 <p>The checkout is bind-mounted at its host absolute path. Experiments run as the configured user.
 Files written below the checkout are available on the host. Rebuild images after changing
 dependencies. Checkout code is read through <code>PYTHONPATH</code>.</p>
+<h3 id="put-avsec-on-your-path">Put <code>avsec</code> on your PATH<a class="headerlink" href="#put-avsec-on-your-path" title="Permanent link">&para;</a></h3>
+<p>Every command in this documentation is run as <code>avsec</code>. The command lives at <code>bin/avsec</code> in the
+checkout and finds the checkout on its own, so once it is on your PATH you can run it from any
+directory. It needs Docker and a host <code>python3</code> without extra packages. Link it into a directory
+on your PATH with the bundled installer:</p>
+<div class="highlight"><pre><span></span><code>./bin/install<span class="w">              </span><span class="c1"># links avsec into ~/.local/bin (override with PREFIX=/some/bin)</span>
+./bin/install<span class="w"> </span>--uninstall<span class="w">  </span><span class="c1"># removes the link</span>
+</code></pre></div>
+<p>If <code>~/.local/bin</code> is not on your PATH, <code>bin/install</code> prints the line to add. You can also add the
+checkout's <code>bin/</code> to your PATH yourself, or run the command in place as <code>./bin/avsec</code>.</p>
 <h3 id="user-packages">User packages<a class="headerlink" href="#user-packages" title="Permanent link">&para;</a></h3>
 <p>Put your own Python package in a directory directly below the checkout root, such as
 <code>my_project/</code>. The experiment services import it through <code>PYTHONPATH</code>, so type paths such as
@@ -2415,8 +2451,8 @@ Hosted Autoware does not use these checkpoints, and the image builds without the
 host, choose free ports and GPUs as described after the commands before starting the server.</p>
 <div class="highlight"><pre><span></span><code>scripts/preparation/fetch_models.sh
 docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>carla-experiment
-docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>carla-server<span class="w"> </span>carla-experiment
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>version
+avsec<span class="w"> </span>up<span class="w"> </span>configs/runs/carla_phantom.yaml
+avsec<span class="w"> </span>status
 </code></pre></div>
 <p>The image provides the native avstack and detector dependencies. Model files live under
 <code>models/checkpoints</code>, <code>models/work_dirs</code> and <code>models/work_dirs_2d</code>.
@@ -2429,18 +2465,18 @@ shared host, choose ports that nobody else uses and set the same values as
 (for example <code>configs/simulator/carla.yaml</code>).
 For example, <code>ss -ltn | grep -E ':(2000|2001|2002|8000) '</code> prints nothing when the default
 ports are free. Select the server and experiment host GPUs through <code>.env</code>. Model device indexes
-address GPUs visible in the experiment container. Stop the services with <code>docker compose down</code>.</p>
+address GPUs visible in the experiment container. Stop the services with <code>avsec down</code>.</p>
 <h3 id="native-ros-2">Native ROS 2<a class="headerlink" href="#native-ros-2" title="Permanent link">&para;</a></h3>
 <p>Choose a ROS domain ID from 0 to 232 that no other user of the host uses. From the checkout,
 create the DDS network and profiles, replacing <code>DOMAIN</code> with that ID. The script needs the pinned
-CARLA image, which the earlier <code>docker compose up</code> pulled.</p>
+CARLA image used by <code>carla-server</code>.</p>
 <div class="highlight"><pre><span></span><code>scripts/preparation/setup_carla_ros2_network.sh<span class="w"> </span>DOMAIN
 </code></pre></div>
 <p>The script prints three <code>.env</code> lines. Replace the existing <code>CARLA_SERVER_ARGS</code> line with the printed
 one, which contains <code>-ros2 -rmw=fastdds -ros-domain-id=DOMAIN</code>, and add the Fast DDS profile path
 and its mount setting. These server arguments then apply to every Compose start, so always start the
-server with the ROS 2 overlay below, and for hosted Autoware also with the Autoware overlay. <code>docker
-compose down</code> stops the services without the overlay files. Explicit <code>-f</code> files stop Compose from
+server with the ROS 2 overlay below, and for hosted Autoware also with the Autoware overlay.
+<code>avsec down</code> stops the services without the overlay files. Explicit <code>-f</code> files stop Compose from
 loading <code>docker-compose.override.yml</code>. Add <code>-f docker-compose.override.yml</code> when you use one. Use
 the same domain in the external driving system. Start the ROS 2 services with the DDS overlay.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.yml<span class="w"> </span>-f<span class="w"> </span>docker-compose.ros2.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>carla-experiment
@@ -2483,11 +2519,10 @@ Autoware assets and ROS camera profile from the checkout.</p>
 <div class="highlight"><pre><span></span><code>scripts/preparation/extract_carla_autoware_assets.sh
 </code></pre></div>
 <p>Keep the assets, DDS profiles and per-run work directory under the checkout. The experiment
-process and Docker host need matching paths. When starting the hosted services, add the Autoware
-overlay, which mounts the official camera profile into the CARLA server. If the server is already
-running from an earlier step, this command recreates it with the new settings.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.yml<span class="w"> </span>-f<span class="w"> </span>docker-compose.ros2.yml<span class="w"> </span>-f<span class="w"> </span>docker-compose.autoware.yml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>up<span class="w"> </span>-d<span class="w"> </span>carla-experiment
+process and Docker host need matching paths. The Autoware configuration selects the ROS 2 and
+Autoware Compose overlays, which mount the official camera profile into the CARLA server. If the
+server is already running from an earlier step, this command recreates it with the new settings.</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>up<span class="w"> </span>configs/runs/carla_autoware.yaml
 </code></pre></div>
 <p>The supplied configuration uses single-step physics at the configured tick rate. Its framework
 RGB camera captures and records once per second. Autoware uses the separate ROS sensor rig.
@@ -2497,13 +2532,12 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
 (<code>configs/dataset/carla_*.yaml</code>). Replace 2000 with your <code>CARLA_RPC_PORT</code>:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.preparation.export_carla_maps<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">2000</span><span class="w"> </span>--town<span class="w"> </span>Town03_Opt<span class="w"> </span>Town10HD_Opt<span class="w"> </span>--output<span class="w"> </span>data/carla_maps
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>prep<span class="w"> </span>maps<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">2000</span><span class="w"> </span>--town<span class="w"> </span>Town03_Opt<span class="w"> </span>Town10HD_Opt<span class="w"> </span>--output<span class="w"> </span>data/carla_maps
 </code></pre></div>
 <p>The files are written into the mounted checkout. Map use and unavailable-map behavior are
 described in <a href="../../guides/datasets/">Datasets</a>.</p>
@@ -2526,13 +2560,13 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <p><code>nurec-experiment</code> uses the nurec profile, so ordinary docker compose up does not start it. An
 explicit docker compose run enables it. The image provides the Python 3.12 AlpaSim workspace and
 imports this checkout without installing the <code>avsectester</code> package, which requires Python 3.11.</p>
-<p>For <a href="../../guides/simulators/#carla-with-nurec">CARLA + NuRec</a>, use the NuRec image and start the
-CARLA 1.0 server with <code>docker compose up -d carla-server</code>. In the referenced simulator component
+<p>For <a href="../../guides/simulators/#carla-with-nurec">CARLA + NuRec</a>, use the NuRec image. <code>avsec run</code>
+starts the CARLA 1.0 server. In the referenced simulator component
 <code>configs/simulator/carla_nurec_surround_2604.yaml</code>, set <code>options.client.connect_ip</code> to the CARLA
 host and <code>options.client.connect_port</code> to the <code>CARLA_RPC_PORT</code> value in <code>.env</code>. The NuRec image
 includes the matching Python 3.12 CARLA client. Once the data and checkpoint are available, run
 the example.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_nurec_stop_sign_patch_alpamayo_2604.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_nurec_stop_sign_patch_alpamayo_2604.yaml
 </code></pre></div>
 <p>Obtain access to the
 <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NuRec">NuRec dataset</a> and
@@ -2551,9 +2585,10 @@ Place the nuScenes v1.0-trainval release under <code>data/nuscenes</code>, conta
 <code>sweeps/</code>, <code>maps/</code> and <code>v1.0-trainval/</code>. The
 <a href="../../examples/#configurations">configuration data column</a> lists data and weights for
 each workflow. <code>dataroot</code> or <code>usdz_paths</code> can select other locations.</p>
-<p>The run command manages compatible NRE and trafficsim services automatically. See
-<a href="../../reference/cli/#automatic-local-services">Service lifecycle</a>. For manual service reuse, see
-<a href="../../reference/cli/#nre">NRE commands</a>.</p>
+<p><code>avsec run</code> starts the NuRec renderer and reactive traffic this configuration needs, reuses a
+compatible service that is already running, and stops the ones it started when the experiment
+finishes. To keep services running across several experiments, start them once with <code>avsec up</code>
+(see <a href="../../reference/cli/#services">Services</a>).</p>
 <h3 id="alpamayo-weights">Alpamayo weights<a class="headerlink" href="#alpamayo-weights" title="Permanent link">&para;</a></h3>
 <p>Set <code>HF_TOKEN</code> in your shell to a Hugging Face token with checkpoint access, then download:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span>YOUR_HUGGING_FACE_TOKEN
@@ -2612,9 +2647,9 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span>
 <span class="s">    print(relative, len(data), digest)</span>
 <span class="s">PYTHON</span>
 </code></pre></div>
-<p>With traffic configured, supply the weights directory to run:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>CONFIG.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
+<p>With reactive traffic configured, pass the weights directory so <code>avsec run</code> can start the
+traffic service:</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>CONFIG<span class="w"> </span>--trafficsim-models<span class="w"> </span>models/alpasim-trafficsim
 </code></pre></div>
 <p>See <a href="../../guides/simulators/#reactive-traffic">Reactive traffic</a> for configuration and behavior.</p>
 <h2 id="optional-assets">Optional assets<a class="headerlink" href="#optional-assets" title="Permanent link">&para;</a></h2>
@@ -2655,7 +2690,7 @@ the NRE image at a fixed digest and starts only when the checkpoint matches the 
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

@@ -1989,13 +1989,16 @@ scenes, hosts or placement rules.</p>
 </tr>
 </tbody>
 </table>
+<p>Each scorer defines which target records it accepts. Optimizers forward each sample's <code>target</code>
+unchanged. Detector scorers use <code>TargetSpec</code>.</p>
 <p><code>HideObject</code> minimizes a score. <code>SpoofObject</code> maximizes it. <code>HideBelowThreshold</code> minimizes only
 the part of a score above a decision threshold minus a margin, for targets where one detection
 decides the outcome. Objectives operate elementwise on score batches. Scores can be detector
 confidence or a physical quantity such as distance. Pass a <code>monitor</code> callback to see the
 initial variable at index 0, then each completed PGD epoch or NES step. The callback receives
-a tensor for PGD and a NumPy array for NES. <code>PGD</code> requires a
-differentiable score, while <code>NES</code> uses score queries. <code>NES</code> treats the variable as a NumPy array.
+a tensor for PGD and a NumPy array for NES. <code>PGD</code> requires a differentiable score and raises
+<code>ValueError</code> if the target loss has no gradient path to the perturbation. A connected path can
+have a zero gradient. <code>NES</code> uses score queries and treats the variable as a NumPy array.
 Its perturbation's <code>init</code>, <code>project</code> and <code>export</code> take and return NumPy arrays, and its scorer
 receives a list of the images that <code>apply</code> returns and returns one number per image. The supplied
 <code>LinfImage</code> and <code>PatchPerturbation</code> are tensor-based and work with <code>PGD</code> only. <code>PGD</code>'s <code>tv_weight</code>
@@ -2070,7 +2073,7 @@ In geometry occlusion mode, a clean view can build a plan through <code>composit
 The <a href="../simulators/#inserted-world-objects">Simulator guide</a> describes these views.</p>
 <p>Plans fix object geometry, so gradients reach surface colors only.</p>
 <p><strong>Not yet implemented.</strong> Shape optimization. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/docs/development/TODO.md#attacks">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/docs/development/TODO.md#attacks">TODO</a>.</p>
 <p>With a frame harmonizer, <code>SensorView.composition.background</code> is the harmonized nominal frame
 on which deployment and differentiable composition overlay the editable texels. See
 <a href="../simulators/#image-harmonization">Image harmonization</a>.</p>

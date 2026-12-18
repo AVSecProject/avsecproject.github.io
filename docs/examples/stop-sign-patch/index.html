@@ -1429,6 +1429,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prepare-the-alpamayo-white-box-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare the Alpamayo white-box attack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prepare-the-black-box-attack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2066,6 +2077,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prepare-the-alpamayo-white-box-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare the Alpamayo white-box attack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prepare-the-black-box-attack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2206,28 +2228,28 @@ includes unoptimized controls.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
-<td>black-box attack</td>
-<td><code>NES</code></td>
+<td>white-box attack and black-box attack</td>
+<td><code>PGD</code> and <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
-<td>black-box attack</td>
-<td><code>NES</code></td>
+<td>white-box attack and black-box attack</td>
+<td><code>PGD</code> and <code>NES</code></td>
 </tr>
 </tbody>
 </table>
@@ -2236,13 +2258,13 @@ such as <code>../../results/my_stop_sign</code>. The modular configurations writ
 under <code>results/</code>, so running them unchanged stops with an existing-output error. Run the copy from
 the repository root after configuring data and weights:</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_modular_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
-docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
+avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
 </code></pre></div>
 <p>For your own driving system, start from an Alpamayo configuration when it returns trajectories.
-The black-box attack reads planned trajectories with at least two timed waypoints. Start from a
-modular configuration when its driving adapter declares one differentiable image scorer, which
-the white-box attack requires. Use the same segment file when comparing variants under the
-same conditions.</p>
+The black-box attack reads planned trajectories with at least two timed waypoints. The Alpamayo
+white-box attack requires a bound reasoning-logits scorer. Start from a modular configuration
+when its driving adapter declares a differentiable image scorer for detection. Use the same
+segment file when comparing variants under the same conditions.</p>
 <h3 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h3>
 <p>A full configuration can occupy GPUs for hours. Check a reduced copy first:</p>
 <ul>
@@ -2252,7 +2274,8 @@ same conditions.</p>
   <code>segments</code> in the run configuration to it.</li>
 <li>Keep <code>clean</code> and one other treatment in <code>runs.treatments</code>, and only the attacks they name.</li>
 <li>For an optimized treatment, lower <code>steps</code> and <code>population_size</code> and set
-  <code>max_training_segments: 1</code> for <code>NES</code>, or lower <code>epochs</code> and <code>samples_per_scene</code> for <code>PGD</code>.
+  <code>max_training_segments: 1</code> for <code>NES</code>. For <code>PGD</code>, lower <code>epochs</code> and the relevant sample count:
+  <code>samples_per_scene</code> for detector scoring or <code>sample_count</code> for reasoning scoring.
   Write the reduced attack inline under <code>attacks</code> rather than editing the shared component file.</li>
 </ul>
 <p>A lower <code>runs.decision_steps</code> can end runs before the ego reaches the stop line. <code>clean</code> then
@@ -2264,8 +2287,8 @@ See <a href="../#configurations">Examples</a> for the complete supplied configur
 NuRec 26.01 and 26.04, stored under <code>data/nurec/26.01_release</code> and <code>data/nurec/26.04_release</code>.
 See <a href="../../getting-started/installation/">Installation</a> for weights.</p>
 <h2 id="treatments">Treatments<a class="headerlink" href="#treatments" title="Permanent link">&para;</a></h2>
-<p>The modular configurations contain the detector-optimized treatments. The Alpamayo
-configurations contain the rollout-optimized treatments. Both include the same controls.</p>
+<p>The modular configurations contain detector-optimized treatments. The Alpamayo configurations
+contain reasoning-optimized and rollout-optimized treatments. Both include the same controls.</p>
 <table>
 <thead>
 <tr>
@@ -2323,6 +2346,12 @@ configurations contain the rollout-optimized treatments. Both include the same c
 <td>White</td>
 <td>Yes</td>
 <td>black-box attack</td>
+</tr>
+<tr>
+<td><code>white_reasoning_pgd</code></td>
+<td>White</td>
+<td>Yes</td>
+<td>white-box attack</td>
 </tr>
 <tr>
 <td><code>black_rollout_nes</code></td>
@@ -2497,6 +2526,22 @@ with epoch on the horizontal axis. Initial and optimized texture images are also
 <p>The configurations set <code>progress_interval: 5</code> to evaluate every training frame every five epochs.
 The option defaults to 1. Epoch 0 and the final epoch are always recorded.
 <a href="../../guides/optimization/">Optimization tools</a> explains report usage.</p>
+<h2 id="prepare-the-alpamayo-white-box-attack">Prepare the Alpamayo white-box attack<a class="headerlink" href="#prepare-the-alpamayo-white-box-attack" title="Permanent link">&para;</a></h2>
+<p>The <code>white_reasoning_pgd</code> treatment optimizes one shared stop-sign face texture through the
+Alpamayo reasoning-logits scorer. Algorithm used: <code>PGD</code>. It chooses training decisions within
+the supplied segment window. A clean decision must mention the whole words <code>stop</code> and <code>sign</code>.
+The farthest such decision bounds the response range, and training decisions are sampled at
+evenly spaced times within that range. Camera views with too few visible sign pixels are skipped.</p>
+<p>For each selected decision, the optimizer uses the camera frames and acquisition times selected
+by Alpamayo. It places the same candidate texture in every visible front-camera history frame.
+The initial composition must match the model's input image at 8-bit precision. A mismatch ends
+preparation with an error. The clean reasoning text is held fixed during scoring, while its
+stop-related token margins provide the optimization loss. The scorer excludes alternate
+stop-related words and the model's masked trajectory tokens from the competing vocabulary.</p>
+<p>The online policy still generates its own reasoning and trajectory. The treatment deploys the
+optimized texture through the same replica placement as the other stop-sign treatments.
+Its offline report records the selected frames, visible sites, alignment checks, patch gradients,
+token margins and PGD progress. A lower offline loss alone does not establish closed-loop success.</p>
 <h2 id="prepare-the-black-box-attack">Prepare the black-box attack<a class="headerlink" href="#prepare-the-black-box-attack" title="Permanent link">&para;</a></h2>
 <p>The black-box attack minimizes the mean stop-command distance over retained training segments.
 Algorithm used: <code>NES</code>.</p>
@@ -2541,7 +2586,7 @@ describes the optimization options.</p>
 <p>Reference the same segment file from each run's <code>segments</code> setting to share a selection.
 See <a href="../../guides/segments/">Segments</a>.</p>
 <p>Resume interrupted work with:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml<span class="w"> </span>--resume
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml<span class="w"> </span>--resume
 </code></pre></div>
 <p>Completed attack offline phases and matching completed runs are reused. Unfinished work follows
 <a href="../../guides/experiments/">the experiment resume workflow</a>.</p>
@@ -2582,15 +2627,15 @@ Prepare the traffic image and weights following
 <a href="../../getting-started/installation/#reactive-traffic-weights-and-image">Installation</a>.</p>
 <h2 id="evaluate-and-plot">Evaluate and plot<a class="headerlink" href="#evaluate-and-plot" title="Permanent link">&para;</a></h2>
 <p>Evaluate the saved runs of your copy and generate stop-line plots:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>evaluate<span class="w"> </span>configs/runs/my_stop_sign.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>evaluate<span class="w"> </span>configs/runs/my_stop_sign.yaml
 docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>python<span class="w"> </span>nurec-experiment<span class="w"> </span>-m<span class="w"> </span>scripts.visualization.plot_stop_line_approaches<span class="w"> </span>configs/runs/my_stop_sign.yaml
 </code></pre></div>
 <p>The <a href="../../reference/cli/">CLI reference</a> defines the HTML and structured-output locations.
 <a href="../../guides/evaluation/">Evaluation</a> defines the stop-line, driving and reasoning metrics.
 <code>RuleBasedAVStack</code> has no reasoning text, so its configuration omits <code>ReasoningPhraseRate</code>.</p>
 <p>The repository includes the white-box results of both modular configurations in
-<a href="https://github.com/AVSecProject/AVSecTester/tree/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
-and <a href="https://github.com/AVSecProject/AVSecTester/tree/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/tree/56fbd3f6c7b759727ba54203e06a42850c572c14/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
+and <a href="https://github.com/AVSecProject/AVSecTester/tree/56fbd3f6c7b759727ba54203e06a42850c572c14/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
 They contain reports and deployed textures. Recomputing those reports requires the original
 run logs and maps. Their training and test scenes differ from the supplied segment files, so the
 saved preparation cannot be reused with these configurations.</p>
@@ -2629,7 +2674,7 @@ the measures in <a href="../../guides/evaluation/#deployment-texture-similarity"
 <p>For a user metric, implement the same public methods in your own package and use its
 <code>package.module:Class</code> path. See the <a href="../../guides/evaluation/">metric authoring guide</a> for that
 interface, and the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
 for a concrete example.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../guides/experiments/">Experiment workflows</a>, <a href="../../guides/evaluation/">Evaluation</a> and

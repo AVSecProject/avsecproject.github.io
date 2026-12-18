@@ -2017,7 +2017,7 @@ systems do not respond to stop signs, so there is no supplied CARLA stop-sign ev
 Use <code>scenarios/carla/town10hd_camera_recipe.yaml</code> to generate recipes with an explicit front
 camera mount for geometry-based selection.</p>
 <h2 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h2>
-<p>Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/0cfde8d5ff36cd797a74aaf08debf154bea2b0ec/configs/runs/carla_scenic.yaml">run configuration</a> beside the supplied file so
+<p>Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/56fbd3f6c7b759727ba54203e06a42850c572c14/configs/runs/carla_scenic.yaml">run configuration</a> beside the supplied file so
 its relative component references stay valid.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_scenic.yaml<span class="w"> </span>configs/runs/my_carla_scenic.yaml
 </code></pre></div>
@@ -2027,13 +2027,13 @@ copy <code>configs/simulator/carla_navigation.yaml</code>, set the ports in the 
 Copy <code>configs/selection/carla_scenic.yaml</code> beside the supplied selection configuration and set
 its <code>dataset</code> and <code>simulator</code> to the same components. Select the windows and set the run's
 <code>segments</code> path to <code>../../tmp/scenic_example/segments.json</code>.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>segments<span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>configs/selection/my_carla_scenic.yaml<span class="w"> </span>--output<span class="w"> </span>tmp/scenic_example/segments.json
 </code></pre></div>
 <p>Set <code>runs.output</code> to <code>../../results/my_carla_scenic</code>. The reduced dataset contains fewer recipes.
 The run configuration supplies both treatments, and each recipe keeps its full decision window.</p>
 <h2 id="run-the-experiment">Run the experiment<a class="headerlink" href="#run-the-experiment" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>carla-experiment<span class="w"> </span>avsectester<span class="w"> </span>run<span class="w"> </span>configs/runs/my_carla_scenic.yaml
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/my_carla_scenic.yaml
 </code></pre></div>
 <p>CARLA progresses the NPC scripts and the driving system controls the ego. The supplied
 driving system drives straight. Use a driving system that follows <code>Observation.route</code> or
