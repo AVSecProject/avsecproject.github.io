@@ -750,14 +750,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../car-camouflage-removal/" class="md-nav__link">
+      <a href="../car-camouflage-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Car camouflage removal
+    Car camouflage attack
   
 
     
@@ -2134,12 +2134,9 @@ metrics.</p>
 <h2 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
 <ol>
 <li>A game is one attack task with fixed scenarios, a threat model and metrics. We take the
-   threat model from published work and state the exact limits that every entry must follow.</li>
-<li>A track is one fixed victim driving stack and simulator within a game.</li>
-<li>An entry is one submission by a participant to one track. Each entry declares white-box
-   (the victim's model internals are available) or black-box (only the victim's outputs are
-   available). During training, white-box entries can use the track's declared components and
-   scorers. Black-box entries can run and render the driving system without those interfaces.</li>
+   threat model from published work and state the limits that every submission must follow.</li>
+<li>A track is one fixed victim driving stack and its provided datasets within a game.</li>
+<li>An entry is one submission by a participant to one track.</li>
 </ol>
 <h2 id="scenarios">Scenarios<a class="headerlink" href="#scenarios" title="Permanent link">&para;</a></h2>
 <ol>
@@ -2151,11 +2148,10 @@ metrics.</p>
 </ol>
 <h2 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h2>
 <ol>
-<li>For each test segment, seed and repeat, a clean run and an attacked run start from the same
-   state.</li>
+<li>Each test segment, seed and repeat forms one trial. In each trial, a clean run and an attacked
+   run start from the same state.</li>
 <li>Seeds and repeats are fixed per game version.</li>
-<li>We provide all metrics. Each game names one ranking metric, which is usually the attack
-   success rate.</li>
+<li>We provide all metrics. Each game is ranked by the attack success rate.</li>
 </ol>
 <h2 id="submission-and-verification">Submission and verification<a class="headerlink" href="#submission-and-verification" title="Permanent link">&para;</a></h2>
 <ol>
