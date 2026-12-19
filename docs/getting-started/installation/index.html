@@ -2754,7 +2754,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2800,7 +2800,7 @@ set <code>HF_TOKEN</code> and replace <code>ARCHIVE_PATH</code> with the archive
 <span class="w">  </span>--local-dir<span class="w"> </span>data/nurec/26.01_release
 </code></pre></div>
 <p>Use the corresponding local release directory for each archive. Stop-sign configurations use
-either release. The modular vehicle insertion configuration uses 26.04. The physical patch,
+either release. The rule-based vehicle insertion configuration uses 26.04. The physical patch,
 NuRec image insertion and speed-feedback configurations use scene
 <code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code> from the 26.01 release.
 Place the nuScenes v1.0-trainval release under <code>data/nuscenes</code>, containing <code>samples/</code>,
@@ -2834,7 +2834,7 @@ curl<span class="w"> </span>--fail<span class="w"> </span>--location<span class=
 <span class="w">  </span>https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.pth<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>models/yolox_m.pth
 </code></pre></div>
-<p>This is the local <code>weights_path</code> in the supplied modular stop-sign and vehicle insertion
+<p>This is the local <code>weights_path</code> in the supplied rule-based stop-sign and vehicle insertion
 configurations. The framework does not fetch this checkpoint during a run.</p>
 <h3 id="openpilot-models">Openpilot models<a class="headerlink" href="#openpilot-models" title="Permanent link">&para;</a></h3>
 <p><code>OpenpilotAVStack</code> loads TorchScript copies of the shipped openpilot vision and policy models.
@@ -2930,7 +2930,7 @@ the NRE image at a fixed digest and starts only when the checkpoint matches the 
 <p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

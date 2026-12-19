@@ -2312,9 +2312,9 @@ count as a geometric collision. A collision that the simulator reports in
 <code>DrivingMetrics</code> marks distance unavailable if ego or any other participating object lacks a pose
 or bounding-box extent, unless an overlap was recorded. Collision is then unavailable unless an
 overlap or a reported collision was recorded.</p>
-<p>The <a href="../../reference/python-api/#avsectesterevaluationmetric">metric API</a> defines constructor
-parameters and unavailable conditions. The default set and YAML validation are described in
-<a href="../../reference/configuration/#evaluation">evaluation configuration</a>.</p>
+<p>The <a href="../../reference/python-api/#avsectesterevaluationbuiltin">built-in metric API</a>
+defines constructor parameters and unavailable conditions. The default set and YAML
+validation are described in <a href="../../reference/configuration/#evaluation">evaluation configuration</a>.</p>
 <p><code>DrivingMetrics</code> uses executed actuator commands for <code>brake_steps</code>. Trajectory commands do not
 provide that evidence. External control records no executed command, so command-dependent
 measurements are unavailable. Collision is bird's-eye oriented-box overlap or a collision reported
@@ -2345,7 +2345,7 @@ Three distances distinguish stopping and physical braking:</p>
 <p>Brake onset uses physical speed rather than an actuator command. A stop after crossing has
 negative <code>distance_to_line_at_stop</code>. Missing line, map or physical evidence produces unavailable
 measurements. <code>Metric.describe</code> supplies field definitions to the reports. The
-<a href="../../reference/python-api/#avsectesterevaluationmetric">metric API</a> defines
+<a href="../../reference/python-api/#avsectesterevaluationstop_sign">stop-line metric API</a> defines
 parameter constraints.</p>
 <p><code>ReasoningPhraseRate</code> reads native component attributes or mapping fields. Its rate uses all
 decisions as the denominator and is unavailable if any decision lacks text.</p>

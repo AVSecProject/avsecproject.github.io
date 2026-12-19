@@ -2701,7 +2701,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>avstack.type</code></td>
-<td><code>ModularAVStack</code>, <code>CameraForwardCollisionAVStack</code>, <code>AlpamayoAVStack</code>, <code>RuleBasedAVStack</code>, <code>ExternalAVStack</code></td>
+<td><code>ModularAVStack</code>, <code>CameraForwardCollisionAVStack</code>, <code>AlpamayoAVStack</code>, <code>OpenpilotAVStack</code>, <code>RuleBasedAVStack</code>, <code>ExternalAVStack</code></td>
 </tr>
 <tr>
 <td><code>evaluation.metrics[].type</code></td>
@@ -2709,7 +2709,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -2818,7 +2818,7 @@ configs live in <code>configs/runs/</code>, and each run config references the c
 <span class="nt">simulator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../simulator/nurec_front_2601.yaml</span>
 <span class="nt">avstack</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">../avstack/rule_based_yolox.yaml</span>
 <span class="nt">attacks</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">white</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">../attack/stop_sign_modular_white.yaml</span>
+<span class="w">  </span><span class="nt">white</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">../attack/stop_sign_rule_based_white.yaml</span>
 </code></pre></div>
 <p>Each reference supplies the entire component. Use a separate file for a component with
 different settings.</p>
@@ -3131,7 +3131,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3743,9 +3743,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

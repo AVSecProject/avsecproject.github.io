@@ -2418,7 +2418,9 @@
 requirements. The simulator and driving system must agree on commands and decision timing.
 See <a href="../../reference/configuration/#driving-specification">Configuration</a>.</p>
 <p>Interfaces live in <code>avsectester.closed_loop.avstacks</code>. Supplied implementations live below
-<code>avstacks.implemented</code>. User implementations belong in the user's package.</p>
+<code>avstacks.implemented</code>, one package or module per driving system with its driving adapter and
+scorers. Two systems share the MMDet scorers in <code>mmdet_scorers</code>. User implementations belong in
+the user's package.</p>
 <p><code>ObservationPipeline</code> processes current input in this order:</p>
 <ol>
 <li><code>sensors.post</code> hooks.</li>
@@ -2480,7 +2482,8 @@ declared perception stage directly. See <a href="../../reference/configuration/#
 throttle. It uses the latest delivered camera image and retains its acquisition metadata.
 A decision without a new image reuses its most recent detection result.
 Its learned model loads lazily and can be shared with bound scorers.</p>
-<p><code>CameraForwardCollisionAVStack</code> exposes its scorer through <code>modular_driving_adapter</code>.</p>
+<p><code>CameraForwardCollisionAVStack</code> exposes its scorers through
+<code>camera_forward_collision_driving_adapter</code>.</p>
 <p>This policy exposes 2D component diagnostics. <code>DetectionMetrics</code>
 requires a driving system that provides 3D detections. See <a href="../evaluation/">Evaluation</a>.</p>
 <h2 id="nurec-rule-based-driving-system">NuRec rule-based driving system<a class="headerlink" href="#nurec-rule-based-driving-system" title="Permanent link">&para;</a></h2>
@@ -2497,10 +2500,10 @@ detections are ignored and the stop-sign driving behavior is preserved.</p>
 <p>The planner stops before relevant route-side signs, waits, then resumes cruise. A sign
 facing another approach can trigger a stop if it passes the route filters. With late
 detections, the vehicle can stop farther along the route than intended.</p>
-<p>The supplied modular stop-sign and vehicle insertion configurations use this driving system.</p>
+<p>The supplied rule-based stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_vehicle_insertion_modular_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2509,10 +2512,11 @@ cause a collision. Recorded traffic follows its trajectories without responding 
 vehicle and can hit it from behind. <code>DrivingMetrics.collision</code> records top-down contact or
 overlap of physical bounding boxes.</p>
 <p>The API reference gives the formulas and association rules for
-<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedmodulesranging">ranging</a>,
-<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedmodulestracker">tracking</a>,
-<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedmodulesplanner">planning</a>
-and the <a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedmodulesstack">stack</a>.</p>
+<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedrule_basedranging">ranging</a>,
+<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedrule_basedtracker">tracking</a>,
+<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedrule_basedplanner">planning</a>
+and the
+<a href="../../reference/python-api/#avsectesterclosed_loopavstacksimplementedrule_basedstack">stack</a>.</p>
 <h3 id="component-outputs">Component outputs<a class="headerlink" href="#component-outputs" title="Permanent link">&para;</a></h3>
 <p>The component log retains sign boxes, position estimates, world tracks, target distance, state
 and braking. <code>state</code> describes stop-sign handling. Vehicle following adds:</p>
@@ -2624,6 +2628,10 @@ from the configured <code>camera_id</code> or the stack default, and <code>decis
 <tr>
 <td><code>modular_driving_adapter</code></td>
 <td>Modular perception components and the <code>mmdet.inference</code> and <code>mmdet.rpn_objectness</code> scorers</td>
+</tr>
+<tr>
+<td><code>camera_forward_collision_driving_adapter</code></td>
+<td>The <code>mmdet.inference</code> and <code>mmdet.rpn_objectness</code> scorers for the camera policy</td>
 </tr>
 <tr>
 <td><code>rule_based_driving_adapter</code></td>

@@ -2203,7 +2203,7 @@ mounts include <code>/dds/fastdds_profile.xml</code> and the <code>autoware_demo
 Autoware</a> in Installation. This configuration
 uses <code>Town10HD_Opt</code> only, so it does not need the AdditionalMaps package.</p>
 <h2 id="run-the-supplied-comparison">Run the supplied comparison<a class="headerlink" href="#run-the-supplied-comparison" title="Permanent link">&para;</a></h2>
-<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
+<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_autoware.yaml<span class="w"> </span>configs/runs/my_autoware.yaml
 </code></pre></div>
 <p>Set the host GPU, ROS domain and model data path in the referenced simulator component file
@@ -2334,22 +2334,22 @@ Modification is available for the <a href="../../guides/simulators/#hosted-ros-t
 Forwarding adds latency, so compare treatments with the same forwarding settings.</p>
 <h2 id="add-radar">Add radar<a class="headerlink" href="#add-radar" title="Permanent link">&para;</a></h2>
 <p>Build the <a href="../../getting-started/installation/#hosted-autoware">derived Autoware image</a>.
-Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
+Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
 within <code>configs/runs/</code> so its component paths resolve.
-In the <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
+In the <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
 host paths, GPU and ROS domain under <code>options.external_driving_system.options</code>. Replace <code>UID</code>
 in its <code>image</code> tag with the user ID used to build the image. The same component selects
 the <code>avsectester_sensor_kit</code> sensor model and <code>lidar_radar_fusion</code> perception mode.
 Check a reduced copy and run the full copy as in
 <a href="#run-the-supplied-comparison">Run the supplied comparison</a>.</p>
-<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
 <code>radar_front_center</code> under <code>ego.ros_rig</code>. Its blueprint attributes set range, field of view,
 points per second and the capture interval. Point your run copy at any component copies you edit.
 Autoware takes the radar transform from <code>radar_front_center_link</code> in the kit's
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
 so the mounting pose in the configuration must equal it. To move the radar, change both and
 rebuild the image. Clustering thresholds, the minimum target size and track covariances are in
-the <a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
+the <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
 Rebuild the image after changing them.</p>
 <p>Engagement waits for both the raw LiDAR topic and <code>/sensing/radar/detected_objects</code>.
 An empty detection array also establishes radar readiness. The default AWSIM kit waits for

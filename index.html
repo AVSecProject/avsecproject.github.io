@@ -2537,7 +2537,7 @@ to record. Measure, compare, replay and export frames later without running the 
    every test segment in closed loop and writes metrics and an HTML report.</li>
 </ol>
 </div>
-<div class="highlight"><pre><span></span><code><span class="c1"># configs/runs/nurec_stop_sign_patch_modular_2601.yaml, abridged</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml, abridged</span>
 <span class="nt">dataset</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NuRecDataset</span><span class="w">            </span><span class="c1"># reconstructed real-world drives</span>
 <span class="nt">simulator</span><span class="p">:</span>
@@ -2555,7 +2555,7 @@ to record. Measure, compare, replay and export frames later without running the 
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">clean</span><span class="p p-Indicator">,</span><span class="nt"> attack_name</span><span class="p">:</span><span class="w"> </span><span class="nv">clean</span><span class="p p-Indicator">}</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">noise_detector_pgd</span><span class="p p-Indicator">,</span><span class="nt"> attack_name</span><span class="p">:</span><span class="w"> </span><span class="nv">noise_detector_pgd</span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_stop_sign_patch_modular_2601.yaml
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>nurec-experiment<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml
 </code></pre></div>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <figure class="avs-figure">

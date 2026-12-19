@@ -2218,12 +2218,12 @@ executes the treatments and evaluates the results. Workflow and resume behavior 
 <h2 id="run-a-nurec-comparison">Run a NuRec comparison<a class="headerlink" href="#run-a-nurec-comparison" title="Permanent link">&para;</a></h2>
 <p>Place NuRec 26.01 scenes under <code>data/nurec/26.01_release</code> and prepare the YOLOX weights listed in
 <a href="../installation/#yolox-detector-weights">Installation</a>. Start with one approach from the supplied
-Modular stop-sign configuration. Copy the run, selection and dataset YAML files:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_modular_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
-cp<span class="w"> </span>configs/selection/stop_sign_modular_2601.yaml<span class="w"> </span>configs/selection/my_stop_sign.yaml
+rule-based stop-sign configuration. Copy the run, selection and dataset YAML files:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
+cp<span class="w"> </span>configs/selection/stop_sign_rule_based_2601.yaml<span class="w"> </span>configs/selection/my_stop_sign.yaml
 cp<span class="w"> </span>configs/dataset/nurec_2601.yaml<span class="w"> </span>configs/dataset/my_stop_sign.yaml
 </code></pre></div>
-<p>Choose one scenario ID from <code>configs/segments/stop_sign_modular_2601.json</code>. In the dataset copy,
+<p>Choose one scenario ID from <code>configs/segments/stop_sign_rule_based_2601.json</code>. In the dataset copy,
 replace <code>options.dataroot</code> with <code>options.usdz_paths</code> listing that scenario's archive. Reference
 the dataset copy from both YAML files. In the selection copy, replace the random split with
 <code>split.manual.test</code> listing the chosen ID.</p>

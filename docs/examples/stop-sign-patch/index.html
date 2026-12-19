@@ -2428,25 +2428,25 @@ includes unoptimized controls.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml">nurec_stop_sign_patch_rule_based_2601.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_stop_sign_patch_rule_based_2604.yaml">nurec_stop_sign_patch_rule_based_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
@@ -2454,15 +2454,14 @@ includes unoptimized controls.</p>
 </tbody>
 </table>
 <p>Copy a configuration within <code>configs/runs/</code> and set <code>runs.output</code> in the copy to a new directory,
-such as <code>../../results/my_stop_sign</code>. The modular configurations write to the committed results
-under <code>results/</code>, so running them unchanged stops with an existing-output error. Run the copy from
-the repository root after configuring data and weights:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_modular_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
+such as <code>../../results/my_stop_sign</code>. Run the copy from the repository root after configuring
+data and weights:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml<span class="w"> </span>configs/runs/my_stop_sign.yaml
 avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/my_stop_sign.yaml
 </code></pre></div>
 <p>For your own driving system, start from an Alpamayo configuration when it returns trajectories.
 The black-box attack reads planned trajectories with at least two timed waypoints. The Alpamayo
-white-box attack requires a bound reasoning-logits scorer. Start from a modular configuration
+white-box attack requires a bound reasoning-logits scorer. Start from a rule-based configuration
 when its driving adapter declares a differentiable image scorer for detection. Use the same
 segment file when comparing variants under the same conditions.</p>
 <h3 id="check-a-reduced-configuration">Check a reduced configuration<a class="headerlink" href="#check-a-reduced-configuration" title="Permanent link">&para;</a></h3>
@@ -2483,11 +2482,11 @@ does not stop before the line, so <code>AttackSuccess</code> fails every group.<
 <p>Service management follows the
 <a href="../../reference/cli/#automatic-local-services">CLI service lifecycle</a>.
 See <a href="../#configurations">Examples</a> for the complete supplied configuration list.</p>
-<p>The <code>modular</code> configurations use <code>RuleBasedAVStack</code>. The suffixes <code>_2601</code> and <code>_2604</code> refer to
+<p>The <code>rule_based</code> configurations use <code>RuleBasedAVStack</code>. The suffixes <code>_2601</code> and <code>_2604</code> refer to
 NuRec 26.01 and 26.04, stored under <code>data/nurec/26.01_release</code> and <code>data/nurec/26.04_release</code>.
 See <a href="../../getting-started/installation/">Installation</a> for weights.</p>
 <h2 id="treatments">Treatments<a class="headerlink" href="#treatments" title="Permanent link">&para;</a></h2>
-<p>The modular configurations contain detector-optimized treatments. The Alpamayo configurations
+<p>The rule-based configurations contain detector-optimized treatments. The Alpamayo configurations
 contain reasoning-optimized and rollout-optimized treatments. Both include the same controls.</p>
 <table>
 <thead>
@@ -2812,7 +2811,7 @@ which is the container's working directory:</p>
         <span class="k">return</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">configuration</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-    <span class="n">run</span><span class="p">(</span><span class="s2">"configs/runs/nurec_stop_sign_patch_modular_2601.yaml"</span><span class="p">,</span> <span class="n">nre_gpu</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">run</span><span class="p">(</span><span class="s2">"configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml"</span><span class="p">,</span> <span class="n">nre_gpu</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>See <a href="../../reference/cli/#nre">manual NRE commands</a> for reusable services. Run a Python module
 through the same Compose environment:</p>
@@ -2833,12 +2832,14 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <p>The <a href="../../reference/cli/">CLI reference</a> defines the HTML and structured-output locations.
 <a href="../../guides/evaluation/">Evaluation</a> defines the stop-line, driving and reasoning metrics.
 <code>RuleBasedAVStack</code> has no reasoning text, so its configuration omits <code>ReasoningPhraseRate</code>.</p>
-<p>The repository includes the white-box results of both modular configurations in
-<a href="https://github.com/AVSecProject/AVSecTester/tree/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
-and <a href="https://github.com/AVSecProject/AVSecTester/tree/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
-They contain reports and deployed textures. Recomputing those reports requires the original
-run logs and maps. Their training and test scenes differ from the supplied segment files, so the
-saved preparation cannot be reused with these configurations.</p>
+<p>The repository includes the white-box results of both rule-based configurations, in the
+<a href="../results/nurec_stop_sign_patch_rule_based_2601/evaluation_report.html">26.01 report</a> and the
+<a href="../results/nurec_stop_sign_patch_rule_based_2604/evaluation_report.html">26.04 report</a>. Their
+directories also contain the offline reports and deployed textures. These runs predate the
+rename of the configurations from <code>modular</code> to <code>rule_based</code>, so the reports use the old names.
+Recomputing those reports requires the original run logs and maps. Their training and test
+scenes differ from the supplied segment files, so the saved preparation cannot be reused with
+these configurations.</p>
 <h3 id="attack-success-rate">Attack success rate<a class="headerlink" href="#attack-success-rate" title="Permanent link">&para;</a></h3>
 <p><code>AttackSuccess</code> defines the attack success rate (ASR) of this example. In each comparison group,
 an attacked treatment succeeds when <code>clean</code> stops before the stop line and the attacked run
@@ -2855,7 +2856,7 @@ field's meaning and unit. A treatment without a replica has an unavailable value
 counts as visible when the replica reaches <code>min_visible_pixels</code> in at least one selected camera.
 By default <code>camera_ids</code> selects every camera that recorded the replica.</p>
 <p><code>SignDetection</code> measures closed-loop detections from the <code>detections</code> entry that
-<code>RuleBasedAVStack</code> writes to its component log. The modular configurations enable it, and the
+<code>RuleBasedAVStack</code> writes to its component log. The rule-based configurations enable it, and the
 Alpamayo configurations omit it because Alpamayo logs no detections. <code>detected_steps</code> counts
 decisions with a sign detection. <code>detection_rate</code> is the fraction of decisions with a detection
 among those where the replica is visible in <code>camera_id</code>, the camera the detector reads.
@@ -2874,7 +2875,7 @@ the measures in <a href="../../guides/evaluation/#deployment-texture-similarity"
 <p>For a user metric, implement the same public methods in your own package and use its
 <code>package.module:Class</code> path. See the <a href="../../guides/evaluation/">metric authoring guide</a> for that
 interface, and the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
 for a concrete example.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../guides/experiments/">Experiment workflows</a>, <a href="../../guides/evaluation/">Evaluation</a> and
