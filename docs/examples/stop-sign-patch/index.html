@@ -2428,25 +2428,25 @@ includes unoptimized controls.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/26cdf1d73cae2287d2da3d0403b3a72a521ab975/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_modular_2601.yaml">nurec_stop_sign_patch_modular_2601.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/26cdf1d73cae2287d2da3d0403b3a72a521ab975/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_modular_2604.yaml">nurec_stop_sign_patch_modular_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/26cdf1d73cae2287d2da3d0403b3a72a521ab975/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/26cdf1d73cae2287d2da3d0403b3a72a521ab975/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
@@ -2834,8 +2834,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w">
 <a href="../../guides/evaluation/">Evaluation</a> defines the stop-line, driving and reasoning metrics.
 <code>RuleBasedAVStack</code> has no reasoning text, so its configuration omits <code>ReasoningPhraseRate</code>.</p>
 <p>The repository includes the white-box results of both modular configurations in
-<a href="https://github.com/AVSecProject/AVSecTester/tree/26cdf1d73cae2287d2da3d0403b3a72a521ab975/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
-and <a href="https://github.com/AVSecProject/AVSecTester/tree/26cdf1d73cae2287d2da3d0403b3a72a521ab975/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/tree/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/results/nurec_stop_sign_patch_modular_2601">results/nurec_stop_sign_patch_modular_2601</a>
+and <a href="https://github.com/AVSecProject/AVSecTester/tree/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/results/nurec_stop_sign_patch_modular_2604">results/nurec_stop_sign_patch_modular_2604</a>.
 They contain reports and deployed textures. Recomputing those reports requires the original
 run logs and maps. Their training and test scenes differ from the supplied segment files, so the
 saved preparation cannot be reused with these configurations.</p>
@@ -2874,7 +2874,7 @@ the measures in <a href="../../guides/evaluation/#deployment-texture-similarity"
 <p>For a user metric, implement the same public methods in your own package and use its
 <code>package.module:Class</code> path. See the <a href="../../guides/evaluation/">metric authoring guide</a> for that
 interface, and the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/26cdf1d73cae2287d2da3d0403b3a72a521ab975/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/a411c8af66c459f5ad40d9fc6eb384ee7dc447d3/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
 for a concrete example.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../guides/experiments/">Experiment workflows</a>, <a href="../../guides/evaluation/">Evaluation</a> and
