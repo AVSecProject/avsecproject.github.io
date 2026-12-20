@@ -2689,11 +2689,11 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 <tbody>
 <tr>
 <td><code>dataset.type</code></td>
-<td><code>CarlaDataset</code>, <code>NuRecDataset</code>, <code>NuScenesDataset</code></td>
+<td><code>CarlaDataset</code>, <code>NuRecDataset</code></td>
 </tr>
 <tr>
 <td><code>simulator.type</code></td>
-<td><code>CarlaSimulator</code>, <code>NuRecSimulator</code>, <code>CarlaNuRecSimulator</code>, <code>RecordedReplaySimulator</code></td>
+<td><code>CarlaSimulator</code>, <code>NuRecSimulator</code>, <code>CarlaNuRecSimulator</code></td>
 </tr>
 <tr>
 <td><code>simulator.options.external_driving_system.type</code></td>
@@ -2709,7 +2709,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -2862,21 +2862,6 @@ mutually exclusive. Dataset behavior and semantic maps are described in
 <td><code>NuRecDataset</code></td>
 <td><code>vehicle_labels</code></td>
 <td><code>[automobile, car, truck, bus, trailer, van, vehicle]</code></td>
-</tr>
-<tr>
-<td><code>NuScenesDataset</code></td>
-<td><code>dataroot</code></td>
-<td>Required dataset root</td>
-</tr>
-<tr>
-<td><code>NuScenesDataset</code></td>
-<td><code>version</code></td>
-<td><code>v1.0-trainval</code></td>
-</tr>
-<tr>
-<td><code>NuScenesDataset</code></td>
-<td><code>camera</code></td>
-<td><code>CAM_FRONT</code></td>
 </tr>
 <tr>
 <td><code>CarlaDataset</code></td>
@@ -3131,7 +3116,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3743,9 +3728,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved
@@ -3916,8 +3901,7 @@ this convention. Direct Python construction of <code>OfflineContext</code> retai
 and assigning <code>Attack.environment</code> retains that mapping. Do not modify either after use. YAML
 attack environments are copied when loaded.</p>
 <p>CARLA world settings accept <code>weather</code> as a preset name or parameter mapping, <code>lighting</code>,
-<code>map_layers</code> and <code>road_friction</code>. NuRec and recorded playback reject every nonempty
-world setting.</p>
+<code>map_layers</code> and <code>road_friction</code>. NuRec rejects every nonempty world setting.</p>
 <p><code>road_friction</code> requires a positive <code>friction_force_multiplier</code> and accepts an optional <code>actors</code>
 list of stable actor IDs. The multiplier sets each selected vehicle wheel's native friction
 force multiplier. Omitting <code>road_friction</code> preserves each wheel's vehicle-blueprint value.

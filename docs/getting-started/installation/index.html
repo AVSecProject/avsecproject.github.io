@@ -1072,17 +1072,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#sam-person-cutouts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SAM person cutouts
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2465,17 +2454,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#sam-person-cutouts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SAM person cutouts
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2668,7 +2646,7 @@ Content packs and exported semantic maps are separate: <code>data/carla_content_
 the mounted packs, while <code>data/carla_maps</code> contains exported OpenDRIVE files. See
 <a href="https://carla-ue5.readthedocs.io/en/latest/map_content_packs/">CARLA content packs</a>.</p>
 <h3 id="build-and-start-carla">Build and start CARLA<a class="headerlink" href="#build-and-start-carla" title="Permanent link">&para;</a></h3>
-<p>Fetch the avstack CARLA and nuScenes perception checkpoints, then build the experiment image.
+<p>Fetch the avstack CARLA perception checkpoints, then build the experiment image.
 Hosted Autoware does not use these checkpoints, and the image builds without them. On a shared
 host, choose free ports and GPUs as described after the commands before starting the server.</p>
 <div class="highlight"><pre><span></span><code>scripts/preparation/fetch_models.sh
@@ -2754,7 +2732,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2802,9 +2780,7 @@ set <code>HF_TOKEN</code> and replace <code>ARCHIVE_PATH</code> with the archive
 <p>Use the corresponding local release directory for each archive. Stop-sign configurations use
 either release. The rule-based vehicle insertion configuration uses 26.04. The physical patch,
 NuRec image insertion and speed-feedback configurations use scene
-<code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code> from the 26.01 release.
-Place the nuScenes v1.0-trainval release under <code>data/nuscenes</code>, containing <code>samples/</code>,
-<code>sweeps/</code>, <code>maps/</code> and <code>v1.0-trainval/</code>. The
+<code>023b7fcc-671c-40e3-9bd2-c66b0b073fbc</code> from the 26.01 release. The
 <a href="../../examples/#configurations">configuration data column</a> lists data and weights for
 each workflow. <code>dataroot</code> or <code>usdz_paths</code> can select other locations.</p>
 <p><code>avsec run</code> starts the NuRec renderer and reactive traffic this configuration needs, reuses a
@@ -2921,16 +2897,9 @@ curl<span class="w"> </span>-fL<span class="w"> </span>--output<span class="w"> 
 the NRE image at a fixed digest and starts only when the checkpoint matches the harmonizer's
 <code>checkpoint_sha256</code>, which defaults to this download. See
 <a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for configuration.</p>
-<h3 id="sam-person-cutouts">SAM person cutouts<a class="headerlink" href="#sam-person-cutouts" title="Permanent link">&para;</a></h3>
-<p>SAM person-cutout preparation accepts a model ID or local model/processor directory. Run it in
-<code>nurec-experiment</code>:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>python<span class="w"> </span>nurec-experiment<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-m<span class="w"> </span>scripts.preparation.extract_person_cutouts<span class="w"> </span>--help
-</code></pre></div>
-<p>Existing cutouts can be deployed without SAM.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

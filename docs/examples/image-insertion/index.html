@@ -1623,17 +1623,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prepare-person-assets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare person assets
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2137,17 +2126,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prepare-person-assets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare person assets
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2205,7 +2183,6 @@ dataset.</p>
 <p>For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_object_insertion.yaml
 avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_object_insertion.yaml
-avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nuscenes_object_insertion.yaml
 </code></pre></div>
 <h2 id="select-segments">Select segments<a class="headerlink" href="#select-segments" title="Permanent link">&para;</a></h2>
 <p>The selector checks visibility in clean camera views and stores each placement in an
@@ -2234,13 +2211,13 @@ for each phase's responsibilities.</p>
 <h2 id="online-phase">Online phase<a class="headerlink" href="#online-phase" title="Permanent link">&para;</a></h2>
 <p>Each runtime composites the asset into the selected captured image. This does not create a
 collidable actor. <a href="../../guides/simulators/">Simulators</a> describes insertion and occlusion
-behavior. nuScenes uses recorded playback rather than a reactive driving world.</p>
+behavior.</p>
 <p>Supplied image insertion attacks set <code>active_for_us</code> to <code>OnlineContext.decision_period_us</code>, so
 the insertion covers every due frame in the issuing decision's interval. See
 <a href="../../reference/runtime/#attack-actions">action timing</a>.</p>
 <p>This attack modifies only the selected camera image.
 <strong>Not yet implemented.</strong> Insertion into LiDAR or other non-camera sensors. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
 <h2 id="harmonization-and-custom-assets">Harmonization and custom assets<a class="headerlink" href="#harmonization-and-custom-assets" title="Permanent link">&para;</a></h2>
 <p>Use <code>ExposureHarmonizer</code> for differentiable exposure matching. <code>Harmonizer</code> formulas, nominal
 textures, shared deployment/optimization calculations and custom interfaces are in the
@@ -2259,16 +2236,9 @@ textures, shared deployment/optimization calculations and custom interfaces are 
 <span class="k">assert</span> <span class="n">action</span><span class="o">.</span><span class="n">insertion</span><span class="o">.</span><span class="n">asset</span><span class="o">.</span><span class="n">planes</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 </code></pre></div>
 <p>Return the action from an attack runtime as described in <a href="../../guides/attacks/">Writing attacks</a>.</p>
-<h2 id="prepare-person-assets">Prepare person assets<a class="headerlink" href="#prepare-person-assets" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>python<span class="w"> </span>nurec-experiment<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-m<span class="w"> </span>scripts.preparation.extract_person_cutouts<span class="w"> </span>--help
-</code></pre></div>
-<p>The script lists its dataset and segmentation-model inputs. Asset preparation is separate from
-experiment execution. See <a href="../../getting-started/installation/">Installation</a> for
-prerequisites.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>The NuRec configuration records the front-wide camera's <code>model_input</code> representation.
-The NuRec and nuScenes configurations use the default metrics, <code>DrivingMetrics</code> and
+The NuRec configuration uses the default metrics, <code>DrivingMetrics</code> and
 <code>TrajectoryDeviation</code>. The evaluator adds <code>DetectionMetrics</code> when every completed run provides
 detections at every step. The CARLA configuration sets <code>evaluation.metrics</code> to <code>DrivingMetrics</code>
 and <code>StopImpact</code>.

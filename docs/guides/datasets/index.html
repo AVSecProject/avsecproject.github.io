@@ -1128,17 +1128,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nuscenes-recordings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        nuScenes recordings
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#camera-calibrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2137,17 +2126,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nuscenes-recordings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        nuScenes recordings
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#camera-calibrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2338,13 +2316,6 @@ and trajectory methods take <code>scenario_id</code>. Their signatures and calib
 <p>The public <code>read_scene_mesh</code> function reads world-coordinate mesh vertices and triangle faces
 without selecting a camera. <code>NuRecDataset.scene_mesh</code> and the simulator share that reader. Depth
 and ground contact are <a href="../simulators/#mesh-depth">simulator behavior</a>.</p>
-<h2 id="nuscenes-recordings">nuScenes recordings<a class="headerlink" href="#nuscenes-recordings" title="Permanent link">&para;</a></h2>
-<p><code>NuScenesDataset</code> exposes scene tokens, recorded keyframe timelines and stable actor instance
-IDs. It retains annotated categories and full extents. Sensor references use the configured
-native camera name, such as <code>CAM_FRONT</code>.</p>
-<p><code>RecordedReplaySimulator</code> reads these references. Driving commands do not change recorded
-motion. Configure its model-visible sensor names through <a href="../simulators/">simulator aliases</a>. The
-<a href="../../reference/python-api/#avsectesterdatasetsnuscenes">nuScenes API</a> defines source options.</p>
 <h2 id="camera-calibrations">Camera calibrations<a class="headerlink" href="#camera-calibrations" title="Permanent link">&para;</a></h2>
 <p><code>Dataset.cameras</code> returns a mapping from camera names to calibrations, or <code>Unavailable</code> with a
 reason. In CARLA, it includes ego cameras whose recipe declares <code>name</code>, <code>reference</code>,
@@ -2372,10 +2343,6 @@ selection. A selector that requires map evidence can record why a scenario was e
 <tr>
 <td>CARLA</td>
 <td>Exported OpenDRIVE when <code>map_directory</code> is set, through the CARLA client package</td>
-</tr>
-<tr>
-<td>nuScenes</td>
-<td>None</td>
 </tr>
 </tbody>
 </table>

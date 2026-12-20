@@ -2503,7 +2503,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied rule-based stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/ffdc7fc87271c6d915aa269bc2d4c7615920194a/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2752,7 +2752,7 @@ trajectory policy returns the timed rig-frame waypoints defined in
 <td>Modular 3D perception</td>
 </tr>
 <tr>
-<td>CARLA/nuScenes image detector</td>
+<td>CARLA image detector</td>
 <td>Camera forward-collision policy and bound scorers</td>
 </tr>
 <tr>
@@ -2766,10 +2766,6 @@ trajectory policy returns the timed rig-frame waypoints defined in
 <tr>
 <td>PCTNet</td>
 <td>Optional image harmonization</td>
-</tr>
-<tr>
-<td>SAM</td>
-<td>Extraction of insertion assets</td>
 </tr>
 </tbody>
 </table>
