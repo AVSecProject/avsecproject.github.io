@@ -2277,7 +2277,7 @@ path:</p>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/avsectester/attacks/implemented/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/avsectester/attacks/implemented/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
@@ -2331,6 +2331,8 @@ while retaining its recorded steps and normal attack cleanup.</p>
 rolls out from <code>frame</code> to the segment's stop and ends after the first decision. It returns the
 model-visible observation with the recorded camera history of <code>sensor_ids</code> and the driving
 system's component log. White-box attacks use it to build scorer targets from that decision.</p>
+<p><code>context.services.dataset</code> is the experiment's dataset. Its
+<code>scenario_map(segment.scenario_id)</code> returns a segment's semantic map for scoring candidates.</p>
 <p>Use <code>context.segments</code> for training and <code>context.validation_segments</code> for validation. See
 <a href="../segments/">Segments</a> for assigning parts and configuring execution membership.</p>
 <p>Use <a href="../optimization/">Optimization tools</a> to sample inputs, score candidates and collect

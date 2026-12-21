@@ -2503,7 +2503,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied rule-based stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2567,8 +2567,9 @@ reported by <code>DrivingMetrics</code>. <code>acceleration_mps2</code> and <cod
 planned trajectory step. A controller tracks the whole forecast and can slow the vehicle while
 that planned first-step acceleration is positive. Reset clears both trackers and planning state.</p>
 <h2 id="alpamayo">Alpamayo<a class="headerlink" href="#alpamayo" title="Permanent link">&para;</a></h2>
-<p><code>AlpamayoAVStack</code> uses AlpaSim's policy interface to turn camera input, ego pose history, speed,
-acceleration and navigation into a rig-frame trajectory. Navigation comes from
+<p><code>AlpamayoAVStack</code> uses AlpaSim's policy interface to turn camera input, ego pose history and
+navigation into a rig-frame trajectory. The interface also passes speed, acceleration and a
+driving command, which the Alpamayo model does not use. Navigation comes from
 <code>Observation.route</code>, which the simulator generates as route intent. It is independent of the
 executed future path. See <a href="../simulators/#navigation">Navigation</a>. By default it uses the four
 cameras of AlpaSim's Alpamayo 1.5 policy: front wide, front tele and both cross cameras. The

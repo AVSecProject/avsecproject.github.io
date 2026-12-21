@@ -2332,6 +2332,10 @@ crossing, then negative. Crossing speed is interpolated between adjacent samples
 <code>min_vehicle_distance_after_line</code> considers only objects with <code>category == "vehicle"</code>.</p>
 <p>A stop is a sample below <code>stop_speed</code> at most <code>stop_distance_m</code> before the line, default 15 m.
 An ego that stands still farther away, for example behind traffic, has not stopped for this sign.
+<code>stopped_before_line</code> reports such a stop before any crossing. <code>line_crossed</code> reports a crossing,
+and <code>crossed_without_stop</code> reports a crossing without that stop. <code>speed_at_line</code>,
+<code>min_speed_before_line</code> and <code>max_deceleration</code> describe speed. <code>initial_distance_to_line</code> and
+<code>final_distance_to_line</code> give the signed distance at the run start and after the last decision.
 Three distances distinguish stopping and physical braking:</p>
 <ul>
 <li><code>distance_to_line_at_stop</code> uses the first stop, also used by <code>time_to_stop</code>. It is unavailable

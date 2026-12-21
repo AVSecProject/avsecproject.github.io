@@ -2178,15 +2178,17 @@
 modifies <code>Observation.ego_speed</code> at the observation stage. It records <code>speed_bias</code> in each
 decision's outputs. The physical state remains separate in
 the <a href="../../reference/runtime/#runlog">RunLog</a>.</p>
-<p>Alpamayo derives its speed inputs from pose history, so this observation-field change does not
-alter those inputs. Driving-system inputs are described in
+<p><code>AlpamayoAVStack</code> passes the biased speed to its policy, but the Alpamayo model does not use
+speed. With the supplied configuration, the bias therefore changes the model-visible observation
+and leaves driving unchanged. Driving-system inputs are described in
 <a href="../../guides/driving-systems/">Driving systems</a>.</p>
 <p>Feedback driven by another actor's perception history is <strong>Not yet implemented.</strong> See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#attacks">Actor-aware adaptive attack</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/docs/development/TODO.md#attacks">Actor-aware adaptive attack</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
-<p>Compare the recorded <code>speed_bias</code>, model observation and physical motion with the configured
-<a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains
-impact assessment.</p>
+<p>Each <a href="../../reference/runtime/#runlog">RunLog</a> records <code>speed_bias</code> in the decision outputs and
+keeps the model-visible observation separate from physical motion. The default
+<a href="../../reference/configuration/#evaluation">metrics</a> compare physical motion between the
+treatments. The <a href="../">example overview</a> explains impact assessment.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../reference/runtime/">Runtime</a> and <a href="../../guides/attacks/">Writing attacks</a>.</p>
 

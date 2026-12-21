@@ -2648,6 +2648,27 @@ frame due in that decision, the action instead receives <code>not_applied</code>
 <code>stage_not_executed</code>.
 Action stages are checked when actions are issued. Hook stages and command modes are checked
 when each run starts.</p>
+<p>This action darkens a camera image until the run ends. Return it once from <code>AttackRuntime.step</code>:</p>
+<!-- runnable -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">SensorAttackAction</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DarkenCamera</span><span class="p">(</span><span class="n">SensorAttackAction</span><span class="p">):</span>
+    <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">sensor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"camera_front_wide_120fov"</span>
+    <span class="n">active_for_us</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">data</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">factor</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">200</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">DarkenCamera</span><span class="p">(</span><span class="n">factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">100</span>
+</code></pre></div>
 <h2 id="sensor-views">Sensor views<a class="headerlink" href="#sensor-views" title="Permanent link">&para;</a></h2>
 <p><code>SensorView.camera</code> and <code>cam_from_world</code> describe optical geometry when available. Optical axes
 are x right, y down, z forward. <code>sensor_from_world</code> describes the sensor body axes: x forward, y
@@ -2989,7 +3010,10 @@ between records. Pose and route snapshots are independent and writable. <code>Re
 payloads by reference, so callers must not modify them afterwards. Call <code>Recorder.snapshot</code>
 first when an independent copy is needed. When using <code>Recorder</code> directly, record captures before
 decisions that name their <code>delivered_captures</code>.</p>
-<p>Action requests and receipts distinguish requested changes from applied changes. A receipt's
+<p>Action requests and receipts distinguish requested changes from applied changes.
+<code>StepRecord.actions</code> lists both as mappings whose <code>kind</code> is <code>request</code> or <code>receipt</code>. A receipt's
+<code>action_id</code> matches its request. Both record <code>step</code>, <code>stage</code>, <code>sim_time</code>, <code>frame</code>, <code>category</code> and
+<code>target</code>. A request also records its <code>issuer</code> and <code>action</code> class. A receipt's
 outcome is <code>applied</code> or <code>not_applied</code>, describing the action rather than its driving impact. Every
 receipt has a <code>details</code> mapping, empty when there is no detail. <code>InsertionAttackAction</code> adds
 <code>rendered</code>, <code>reason</code>, <code>occlusion_source</code> and <code>ignored_occluders</code>. <code>InsertObject</code> records
