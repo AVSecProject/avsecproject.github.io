@@ -2709,7 +2709,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/avsectester/implemented_attacks/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/avsectester/attacks/implemented/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -2915,24 +2915,24 @@ use <code>ScriptedDriving</code>. Scripted NPCs follow their explicit route and 
 This example shows fields inside a <code>CarlaRecipe</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">motion</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ego</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.carla:PrescribedMotion</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.implemented.carla:PrescribedMotion</span>
 <span class="w">    </span><span class="nt">options</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">constant_control</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.data_types:Control</span>
 <span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">throttle</span><span class="p">:</span><span class="w"> </span><span class="nv">0.35</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="s">"npc:0"</span><span class="p p-Indicator">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:ScriptedDriving</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.implemented.carla.scripted_driving:ScriptedDriving</span>
 <span class="w">    </span><span class="nt">options</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">60</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">]]</span>
 <span class="w">      </span><span class="nt">speed_mps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">      </span><span class="nt">maneuvers</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:Maneuver</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.implemented.carla.scripted_driving:Maneuver</span>
 <span class="w">          </span><span class="nt">options</span><span class="p">:</span>
 <span class="w">            </span><span class="nt">when</span><span class="p">:</span>
-<span class="w">              </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:AheadOfEgo</span>
+<span class="w">              </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.implemented.carla.scripted_driving:AheadOfEgo</span>
 <span class="w">              </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">distance_m</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">}</span>
 <span class="w">            </span><span class="nt">then</span><span class="p">:</span>
-<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.scripted_driving:SetSpeed</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.datasets.implemented.carla.scripted_driving:SetSpeed</span>
 <span class="w">                </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">speed_mps</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <p><code>scenario.traffic_lights</code> is an optional mapping from string OpenDRIVE IDs to <code>red</code>, <code>yellow</code>,
@@ -3116,7 +3116,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3555,7 +3555,7 @@ explicitly select <code>route_generator: map</code>, <code>physics_update_mode: 
 <span class="w">    </span><span class="nt">physics_update_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ego_only</span>
 <span class="w">    </span><span class="nt">ground_mesh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mesh_ground</span>
 <span class="w">    </span><span class="nt">renderer</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.closed_loop.simulators.nurec:NuRecRenderer</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.closed_loop.simulators.implemented.nurec:NuRecRenderer</span>
 <span class="w">      </span><span class="nt">options</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1:50051</span>
 <span class="w">        </span><span class="nt">cameras</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">camera_front_wide_120fov</span><span class="p p-Indicator">]</span>
@@ -3608,7 +3608,7 @@ whose asset mount has a different path. See
 <h3 id="reactive-traffic">Reactive traffic<a class="headerlink" href="#reactive-traffic" title="Permanent link">&para;</a></h3>
 <p>Add the following under <code>simulator.options</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">traffic</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.closed_loop.simulators.nurec:AlpaSimTraffic</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.closed_loop.simulators.implemented.nurec:AlpaSimTraffic</span>
 <span class="w">  </span><span class="nt">options</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1:6200</span>
 <span class="w">    </span><span class="nt">history_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
@@ -3728,9 +3728,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

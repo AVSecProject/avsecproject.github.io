@@ -2732,7 +2732,7 @@ This installs the sensor kit and CARLA radar driver into Autoware.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>autoware<span class="w"> </span>build<span class="w"> </span>autoware
 </code></pre></div>
 <p>The image is <code>avsectester-UID:autoware</code>, where UID is your user ID. Use that tag in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>.</p>
 <h3 id="carla-semantic-maps">CARLA semantic maps<a class="headerlink" href="#carla-semantic-maps" title="Permanent link">&para;</a></h3>
 <p>Map export is optional. With <code>carla-server</code> running, export both configured maps and set
 <code>options.map_directory: ../../data/carla_maps</code> in the CARLA dataset components
@@ -2899,7 +2899,7 @@ the NRE image at a fixed digest and starts only when the checkpoint matches the 
 <a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for configuration.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <p>Use the corresponding Compose service's version command, then follow the offline checks in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/tests/README.md">Tests</a>. Simulator, renderer and model prerequisites are listed there.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Run <a href="../quickstart/">Quickstart</a>, then see <a href="../../guides/experiments/">Experiments</a>
 and <a href="../../reference/configuration/">Configuration</a>.</p>

@@ -2497,7 +2497,11 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td><code>datasets/</code></td>
-<td>Stateless recordings, recipes, scripted maneuver specifications and offline Scenic generation</td>
+<td>Dataset contracts, frame references and scenario starts</td>
+</tr>
+<tr>
+<td><code>datasets/implemented/</code></td>
+<td>CARLA recipes with scripted maneuver specifications and offline Scenic generation, and NuRec recordings</td>
 </tr>
 <tr>
 <td><code>maps/</code></td>
@@ -2524,27 +2528,27 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 <td>Message-stage and relay transport contracts for simulators</td>
 </tr>
 <tr>
-<td><code>closed_loop/simulators/carla/</code></td>
+<td><code>closed_loop/simulators/implemented/carla/</code></td>
 <td>Shared CARLA world, scripted and prescribed actor control, native sensors, and hosted driving systems</td>
 </tr>
 <tr>
-<td><code>closed_loop/simulators/nurec/</code></td>
+<td><code>closed_loop/simulators/implemented/nurec/</code></td>
 <td>Shared NuRec scene, NRE rendering, and AlpaSim-style dynamics and traffic</td>
 </tr>
 <tr>
-<td><code>closed_loop/simulators/carla_nurec/</code></td>
+<td><code>closed_loop/simulators/implemented/carla_nurec/</code></td>
 <td>Coordinate alignment and recorded proxies for CARLA physics in a NuRec scene</td>
 </tr>
 <tr>
 <td><code>closed_loop/avstacks/</code></td>
-<td>Driving interfaces, <code>DrivingAdapter</code>, <code>ExternalAVStack</code> and the shared sensor cache</td>
+<td>Driving interfaces, <code>DrivingAdapter</code> and the shared sensor cache</td>
 </tr>
 <tr>
 <td><code>closed_loop/avstacks/implemented/</code></td>
 <td>One package or module per supplied driving system with its adapter, and the shared MMDet scorers</td>
 </tr>
 <tr>
-<td><code>attack/</code></td>
+<td><code>attacks/</code></td>
 <td><code>Attack</code> contracts and structured <code>offline_report</code> outputs</td>
 </tr>
 <tr>
@@ -2552,11 +2556,11 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 <td>Shared scenario windows, generic targets and segment files</td>
 </tr>
 <tr>
-<td><code>attack/insertion/</code></td>
+<td><code>attacks/insertion/</code></td>
 <td>Assets, placements and placement targets, visibility and insertion actions</td>
 </tr>
 <tr>
-<td><code>attack/optimization/</code></td>
+<td><code>attacks/optimization/</code></td>
 <td>Optimization interfaces, algorithms and scorer bindings</td>
 </tr>
 <tr>
@@ -2569,14 +2573,22 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 <tr>
 <td><code>selection/</code></td>
-<td>Scenario selection, partitioning and built-in selectors</td>
+<td>Selector contracts, the selection workflow, partitioning and splits</td>
+</tr>
+<tr>
+<td><code>selection/implemented/</code></td>
+<td>Window, placement and stop-sign selectors</td>
 </tr>
 <tr>
 <td><code>evaluation/</code></td>
-<td>Metrics, comparison groups, reports and plots</td>
+<td>Metric contracts, comparison groups, reports and plots</td>
 </tr>
 <tr>
-<td><code>implemented_attacks/</code></td>
+<td><code>evaluation/implemented/</code></td>
+<td>General and stop-line metrics</td>
+</tr>
+<tr>
+<td><code>attacks/implemented/</code></td>
 <td>One concrete attack per <code>snake_case</code> class directory</td>
 </tr>
 <tr>
@@ -2585,8 +2597,8 @@ The <a href="../../reference/python-api/">Python API</a> lists public modules an
 </tr>
 </tbody>
 </table>
-<p><code>Simulator</code> and <code>AVStack</code> package initializers expose interfaces. Import implementations from
-their own modules. User implementations live in their own packages. See
+<p>Component package initializers expose contracts only. Import implementations from their modules
+under <code>implemented/</code>. User implementations live in their own packages. See
 <a href="../../guides/driving-systems/">driving systems</a> and <a href="../../guides/attacks/">attacks</a>.</p>
 <h3 id="dependency-layers">Dependency layers<a class="headerlink" href="#dependency-layers" title="Permanent link">&para;</a></h3>
 <p>Internal imports point to the same layer or a lower layer, including imports inside functions.
@@ -2627,7 +2639,7 @@ The declared type-only exception below permits annotations without a runtime dep
 </tr>
 <tr>
 <td>L3′</td>
-<td><code>attack/</code>, <code>runlog/</code></td>
+<td><code>attacks/</code>, <code>runlog/</code></td>
 <td>L0–L3′</td>
 </tr>
 <tr>
@@ -2647,7 +2659,7 @@ The declared type-only exception below permits annotations without a runtime dep
 </tr>
 <tr>
 <td>L7</td>
-<td><code>implemented_attacks/</code></td>
+<td><code>attacks/implemented/</code></td>
 <td>L0–L7</td>
 </tr>
 <tr>
@@ -2672,7 +2684,7 @@ The declared type-only exception below permits annotations without a runtime dep
 </thead>
 <tbody>
 <tr>
-<td><code>avsectester.attack.attack</code></td>
+<td><code>avsectester.attacks.attack</code></td>
 <td><code>avsectester.execution.services</code></td>
 <td><code>TYPE_CHECKING</code></td>
 </tr>

@@ -2312,7 +2312,7 @@ count as a geometric collision. A collision that the simulator reports in
 <code>DrivingMetrics</code> marks distance unavailable if ego or any other participating object lacks a pose
 or bounding-box extent, unless an overlap was recorded. Collision is then unavailable unless an
 overlap or a reported collision was recorded.</p>
-<p>The <a href="../../reference/python-api/#avsectesterevaluationbuiltin">built-in metric API</a>
+<p>The <a href="../../reference/python-api/#avsectesterevaluationimplementedgeneral">built-in metric API</a>
 defines constructor parameters and unavailable conditions. The default set and YAML
 validation are described in <a href="../../reference/configuration/#evaluation">evaluation configuration</a>.</p>
 <p><code>DrivingMetrics</code> uses executed actuator commands for <code>brake_steps</code>. Trajectory commands do not
@@ -2345,8 +2345,8 @@ Three distances distinguish stopping and physical braking:</p>
 <p>Brake onset uses physical speed rather than an actuator command. A stop after crossing has
 negative <code>distance_to_line_at_stop</code>. Missing line, map or physical evidence produces unavailable
 measurements. <code>Metric.describe</code> supplies field definitions to the reports. The
-<a href="../../reference/python-api/#avsectesterevaluationstop_sign">stop-line metric API</a> defines
-parameter constraints.</p>
+<a href="../../reference/python-api/#avsectesterevaluationimplementedstop_sign">stop-line metric API</a>
+defines parameter constraints.</p>
 <p><code>ReasoningPhraseRate</code> reads native component attributes or mapping fields. Its rate uses all
 decisions as the denominator and is unavailable if any decision lacks text.</p>
 <h2 id="deployment-texture-similarity">Deployment texture similarity<a class="headerlink" href="#deployment-texture-similarity" title="Permanent link">&para;</a></h2>
@@ -2461,7 +2461,8 @@ For repeated runs, pass <code>repeats</code> and give each group its zero-based 
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameReference</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.data_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActorState</span><span class="p">,</span> <span class="n">Control</span><span class="p">,</span> <span class="n">WorldSnapshot</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrivingMetrics</span><span class="p">,</span> <span class="n">RunGroup</span><span class="p">,</span> <span class="n">evaluate_groups</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunGroup</span><span class="p">,</span> <span class="n">evaluate_groups</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.evaluation.implemented.general</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrivingMetrics</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.runlog</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunLog</span><span class="p">,</span> <span class="n">StepRecord</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.segments</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioSegment</span>
 

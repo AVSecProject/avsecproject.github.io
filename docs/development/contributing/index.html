@@ -1980,6 +1980,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add a component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-built-in-may-change-outside-implemented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a built-in may change outside implemented/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2087,6 +2104,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Add a component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-built-in-may-change-outside-implemented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a built-in may change outside implemented/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2216,12 +2250,78 @@ preparation, per-run state and recorded evidence in their owning components. The
 <p>The framework package layout and import direction are defined in
 <a href="../../concepts/architecture/#dependency-layers">dependency layers</a>.</p>
 <h2 id="add-a-component">Add a component<a class="headerlink" href="#add-a-component" title="Permanent link">&para;</a></h2>
-<p>Implement the public interface in a user-owned package and reference it through a type path. See
-<a href="../../guides/attacks/">attacks</a>, <a href="../../guides/simulators/">simulators</a>,
+<p>There are two isolated places to add an implementation, and neither requires editing a core file.
+Choose by whether the implementation ships with the framework.</p>
+<p><strong>Out of tree (preferred for user work).</strong> Implement the component's public interface in your own
+package below the checkout root and reference it from a configuration as <code>package.module:Name</code>.
+You edit nothing in <code>avsectester/</code>. See
+<a href="../../getting-started/installation/#user-packages">User packages</a>.</p>
+<p><strong>In tree (a new built-in).</strong> Every component package keeps its contracts (base classes and
+shared machinery) at its top level and its concrete implementations in an <code>implemented/</code>
+subpackage. Add and edit a built-in only under <code>implemented/</code>. The files outside it define the
+interfaces and do not change to admit a new implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Add implementations under</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attacks</td>
+<td><code>avsectester/attacks/implemented/</code></td>
+</tr>
+<tr>
+<td>Datasets</td>
+<td><code>avsectester/datasets/implemented/</code></td>
+</tr>
+<tr>
+<td>Simulators</td>
+<td><code>avsectester/closed_loop/simulators/implemented/</code></td>
+</tr>
+<tr>
+<td>Driving systems</td>
+<td><code>avsectester/closed_loop/avstacks/implemented/</code></td>
+</tr>
+<tr>
+<td>General metrics</td>
+<td><code>avsectester/evaluation/implemented/</code></td>
+</tr>
+<tr>
+<td>Selectors</td>
+<td><code>avsectester/selection/implemented/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Implement the component's public interface in its own module or package there and reference it
+from a configuration through a type path. The
+<a href="../../concepts/architecture/#dependency-layers">dependency layers</a> place each <code>implemented/</code>
+package at its component's layer, so an implementation may use the framework services its
+interface allows. See <a href="../../guides/attacks/">attacks</a>, <a href="../../guides/simulators/">simulators</a>,
 <a href="../../guides/driving-systems/">driving systems</a> and <a href="../../guides/datasets/">datasets</a>.</p>
+<p>Metrics have two homes by scope. A metric that is useful across experiments is a general metric
+under <code>evaluation/implemented/</code>. A metric that only interprets one attack's result lives with that
+attack under <code>attacks/implemented/&lt;attack&gt;/</code>, referenced from a configuration by its type path.
+Attack-specific metrics never go in <code>evaluation/</code>.</p>
+<h3 id="what-a-built-in-may-change-outside-implemented">What a built-in may change outside <code>implemented/</code><a class="headerlink" href="#what-a-built-in-may-change-outside-implemented" title="Permanent link">&para;</a></h3>
+<p>A built-in adds files under <code>implemented/</code> and changes nothing else, with two optional
+exceptions:</p>
+<ul>
+<li>A <strong>short type name</strong>. A full type path such as
+  <code>avsectester.selection.implemented.general:WindowSelector</code> needs no edit. To also accept the
+  short form <code>type: WindowSelector</code>, add one line to <code>_BUILTINS</code> in
+  <code>avsectester/experiment/type_registry.py</code>. Attacks need no entry because they are discovered by
+  folder.</li>
+<li>An <strong>optional dependency</strong>. If the implementation imports an optional SDK, model or GPU package
+  such as CARLA, Torch or Scenic, register its module prefix in <code>OPTIONAL_DEPENDENCY_OWNERS</code> in
+  <code>tests/core/test_architecture.py</code>. Otherwise the architecture test rejects the import.</li>
+</ul>
+<p>Component package roots export contracts only and never re-export a built-in. Reference a built-in
+by its type path or import it from its module under <code>implemented/</code>.</p>
 <h2 id="tests-and-ci">Tests and CI<a class="headerlink" href="#tests-and-ci" title="Permanent link">&para;</a></h2>
-<p>Follow <a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/tests/README.md#writing-tests">Writing tests</a>. The
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/tests/README.md">test guide</a> owns commands, prerequisites, optional external checks and
+<p>Follow <a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/tests/README.md#writing-tests">Writing tests</a>. The
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/tests/README.md">test guide</a> owns commands, prerequisites, optional external checks and
 CI job descriptions.</p>
 <h2 id="documentation-rules">Documentation rules<a class="headerlink" href="#documentation-rules" title="Permanent link">&para;</a></h2>
 <p>Consult this table before adding information. Keep the complete explanation in its owner
@@ -2324,15 +2424,15 @@ document. Elsewhere use one sentence and a link.</p>
 </tr>
 <tr>
 <td>Leaderboard games, submission format and evaluation of submissions</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/leaderboard/README.md">Leaderboard</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/leaderboard/README.md">Leaderboard</a></td>
 </tr>
 <tr>
 <td>Implemented-attack directory rules</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/avsectester/implemented_attacks/README.md">Attack implementations</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/avsectester/attacks/implemented/README.md">Attack implementations</a></td>
 </tr>
 <tr>
 <td>Unfinished work and Not yet implemented targets</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md">TODO</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md">TODO</a></td>
 </tr>
 <tr>
 <td>Defense status</td>
@@ -2340,19 +2440,19 @@ document. Elsewhere use one sentence and a link.</p>
 </tr>
 <tr>
 <td>Test commands, prerequisites and CI</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/tests/README.md">Tests</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/tests/README.md">Tests</a></td>
 </tr>
 <tr>
 <td>Site navigation</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/website/mkdocs.yml">website/mkdocs.yml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/website/mkdocs.yml">website/mkdocs.yml</a></td>
 </tr>
 <tr>
 <td>Homepage text and media</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/tree/0d781642aea1bf5f1c1b222030915db578816003/website/content">website/content/</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/tree/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/website/content">website/content/</a></td>
 </tr>
 <tr>
 <td>Homepage media sources</td>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/scripts/README.md#website-media">Website media</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/scripts/README.md#website-media">Website media</a></td>
 </tr>
 </tbody>
 </table>
@@ -2368,7 +2468,7 @@ URLs are exempt. Task pages begin with Audience, Outcome and Prerequisites. Guid
 Next steps.</p>
 <p>Describe behavior and defaults. Keep measurements, investigation notes and version histories out
 of the documentation. Mark missing capabilities with <strong>Not yet implemented.</strong> and link to a
-specific heading in <a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md">TODO</a>.</p>
+specific heading in <a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md">TODO</a>.</p>
 <p>Self-contained examples place <code>&lt;!-- runnable --&gt;</code> immediately before their code fence. Python
 and py blocks execute offline. Runnable YAML blocks load as complete experiment configurations.
 External-service examples state their prerequisites. Other Python blocks must parse and use
@@ -2376,17 +2476,17 @@ resolvable framework imports.</p>
 <p>Public modules declare <code>__all__</code>. The API reference lists exactly those names with checked
 signatures. Internal modules are implementation details.</p>
 <p>After changing a public docstring, follow the generator command in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/scripts/README.md#development-tools">Repository tools</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/scripts/README.md#development-tools">Repository tools</a>.</p>
 <p>The project site publishes <code>docs/</code> under <code>/docs/</code>. The TODO page stays on GitHub, and site links
 to it open on GitHub. Every published page must render correctly both on GitHub and on the
 site, so use only standard Markdown and GitHub tables. Do not use Material for MkDocs syntax such
 as admonitions or content tabs. Add every new docs page to <code>nav</code> in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/website/mkdocs.yml">website/mkdocs.yml</a>. The strict site build fails on omitted pages. To
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/website/mkdocs.yml">website/mkdocs.yml</a>. The strict site build fails on omitted pages. To
 preview the site, create a separate virtual environment, run
 <code>pip install -r website/requirements.txt</code> and then <code>mkdocs serve -f website/mkdocs.yml</code>. This is a
 documentation tool and runs outside the Compose experiment services.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md">TODO</a> lists remaining capabilities.</p>
+<p><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md">TODO</a> lists remaining capabilities.</p>
 
 
 

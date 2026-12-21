@@ -2192,13 +2192,13 @@ avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_objec
 <span class="w">  </span><span class="nt">decision_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="w">  </span><span class="nt">max_segments</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">assets</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.implemented_attacks.object_insertion_attack.assets:SignAsset</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.implemented.object_insertion_attack.assets:SignAsset</span>
 <span class="w">  </span><span class="nt">sensor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">camera_front_wide_120fov</span>
 <span class="w">  </span><span class="nt">placement</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attack.insertion.placement:WorldPlacement</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.insertion.placement:WorldPlacement</span>
 <span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">position_m</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">28.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-3.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]}</span>
 <span class="w">  </span><span class="nt">orientation</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attack.insertion.placement:Orientation</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.insertion.placement:Orientation</span>
 <span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="nv">face_ego</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="nt">placement_relative_to_ego_origin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
@@ -2217,7 +2217,7 @@ the insertion covers every due frame in the issuing decision's interval. See
 <a href="../../reference/runtime/#attack-actions">action timing</a>.</p>
 <p>This attack modifies only the selected camera image.
 <strong>Not yet implemented.</strong> Insertion into LiDAR or other non-camera sensors. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#simulators">Non-camera insertion</a>.</p>
 <h2 id="harmonization-and-custom-assets">Harmonization and custom assets<a class="headerlink" href="#harmonization-and-custom-assets" title="Permanent link">&para;</a></h2>
 <p>Use <code>ExposureHarmonizer</code> for differentiable exposure matching. <code>Harmonizer</code> formulas, nominal
 textures, shared deployment/optimization calculations and custom interfaces are in the
@@ -2225,8 +2225,8 @@ textures, shared deployment/optimization calculations and custom interfaces are 
 <p>This self-contained example constructs an insertion action with a custom plane:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Insertion</span><span class="p">,</span> <span class="n">InsertionAttackAction</span><span class="p">,</span> <span class="n">PatchCompositor</span><span class="p">,</span> <span class="n">PlaneAsset</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.insertion.placement</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorldPlacement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Insertion</span><span class="p">,</span> <span class="n">InsertionAttackAction</span><span class="p">,</span> <span class="n">PatchCompositor</span><span class="p">,</span> <span class="n">PlaneAsset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.insertion.placement</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorldPlacement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.rendering</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExposureHarmonizer</span>
 
 <span class="n">asset</span> <span class="o">=</span> <span class="n">PlaneAsset</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mi">255</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">),</span> <span class="n">width_m</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">height_m</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>

@@ -2232,8 +2232,8 @@ counts as a turn, default 30 degrees.</p>
 interval within the selected approach through the recorded stop. The whole face must project
 into the frame. The geometric check does not test occlusion. The supplied selections use the
 front-wide camera, 45 degrees, 12 pixels and one second. See the
-<a href="../../reference/python-api/#avsectesterselectionstop_sign"><code>StopSignSelector</code> API</a> for approach
-and window options.</p>
+<a href="../../reference/python-api/#avsectesterselectionimplementedstop_sign"><code>StopSignSelector</code> API</a>
+for approach and window options.</p>
 <h2 id="implement-a-selector">Implement a selector<a class="headerlink" href="#implement-a-selector" title="Permanent link">&para;</a></h2>
 <p>Implement <code>SegmentSelector.select(view)</code> and return <code>ScenarioSegment</code> records with <code>part</code> unset.
 Use the view to read frame data, the recorded trajectory, the map or camera calibrations.

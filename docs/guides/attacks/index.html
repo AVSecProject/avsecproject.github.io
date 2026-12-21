@@ -2277,14 +2277,14 @@ path:</p>
 <span class="w">      </span><span class="nt">reported_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>A supplied attack uses the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/avsectester/implemented_attacks/README.md">implemented-attacks layout</a>. Keep explicit
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/avsectester/attacks/implemented/README.md">implemented-attacks layout</a>. Keep explicit
 constructor parameters as attributes with the same names, or override
 <code>configuration_parameters()</code> to describe the configured inputs. Filesystem options follow
 <a href="../../reference/configuration/#constructor-filesystem-parameters">Path resolution</a>.</p>
 <p>This example defines an online phase that changes model-visible speed:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attack</span><span class="p">,</span> <span class="n">AttackRuntime</span><span class="p">,</span> <span class="n">AVStackAttackAction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attack</span><span class="p">,</span> <span class="n">AttackRuntime</span><span class="p">,</span> <span class="n">AVStackAttackAction</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SpeedSpoofAttack</span><span class="p">(</span><span class="n">Attack</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reported_speed</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
@@ -2404,7 +2404,7 @@ RunLog can save their payloads. Attack runtimes do not receive observed messages
 <p>User callbacks run serially with message-stage hooks and actions. Time spent in a callback can
 delay messages waiting to be processed. See
 <a href="../../reference/runtime/#ros-message-stages">message-stage timing</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">AVStackAttackAction</span><span class="p">,</span> <span class="n">SensorAttackAction</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">AVStackAttackAction</span><span class="p">,</span> <span class="n">SensorAttackAction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.data_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">RosMessage</span>
 
 
@@ -2436,8 +2436,8 @@ removal with the run's resources. Use <code>obstacle=False</code> for a drivable
 no simulator server or model weights:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackRuntime</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">InsertObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackRuntime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">InsertObject</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClosedLoopRunner</span><span class="p">,</span> <span class="n">RunRequest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.rendering</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObjectAsset</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tests.fakes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConstantAVStack</span><span class="p">,</span> <span class="n">MemorySimulator</span>
@@ -2463,7 +2463,7 @@ no simulator server or model weights:</p>
 </code></pre></div>
 <p>Return <code>MoveObject</code> from <code>step</code> with the object's target pose at the next decision. See
 <a href="../../reference/runtime/#moving-inserted-objects">Moving inserted objects</a> for timing and history.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoveObject</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoveObject</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
     <span class="n">target</span> <span class="o">=</span> <span class="n">world_from_object</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -2483,8 +2483,8 @@ Geometry records and asset constraints are in the
 semantic map:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackRuntime</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attack.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">InsertObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackRuntime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.insertion</span><span class="w"> </span><span class="kn">import</span> <span class="n">InsertObject</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClosedLoopRunner</span><span class="p">,</span> <span class="n">RecordingPolicy</span><span class="p">,</span> <span class="n">RunRequest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.geometry.poses</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.maps</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lane</span><span class="p">,</span> <span class="n">ScenarioMap</span><span class="p">,</span> <span class="n">StopLine</span><span class="p">,</span> <span class="n">TrafficControl</span>
@@ -2566,7 +2566,7 @@ effect.</p>
 <code>save_artifacts</code> and <code>load_artifacts</code> together when a custom storage format is needed.
 Returning <code>None</code> creates no artifact files, and the runtime receives <code>None</code> after loading.
 Persistence must not change the attack's configured inputs. See the
-<a href="../../reference/python-api/#avsectesterattackattack">Attack API</a> for the storage contract.</p>
+<a href="../../reference/python-api/#avsectesterattacksattack">Attack API</a> for the storage contract.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../optimization/">Optimization tools</a>, <a href="../../examples/">Examples</a>
 and <a href="../evaluation/">Evaluation</a>.</p>

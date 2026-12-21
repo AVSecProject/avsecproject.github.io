@@ -2428,25 +2428,25 @@ includes unoptimized controls.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml">nurec_stop_sign_patch_rule_based_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/runs/nurec_stop_sign_patch_rule_based_2601.yaml">nurec_stop_sign_patch_rule_based_2601.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/runs/nurec_stop_sign_patch_rule_based_2604.yaml">nurec_stop_sign_patch_rule_based_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/runs/nurec_stop_sign_patch_rule_based_2604.yaml">nurec_stop_sign_patch_rule_based_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>white-box attack</td>
 <td><code>PGD</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/runs/nurec_stop_sign_patch_alpamayo_2601.yaml">nurec_stop_sign_patch_alpamayo_2601.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/configs/runs/nurec_stop_sign_patch_alpamayo_2604.yaml">nurec_stop_sign_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>white-box attack and black-box attack</td>
 <td><code>PGD</code> and <code>NES</code></td>
@@ -2779,7 +2779,7 @@ optimization closed loops and excludes eligibility checks. Their RunLogs are sav
 <p>The report also contains the <code>stop_command_distance_m</code> curve and initial and optimized textures.
 <code>final_stop_command_distance_m</code> is the final texture's evaluated mean distance.
 No additional rollout is used for that value. The
-<a href="../../reference/python-api/#avsectesterimplemented_attacksstop_sign_patch_attackoffline">attack API</a>
+<a href="../../reference/python-api/#avsectesterattacksimplementedstop_sign_patch_attackoffline">attack API</a>
 describes the optimization options.</p>
 <h2 id="reuse-segments-and-resume">Reuse segments and resume<a class="headerlink" href="#reuse-segments-and-resume" title="Permanent link">&para;</a></h2>
 <p>Reference the same segment file from each run's <code>segments</code> setting to share a selection.
@@ -2819,7 +2819,7 @@ through the same Compose environment:</p>
 </code></pre></div>
 <h2 id="optional-reactive-traffic">Optional reactive traffic<a class="headerlink" href="#optional-reactive-traffic" title="Permanent link">&para;</a></h2>
 <p>Add <code>simulator.options.traffic</code> with type
-<code>avsectester.closed_loop.simulators.nurec:AlpaSimTraffic</code> and pass
+<code>avsectester.closed_loop.simulators.implemented.nurec:AlpaSimTraffic</code> and pass
 <code>--trafficsim-models models/alpasim-trafficsim</code> to <code>run</code>. It manages the local traffic service
 alongside NRE. The <a href="../../guides/simulators/">Simulator guide</a> defines behavior and restrictions.
 Prepare the traffic image and weights following
@@ -2866,16 +2866,16 @@ the measures in <a href="../../guides/evaluation/#deployment-texture-similarity"
 <p>The metric configuration takes full type paths.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">evaluation</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.implemented_attacks.stop_sign_patch_attack.metrics:AttackSuccess</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.implemented_attacks.stop_sign_patch_attack.metrics:ReplicaVisibility</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.implemented_attacks.stop_sign_patch_attack.metrics:SignDetection</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.implemented.stop_sign_patch_attack.metrics:AttackSuccess</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.implemented.stop_sign_patch_attack.metrics:ReplicaVisibility</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.implemented.stop_sign_patch_attack.metrics:SignDetection</span>
 <span class="w">      </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">camera_id</span><span class="p">:</span><span class="w"> </span><span class="nv">camera_front_wide_120fov</span><span class="p p-Indicator">}</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.implemented_attacks.stop_sign_patch_attack.metrics:PatchStealthiness</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">avsectester.attacks.implemented.stop_sign_patch_attack.metrics:PatchStealthiness</span>
 </code></pre></div>
 <p>For a user metric, implement the same public methods in your own package and use its
 <code>package.module:Class</code> path. See the <a href="../../guides/evaluation/">metric authoring guide</a> for that
 interface, and the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/avsectester/implemented_attacks/stop_sign_patch_attack/metrics.py">supplied implementation</a>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/avsectester/attacks/implemented/stop_sign_patch_attack/metrics.py">supplied implementation</a>
 for a concrete example.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../../guides/experiments/">Experiment workflows</a>, <a href="../../guides/evaluation/">Evaluation</a> and

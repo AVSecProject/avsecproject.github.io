@@ -2184,7 +2184,7 @@ avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_patch
 Python texture object can provide RGBA pixels directly:</p>
 <!-- runnable -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.implemented_attacks.patch_attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">PatchAttack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">avsectester.attacks.implemented.patch_attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">PatchAttack</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SolidTexture</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rgba</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -2200,7 +2200,7 @@ prepares a texture using the training segments and configured scorer. See
 <p>The runtime receives the texture artifact. The CARLA configuration uses <code>deployment: world</code>
 and defaults to <code>static.prop.mesh</code> with the packaged IronPlank asset specified by
 <code>DEFAULT_PROP_MESH_PATH</code> in the
-<a href="../../reference/python-api/#avsectesterimplemented_attackspatch_attackonline">panel API</a>.
+<a href="../../reference/python-api/#avsectesterattacksimplementedpatch_attackonline">panel API</a>.
 Set <code>PatchAttack.prop_mesh_path</code> to select another mesh. Other prop blueprints require
 <code>prop_mesh_path=None</code>. The installation orientation is calibrated for the default mesh and is
 not guaranteed for other meshes or props. The default mesh's native UV mapping crops the right
@@ -2212,7 +2212,7 @@ See <a href="../../getting-started/installation/#carla-map-packs">CARLA map pack
 <p>The CARLA world deployment is unavailable with frame harmonization. See
 <a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for compatible insertion.</p>
 <p>Scaling a CARLA prop mesh to arbitrary requested panel dimensions is <strong>Not yet implemented.</strong>
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/0d781642aea1bf5f1c1b222030915db578816003/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/cd33d064ceba1201a79d6041b8b9a750eadb5d5c/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>Use the recorded camera input, deployment receipts and driving metrics described in
 <a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains the
