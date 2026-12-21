@@ -1328,8 +1328,6 @@
       
         
       
-        
-      
     
     
     
@@ -1567,34 +1565,6 @@
     
   
     Phantom injection attack
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../examples/speed-feedback-attack/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Speed-feedback attack
   
 
     
@@ -2709,7 +2679,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/avsectester/attacks/implemented/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/3271a4e2389a23d8763aa2ff87d57a6187ef7538/avsectester/attacks/implemented/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -3116,7 +3086,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/3271a4e2389a23d8763aa2ff87d57a6187ef7538/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3543,7 +3513,7 @@ from <code>NuRecDataset</code>. Reset requires <code>ScenarioStart</code>. Const
 </tr>
 </tbody>
 </table>
-<p><code>nurec_patch.yaml</code>, <code>nurec_speed_feedback.yaml</code> and <code>nurec_object_insertion.yaml</code> use
+<p><code>nurec_patch.yaml</code> and <code>nurec_object_insertion.yaml</code> use
 <code>ground_mesh: mesh</code> and the default mesh depth. The four stop-sign configurations use
 <code>ground_mesh: mesh_ground</code> and <code>depth: none</code>. The eight supplied <code>NuRecSimulator</code> configurations
 explicitly select <code>route_generator: map</code>, <code>physics_update_mode: ego_only</code> and <code>AlpaSimController</code>.</p>
@@ -3728,9 +3698,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/3271a4e2389a23d8763aa2ff87d57a6187ef7538/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/d0a658ff948ea4d77466f77f696d888108f0206f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/3271a4e2389a23d8763aa2ff87d57a6187ef7538/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved
@@ -3779,9 +3749,9 @@ has <code>type</code>, optional <code>options</code> and optional <code>environm
 segment target type. See <a href="../../guides/attacks/">Writing attacks</a> for the offline and online
 interfaces.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">attacks</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">speed_feedback</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpeedFeedbackAttack</span>
-<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">target_speed</span><span class="p">:</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">,</span><span class="nt"> gain</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="nt"> max_bias</span><span class="p">:</span><span class="w"> </span><span class="nv">5.0</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">phantom</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhantomInjectionAttack</span>
+<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">target_xyz</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.7</span><span class="p p-Indicator">],</span><span class="nt"> score</span><span class="p">:</span><span class="w"> </span><span class="nv">0.9</span><span class="p p-Indicator">}</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">world</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">weather</span><span class="p">:</span><span class="w"> </span><span class="nv">SoftRainNoon</span><span class="p p-Indicator">}</span>
 </code></pre></div>

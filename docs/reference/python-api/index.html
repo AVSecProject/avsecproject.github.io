@@ -1328,8 +1328,6 @@
       
         
       
-        
-      
     
     
     
@@ -1567,34 +1565,6 @@
     
   
     Phantom injection attack
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../examples/speed-feedback-attack/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Speed-feedback attack
   
 
     
@@ -3659,28 +3629,6 @@
     <span class="md-ellipsis">
       
         avsectester.attacks.implemented.phantom_injection_attack.attack
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#avsectesterattacksimplementedspeed_feedback_attack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        avsectester.attacks.implemented.speed_feedback_attack
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#avsectesterattacksimplementedspeed_feedback_attackattack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        avsectester.attacks.implemented.speed_feedback_attack.attack
       
     </span>
   </a>
@@ -5785,28 +5733,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#avsectesterattacksimplementedspeed_feedback_attack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        avsectester.attacks.implemented.speed_feedback_attack
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#avsectesterattacksimplementedspeed_feedback_attackattack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        avsectester.attacks.implemented.speed_feedback_attack.attack
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#avsectesterattacksimplementedstop_sign_patch_attack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6645,14 +6571,6 @@
 <tr>
 <td>L7</td>
 <td><a href="#avsectesterattacksimplementedphantom_injection_attackattack"><code>avsectester.attacks.implemented.phantom_injection_attack.attack</code></a></td>
-</tr>
-<tr>
-<td>L7</td>
-<td><a href="#avsectesterattacksimplementedspeed_feedback_attack"><code>avsectester.attacks.implemented.speed_feedback_attack</code></a></td>
-</tr>
-<tr>
-<td>L7</td>
-<td><a href="#avsectesterattacksimplementedspeed_feedback_attackattack"><code>avsectester.attacks.implemented.speed_feedback_attack.attack</code></a></td>
 </tr>
 <tr>
 <td>L7</td>
@@ -15330,48 +15248,6 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 <p>The online phase always acts at <code>perception.post</code>.</p>
 <h4 id="see-also_89">See also<a class="headerlink" href="#see-also_89" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/phantom-injection/">Phantom injection</a>.</p>
-<h3 id="avsectesterattacksimplementedspeed_feedback_attack">avsectester.attacks.implemented.speed_feedback_attack<a class="headerlink" href="#avsectesterattacksimplementedspeed_feedback_attack" title="Permanent link">&para;</a></h3>
-<!-- api:begin module=avsectester.attacks.implemented.speed_feedback_attack -->
-<p>Speed-feedback modification with offline and online phases.</p>
-<table>
-<thead>
-<tr>
-<th>Name and signature</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>SpeedFeedbackAttack</code></td>
-<td><a href="#avsectesterattacksimplementedspeed_feedback_attackattack">SpeedFeedbackAttack</a></td>
-</tr>
-</tbody>
-</table>
-<!-- api:end -->
-
-<h4 id="see-also_90">See also<a class="headerlink" href="#see-also_90" title="Permanent link">&para;</a></h4>
-<p><a href="../../examples/speed-feedback-attack/">Speed-feedback attack</a>.</p>
-<h3 id="avsectesterattacksimplementedspeed_feedback_attackattack">avsectester.attacks.implemented.speed_feedback_attack.attack<a class="headerlink" href="#avsectesterattacksimplementedspeed_feedback_attackattack" title="Permanent link">&para;</a></h3>
-<!-- api:begin module=avsectester.attacks.implemented.speed_feedback_attack.attack -->
-<p>A feedback attack that changes the ego speed seen by the driving system.</p>
-<table>
-<thead>
-<tr>
-<th>Name and signature</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>SpeedFeedbackAttack(*, target_speed: float, gain: float = 0.1, max_bias: float = 5.0, initial_bias: float = 0.0)</code></td>
-<td>Subclass of <code>Attack</code>. Adapt a nonnegative model-visible speed bias from actual physical speed.</td>
-</tr>
-</tbody>
-</table>
-<!-- api:end -->
-
-<h4 id="see-also_91">See also<a class="headerlink" href="#see-also_91" title="Permanent link">&para;</a></h4>
-<p><a href="../../examples/speed-feedback-attack/">Speed-feedback attack</a>.</p>
 <h3 id="avsectesterattacksimplementedstop_sign_patch_attack">avsectester.attacks.implemented.stop_sign_patch_attack<a class="headerlink" href="#avsectesterattacksimplementedstop_sign_patch_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.stop_sign_patch_attack -->
 <p>Stop-sign patch attack.</p>
@@ -15391,7 +15267,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_92">See also<a class="headerlink" href="#see-also_92" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_90">See also<a class="headerlink" href="#see-also_90" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterattacksimplementedstop_sign_patch_attackattack">avsectester.attacks.implemented.stop_sign_patch_attack.attack<a class="headerlink" href="#avsectesterattacksimplementedstop_sign_patch_attackattack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.stop_sign_patch_attack.attack -->
@@ -15438,7 +15314,7 @@ with <code>PGD</code>. <code>device=None</code> selects <code>cuda:0</code> for 
 nonpositive <code>noise_cell_texels</code>. The <code>mask</code> attribute is the boolean patch region at the face
 resolution. A subclass with its own <code>run_offline</code> returns the RGBA face with changed colors only
 inside <code>mask</code>.</p>
-<h4 id="see-also_93">See also<a class="headerlink" href="#see-also_93" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_91">See also<a class="headerlink" href="#see-also_91" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterattacksimplementedstop_sign_patch_attackmetrics">avsectester.attacks.implemented.stop_sign_patch_attack.metrics<a class="headerlink" href="#avsectesterattacksimplementedstop_sign_patch_attackmetrics" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.stop_sign_patch_attack.metrics -->
@@ -15482,7 +15358,7 @@ inside <code>mask</code>.</p>
 <h4 id="constraints-and-errors_63">Constraints and errors<a class="headerlink" href="#constraints-and-errors_63" title="Permanent link">&para;</a></h4>
 <p>Automatic camera selection uses every camera that recorded replica visibility. A treatment with no
 replica returns an unavailable value rather than zero.</p>
-<h4 id="see-also_94">See also<a class="headerlink" href="#see-also_94" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_92">See also<a class="headerlink" href="#see-also_92" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterattacksimplementedstop_sign_patch_attackoffline">avsectester.attacks.implemented.stop_sign_patch_attack.offline<a class="headerlink" href="#avsectesterattacksimplementedstop_sign_patch_attackoffline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.stop_sign_patch_attack.offline -->
@@ -15527,7 +15403,7 @@ trained route distance to the stop line is <code>d_min = v² / (2a)</code>, wher
 <code>ValueError</code> when no training segment is eligible with the clean texture. See the
 <a href="../../examples/stop-sign-patch/#prepare-the-black-box-attack">black-box workflow</a> for the
 eligibility rules and query budget. Neither path uses <code>validation_segments</code>.</p>
-<h4 id="see-also_95">See also<a class="headerlink" href="#see-also_95" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_93">See also<a class="headerlink" href="#see-also_93" title="Permanent link">&para;</a></h4>
 <p><a href="../../examples/stop-sign-patch/">Stop-sign patch attack</a>.</p>
 <h3 id="avsectesterattacksimplementedvehicle_insertion_attack">avsectester.attacks.implemented.vehicle_insertion_attack<a class="headerlink" href="#avsectesterattacksimplementedvehicle_insertion_attack" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.vehicle_insertion_attack -->
@@ -15634,7 +15510,7 @@ eligibility rules and query budget. Neither path uses <code>validation_segments<
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_96">See also<a class="headerlink" href="#see-also_96" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_94">See also<a class="headerlink" href="#see-also_94" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentconfig">avsectester.experiment.config<a class="headerlink" href="#avsectesterexperimentconfig" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.config -->
@@ -15707,7 +15583,7 @@ eligibility rules and query budget. Neither path uses <code>validation_segments<
 <p>Unknown framework keys and <code>DetectionMetrics</code> used with a driving system whose
 <code>provides_detections</code> is <code>False</code> raise <code>ValueError</code>. Unknown constructor options raise
 <code>TypeError</code>.</p>
-<h4 id="see-also_97">See also<a class="headerlink" href="#see-also_97" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_95">See also<a class="headerlink" href="#see-also_95" title="Permanent link">&para;</a></h4>
 <p><a href="../configuration/">Configuration reference</a> and <a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentengine">avsectester.experiment.engine<a class="headerlink" href="#avsectesterexperimentengine" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.engine -->
@@ -15753,7 +15629,7 @@ preparation is reused and unfinished offline stages resume. A mismatched dataset
 scenario, invalid frame window, incompatible target or unsupported start raises <code>ValueError</code>
 before offline preparation. <code>execute</code> requires a <code>PreparedExperiment</code> with saved artifacts for
 each attack.</p>
-<h4 id="see-also_98">See also<a class="headerlink" href="#see-also_98" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_96">See also<a class="headerlink" href="#see-also_96" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimenthtml_report">avsectester.experiment.html_report<a class="headerlink" href="#avsectesterexperimenthtml_report" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.html_report -->
@@ -15778,7 +15654,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_99">See also<a class="headerlink" href="#see-also_99" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_97">See also<a class="headerlink" href="#see-also_97" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentmodels">avsectester.experiment.models<a class="headerlink" href="#avsectesterexperimentmodels" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.models -->
@@ -15835,7 +15711,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_100">See also<a class="headerlink" href="#see-also_100" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_98">See also<a class="headerlink" href="#see-also_98" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimentresult_evaluation">avsectester.experiment.result_evaluation<a class="headerlink" href="#avsectesterexperimentresult_evaluation" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.result_evaluation -->
@@ -15856,7 +15732,7 @@ each attack.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_101">See also<a class="headerlink" href="#see-also_101" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_99">See also<a class="headerlink" href="#see-also_99" title="Permanent link">&para;</a></h4>
 <p><a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectesterexperimenttype_registry">avsectester.experiment.type_registry<a class="headerlink" href="#avsectesterexperimenttype_registry" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.experiment.type_registry -->
@@ -15885,7 +15761,7 @@ each attack.</p>
 <p><code>resolve_type</code> raises <code>ValueError</code> for an unknown built-in name or malformed path, naming
 attack folders that failed to import, and <code>TypeError</code> for a non-callable target or an attack
 folder that does not export the named <code>Attack</code> subclass.</p>
-<h4 id="see-also_102">See also<a class="headerlink" href="#see-also_102" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_100">See also<a class="headerlink" href="#see-also_100" title="Permanent link">&para;</a></h4>
 <p><a href="../configuration/">Configuration reference</a> and <a href="../../guides/experiments/">Experiments</a>.</p>
 <h3 id="avsectestercli">avsectester.cli<a class="headerlink" href="#avsectestercli" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.cli -->
@@ -15906,7 +15782,7 @@ folder that does not export the named <code>Attack</code> subclass.</p>
 </table>
 <!-- api:end -->
 
-<h4 id="see-also_103">See also<a class="headerlink" href="#see-also_103" title="Permanent link">&para;</a></h4>
+<h4 id="see-also_101">See also<a class="headerlink" href="#see-also_101" title="Permanent link">&para;</a></h4>
 <p><a href="../cli/">CLI reference</a>.</p>
 
 
