@@ -2213,8 +2213,9 @@ treatment pairs are considered in supplied order. For treatments A then B, singl
 differences are B − A. Boolean values are treated as 0 or 1. An unfinished pair or unavailable
 value produces a reason, not a zero difference.</p>
 <p><code>PairMetric</code> receives a <code>TreatmentPair</code> directly. <code>TrajectoryDeviation</code> measures symmetric
-trajectory distance. <code>StopImpact</code> evaluates both A-to-B and B-to-A stopping effects. These pair
-measurements do not receive another difference operation.</p>
+trajectory distance. <code>LaneDetectionDeviation</code> measures the lateral shift of the detected lane
+lines between the two runs. <code>StopImpact</code> evaluates both A-to-B and B-to-A stopping effects. These
+pair measurements do not receive another difference operation.</p>
 <h2 id="built-in-metrics">Built-in metrics<a class="headerlink" href="#built-in-metrics" title="Permanent link">&para;</a></h2>
 <p>Independent sensor clocks can leave decision-boundary raw observations empty. Physical
 evidence uses each sensor's latest acquisition up to the decision, regardless of input hooks
@@ -2245,6 +2246,10 @@ Commands absent because driving was skipped are not stop commands.</p>
 <tr>
 <td><code>TrajectoryDeviation</code></td>
 <td>Ego-position deviation at matched decision indices</td>
+</tr>
+<tr>
+<td><code>LaneDetectionDeviation</code></td>
+<td>Lateral shift of the detected lane lines between two runs, as a mean, maximum and near-field value</td>
 </tr>
 <tr>
 <td><code>DetectionMetrics</code></td>

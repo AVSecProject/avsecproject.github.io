@@ -2448,6 +2448,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopavstacksimplementedopenpilotservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.avstacks.implemented.openpilot.service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterclosed_loopavstacksimplementedopenpilotstack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3519,6 +3530,17 @@
     <span class="md-ellipsis">
       
         avsectester.attacks.implemented.lane_shift_patch_attack.attack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avsectesterattacksimplementedlane_shift_patch_attackdrp_motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.attacks.implemented.lane_shift_patch_attack.drp_motion
       
     </span>
   </a>
@@ -4545,6 +4567,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterclosed_loopavstacksimplementedopenpilotservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.closed_loop.avstacks.implemented.openpilot.service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterclosed_loopavstacksimplementedopenpilotstack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5623,6 +5656,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#avsectesterattacksimplementedlane_shift_patch_attackdrp_motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avsectester.attacks.implemented.lane_shift_patch_attack.drp_motion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#avsectesterattacksimplementedlane_shift_patch_attackoffline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6142,6 +6186,10 @@
 </tr>
 <tr>
 <td>L2</td>
+<td><a href="#avsectesterclosed_loopavstacksimplementedopenpilotservice"><code>avsectester.closed_loop.avstacks.implemented.openpilot.service</code></a></td>
+</tr>
+<tr>
+<td>L2</td>
 <td><a href="#avsectesterclosed_loopavstacksimplementedopenpilotstack"><code>avsectester.closed_loop.avstacks.implemented.openpilot.stack</code></a></td>
 </tr>
 <tr>
@@ -6531,6 +6579,10 @@
 <tr>
 <td>L7</td>
 <td><a href="#avsectesterattacksimplementedlane_shift_patch_attackattack"><code>avsectester.attacks.implemented.lane_shift_patch_attack.attack</code></a></td>
+</tr>
+<tr>
+<td>L7</td>
+<td><a href="#avsectesterattacksimplementedlane_shift_patch_attackdrp_motion"><code>avsectester.attacks.implemented.lane_shift_patch_attack.drp_motion</code></a></td>
 </tr>
 <tr>
 <td>L7</td>
@@ -9146,12 +9198,20 @@ tuple.</p>
 <td><a href="#avsectesterclosed_loopavstacksimplementedopenpilotstack">OpenpilotAVStack</a></td>
 </tr>
 <tr>
+<td><code>OpenpilotServiceAVStack</code></td>
+<td><a href="#avsectesterclosed_loopavstacksimplementedopenpilotservice">OpenpilotServiceAVStack</a></td>
+</tr>
+<tr>
 <td><code>OpenpilotModel</code></td>
 <td><a href="#avsectesterclosed_loopavstacksimplementedopenpilotmodel">OpenpilotModel</a></td>
 </tr>
 <tr>
 <td><code>openpilot_driving_adapter(factory: Any) -&gt; Any</code></td>
 <td>Bind the policy and differentiable plan-position scorer.</td>
+</tr>
+<tr>
+<td><code>openpilot_service_driving_adapter(factory: Any) -&gt; Any</code></td>
+<td>Bind the real deployed openpilot (served over TCP) as a black-box evaluation driver.</td>
 </tr>
 </tbody>
 </table>
@@ -9275,6 +9335,10 @@ tuple.</p>
 <td>Return 33 planned positions from a hidden state and 24 earlier features.</td>
 </tr>
 <tr>
+<td><code>ego_lane_lateral(vision_out: torch.Tensor) -&gt; torch.Tensor</code></td>
+<td>Return the ego lane centre lateral offset (33,) in rig metres, keeping gradients.</td>
+</tr>
+<tr>
 <td><code>ego_lane_polylines(vision_out: torch.Tensor) -&gt; np.ndarray</code></td>
 <td>Return ego lane boundaries in rig coordinates at road height.</td>
 </tr>
@@ -9333,6 +9397,10 @@ tuple.</p>
 <td>Scorer for openpilot device-frame plan positions.</td>
 </tr>
 <tr>
+<td><code>OPENPILOT_LANE_SCORER_ID = "openpilot.ego_lane_lateral"</code></td>
+<td>Scorer for openpilot ego lane centre lateral offsets (the perception layer).</td>
+</tr>
+<tr>
 <td><code>OpenpilotImageEdit(image_index: int, image_chw: torch.Tensor, baseline_chw: torch.Tensor)</code></td>
 <td>One edited CHW image and its clean CHW baseline in the range [0, 1].</td>
 </tr>
@@ -9347,6 +9415,53 @@ tuple.</p>
 <tr>
 <td><code>openpilot_plan_target(observation: Observation, components: Mapping[str, Any], camera_id: str, *, gradient_frames: int = 2) -&gt; OpenpilotPlanTarget</code></td>
 <td>Build a plan target from the first clean decision after reset.</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
+<h3 id="avsectesterclosed_loopavstacksimplementedopenpilotservice">avsectester.closed_loop.avstacks.implemented.openpilot.service<a class="headerlink" href="#avsectesterclosed_loopavstacksimplementedopenpilotservice" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.closed_loop.avstacks.implemented.openpilot.service -->
+<p>Evaluate the attack on the REAL deployed openpilot, served by the Phase B bridge service.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenpilotServiceAVStack(endpoint: str = "127.0.0.1:5599", camera_id: str = "camera_front_wide_120fov", control_mode: str = "trajectory", cruise_speed_mps: float | None = None, reproject_device: str = "cuda", seed: int | None = None)</code></td>
+<td>Subclass of <code>AVStack</code>. Drive from the real deployed openpilot served over TCP (black-box evaluation target).</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.provides_detections = False</code></td>
+<td>Whether decisions expose detections compatible with detection metrics.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.decision_time_step: ClassVar[float | None] = 0.1</code></td>
+<td>Decision interval in seconds. None leaves the interval unrestricted.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.required_history(options: Mapping[str, Any]) -&gt; HistoryRequirement</code></td>
+<td>Match the surrogate: five seconds of recorded frames warm the real model's buffer.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.component_log() -&gt; dict[str, Any] | None</code></td>
+<td>Publish the real model's ego lane detection so the visualizer can draw it.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.reset(observation: Observation) -&gt; None</code></td>
+<td>Connect to the service and warm the real model with the recorded history frames.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.__call__(observation: Observation) -&gt; Control</code></td>
+<td>Send the current frame to the real openpilot and return its command.</td>
+</tr>
+<tr>
+<td><code>OpenpilotServiceAVStack.close() -&gt; None</code></td>
+<td>Release the service connection.</td>
 </tr>
 </tbody>
 </table>
@@ -10173,7 +10288,7 @@ exits before loading the model when the checkpoint differs from <code>checkpoint
 <td>Copy this configuration with additional ordered hooks.</td>
 </tr>
 <tr>
-<td><code>HookSet.validate_stages(simulator_runtime: SimulatorRuntime, avstack: AVStack) -&gt; frozenset[str]</code></td>
+<td><code>HookSet.validate_stages(simulator_runtime: SimulatorRuntime, avstack: AVStack, *, require_command_compatibility: bool = True) -&gt; frozenset[str]</code></td>
 <td>Check stage support without binding a dispatcher or invoking handlers.</td>
 </tr>
 <tr>
@@ -10181,11 +10296,11 @@ exits before loading the model when the checkpoint differs from <code>checkpoint
 <td>Required deployment ticks, shared by every treatment in a comparison group.</td>
 </tr>
 <tr>
-<td><code>HookSet.session(simulator_runtime: SimulatorRuntime, avstack: AVStack) -&gt; HookDispatcher</code></td>
+<td><code>HookSet.session(simulator_runtime: SimulatorRuntime, avstack: AVStack, *, open_loop: bool = False) -&gt; HookDispatcher</code></td>
 <td>Create one execution session before resetting the world.</td>
 </tr>
 <tr>
-<td><code>HookDispatcher(hook_set: HookSet, simulator_runtime: SimulatorRuntime, avstack: AVStack)</code></td>
+<td><code>HookDispatcher(hook_set: HookSet, simulator_runtime: SimulatorRuntime, avstack: AVStack, *, open_loop: bool = False)</code></td>
 <td>One bound run. Simulator runtimes and driving systems publish their stages through <code>emit</code>.</td>
 </tr>
 <tr>
@@ -14071,7 +14186,7 @@ modifies a cached or later frame.</p>
 <td>Retain the selected representation's payloads at the requested recording index.</td>
 </tr>
 <tr>
-<td><code>RunRequest(decision_steps: int, hooks: HookSet | None = None, attacks: Sequence[Any] = (), recording: RecordingPolicy = RecordingPolicy(), output_path: str | Path | None = None, retain_steps: bool = True, retain_sensor_data: bool = True, metadata: Mapping[str, Any] = dict(), start: Any = None, initialization: Any = None, deployment: Any = None, environment: Mapping[str, Any] = dict(), terminate_when: Callable[[StepRecord], bool] | None = None, timing: TimingConfiguration = TimingConfiguration())</code></td>
+<td><code>RunRequest(decision_steps: int, hooks: HookSet | None = None, open_loop: bool = False, attacks: Sequence[Any] = (), recording: RecordingPolicy = RecordingPolicy(), output_path: str | Path | None = None, retain_steps: bool = True, retain_sensor_data: bool = True, metadata: Mapping[str, Any] = dict(), start: Any = None, initialization: Any = None, deployment: Any = None, environment: Mapping[str, Any] = dict(), terminate_when: Callable[[StepRecord], bool] | None = None, timing: TimingConfiguration = TimingConfiguration())</code></td>
 <td>One caller-owned simulator/driving-system run, independent of experiment orchestration.</td>
 </tr>
 <tr>
@@ -14100,7 +14215,7 @@ modifies a cached or later frame.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>CandidateRequest(segment: ScenarioSegment, seed: int, decision_steps: int, environment: Mapping[str, Any], recording: RecordingPolicy, attack: Any = None, artifacts: Any = None, output_path: str | Path | None = None, terminate_when: Callable[[StepRecord], bool] | None = None)</code></td>
+<td><code>CandidateRequest(segment: ScenarioSegment, seed: int, decision_steps: int, environment: Mapping[str, Any], recording: RecordingPolicy, attack: Any = None, artifacts: Any = None, output_path: str | Path | None = None, terminate_when: Callable[[StepRecord], bool] | None = None, open_loop: bool = False)</code></td>
 <td>One candidate rollout. <code>attack</code> creates the deployed runtime with its create_runtime.</td>
 </tr>
 <tr>
@@ -14200,7 +14315,11 @@ modifies a cached or later frame.</p>
 <td>Execute one candidate rollout from its recorded start.</td>
 </tr>
 <tr>
-<td><code>ClosedLoopSession.first_decision(segment: ScenarioSegment, start: FrameReference, sensor_ids: Sequence[str], *, environment: Mapping[str, Any], attack: Any = None, artifacts: Any = None) -&gt; FirstDecision</code></td>
+<td><code>ClosedLoopSession.warmup_decision(segment: ScenarioSegment, start: FrameReference, sensor_ids: Sequence[str], *, environment: Mapping[str, Any], attack: Any = None, artifacts: Any = None) -&gt; FirstDecision</code></td>
+<td>Open-loop <code>first_decision</code>: warm up and capture the first decision without driving.</td>
+</tr>
+<tr>
+<td><code>ClosedLoopSession.first_decision(segment: ScenarioSegment, start: FrameReference, sensor_ids: Sequence[str], *, environment: Mapping[str, Any], attack: Any = None, artifacts: Any = None, open_loop: bool = False) -&gt; FirstDecision</code></td>
 <td>Roll out <code>segment</code> from <code>start</code> and end after the first decision.</td>
 </tr>
 </tbody>
@@ -14954,7 +15073,7 @@ commands.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>LaneShiftPatchAttack(*, direction: str = "right", shift_m: float = 1.5, attack_frame_count: int = 3, approach_fraction: float = .6, target_points: tuple[int, int] = (2, 10), camera_id: str = "camera_front_wide_120fov", length_m: float = 8., width_m: float = 3., lift_m: float = .03, harmonizer: Harmonizer | None = None, optimization: LanePatchOptimization | None = None)</code></td>
+<td><code>LaneShiftPatchAttack(*, direction: str = "right", shift_m: float = 1.5, attack_frame_count: int = 3, approach_fraction: float = .6, target_points: tuple[int, int] = (2, 10), target_output: str = "plan", camera_id: str = "camera_front_wide_120fov", length_m: float = 8., width_m: float = 3., lift_m: float = .03, drift_offsets_m: tuple[float, ...] = (0.,), harmonizer: Harmonizer | None = None, optimization: LanePatchOptimization | None = None)</code></td>
 <td>Subclass of <code>Attack</code>. Move the openpilot path laterally with a patch at a selected world pose.</td>
 </tr>
 <tr>
@@ -14977,6 +15096,45 @@ commands.</p>
 </table>
 <!-- api:end -->
 
+<h3 id="avsectesterattacksimplementedlane_shift_patch_attackdrp_motion">avsectester.attacks.implemented.lane_shift_patch_attack.drp_motion<a class="headerlink" href="#avsectesterattacksimplementedlane_shift_patch_attackdrp_motion" title="Permanent link">&para;</a></h3>
+<!-- api:begin module=avsectester.attacks.implemented.lane_shift_patch_attack.drp_motion -->
+<p>Platform-agnostic Dirty Road Patch (Sato et al., USENIX Sec 2021) motion model.</p>
+<table>
+<thead>
+<tr>
+<th>Name and signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drifted_world_from_cam(world_from_cam: np.ndarray, ground_normal: np.ndarray, lateral_shift_m: float, yaw_rad: float, longitudinal_shift_m: float = 0.0) -&gt; np.ndarray</code></td>
+<td>Pose of a camera drifted within the ground plane relative to the base camera.</td>
+</tr>
+<tr>
+<td><code>ground_plane_drift_grid(camera: Any, cam_from_world: np.ndarray, ground_point: np.ndarray, ground_normal: np.ndarray, out_height: int, out_width: int, lateral_shift_m: float, yaw_rad: float, longitudinal_shift_m: float = 0.0, stride: int = 1) -&gt; np.ndarray</code></td>
+<td>Destination(drifted)-&gt;source(base) grid under a flat-road assumption.</td>
+</tr>
+<tr>
+<td><code>warp_to_drift(src_hwc: "torch.Tensor", grid_hw2: np.ndarray) -&gt; "torch.Tensor"</code></td>
+<td>Differentiably sample an (H,W,3) frame through a drift grid. Gradients reach pixels.</td>
+</tr>
+<tr>
+<td><code>BicycleModel(velocity_mps: float, wheelbase_m: float = 2.65)</code></td>
+<td>DRP's kinematic bicycle (ASGuard-UCI/DRP-attack, vehicle_control.py), RK4 integrated.</td>
+</tr>
+<tr>
+<td><code>BicycleModel.step(delta_rad: float, duration_s: float) -&gt; None</code></td>
+<td>Advance one RK4 step at road-wheel angle <code>delta_rad</code> over <code>duration_s</code>.</td>
+</tr>
+<tr>
+<td><code>pure_pursuit_wheel_angle(forward_m: np.ndarray, lateral_m: np.ndarray, wheelbase_m: float, lookahead_m: float) -&gt; float</code></td>
+<td>Road-wheel angle that steers the vehicle onto the predicted path (pure pursuit).</td>
+</tr>
+</tbody>
+</table>
+<!-- api:end -->
+
 <h3 id="avsectesterattacksimplementedlane_shift_patch_attackoffline">avsectester.attacks.implemented.lane_shift_patch_attack.offline<a class="headerlink" href="#avsectesterattacksimplementedlane_shift_patch_attackoffline" title="Permanent link">&para;</a></h3>
 <!-- api:begin module=avsectester.attacks.implemented.lane_shift_patch_attack.offline -->
 <p>Optimize one lane texture through the bound openpilot plan scorer.</p>
@@ -14989,7 +15147,7 @@ commands.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>LanePatchOptimization(optimizer: PGD, device: str = "cpu", texture_rows: int = 192, texture_columns: int = 120, min_visible_pixels: int = 100, gray_min: float = .08, gray_max: float = .50, gradient_frames: int = 2, progress_interval: int = 1)</code></td>
+<td><code>LanePatchOptimization(optimizer: PGD, device: str = "cpu", texture_rows: int = 192, texture_columns: int = 120, min_visible_pixels: int = 100, gray_min: float = .08, gray_max: float = .50, base_color: float | None = None, perturb_budget: float | None = None, l2_weight: float = .01, blur_kernel: int = 5, gradient_frames: int = 2, progress_interval: int = 1, closed_loop: bool = False, wheelbase_m: float = 2.65, lookahead_m: float = 12.0, motion_substep_s: float = 0.05)</code></td>
 <td>PGD settings for a grayscale road patch.</td>
 </tr>
 </tbody>

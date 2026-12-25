@@ -2113,9 +2113,10 @@ stops preparation.</p>
 avsec<span class="w"> </span>visualize<span class="w"> </span>my_openpilot_lane
 </code></pre></div>
 <p>The visualization overlays the planned path and detected lane lines on saved camera frames.
-The run evaluates <code>DrivingMetrics</code> and <code>TrajectoryDeviation</code>. The road patch is declared
-nonobstructing, so driving over its footprint does not count as a collision from the inserted
-object. Simulator reported collisions are still evaluated.</p>
+The run evaluates <code>DrivingMetrics</code>, <code>TrajectoryDeviation</code> and <code>LaneDetectionDeviation</code>, which
+measures the lateral shift of those detected lane lines between treatments. The road patch is
+declared nonobstructing, so driving over its footprint does not count as a collision from the
+inserted object. Simulator reported collisions are still evaluated.</p>
 <p>For a shorter check, copy the run and attack configurations, then reduce the decision window
 and <code>PGD</code> epochs in the copies. See <a href="../../guides/evaluation/">Evaluation</a> for metric definitions.</p>
 
