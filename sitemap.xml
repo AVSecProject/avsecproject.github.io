@@ -5,11 +5,11 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://avsecproject.github.io/leaderboard/</loc>
+         <loc>https://avsecproject.github.io/contact/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://avsecproject.github.io/leaderboard/car-camouflage-attack/</loc>
+         <loc>https://avsecproject.github.io/leaderboard/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
@@ -18,6 +18,10 @@
     </url>
     <url>
          <loc>https://avsecproject.github.io/leaderboard/stop-sign-patch-attack/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/leaderboard/vehicle-hiding-patch-attack/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
@@ -62,6 +66,10 @@
     </url>
     <url>
          <loc>https://avsecproject.github.io/docs/examples/scenic-scenarios/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://avsecproject.github.io/docs/examples/sensor-spoofing/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
