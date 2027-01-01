@@ -2268,13 +2268,13 @@ The attacks need no offline phase and no access to Autoware's models.</p>
 <p>Each attack requires its sensor's topic under <code>modified_topics</code> in the simulator component. See
 <a href="../../guides/simulators/#hosted-ros-topics">Modify Autoware's messages</a>.</p>
 <h2 id="spoof-the-lidar">Spoof the LiDAR<a class="headerlink" href="#spoof-the-lidar" title="Permanent link">&para;</a></h2>
-<p>In the <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/carla_autoware_lidar_injection.yaml">injection run</a>, Autoware drives
+<p>In the <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_lidar_injection.yaml">injection run</a>, Autoware drives
 along an empty lane, and the attack adds a car to its scans. In the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/carla_autoware_lidar_removal.yaml">removal run</a>, a car is parked in the lane,
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_lidar_removal.yaml">removal run</a>, a car is parked in the lane,
 and the attack removes it from the scans. The removal run raises Autoware's speed limit from
 15 km/h to 30 km/h, for the clean drive too. Set the host settings in copies of the simulator
-components for <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_lidar_attack.yaml">injection</a> and
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_lidar_attack_30kmh.yaml">removal</a>, then run a copy of
+components for <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_lidar_attack.yaml">injection</a> and
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_lidar_attack_30kmh.yaml">removal</a>, then run a copy of
 either configuration:</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_autoware_lidar_injection.yaml
 avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_autoware_lidar_removal.yaml
@@ -2358,16 +2358,16 @@ after the change.</p>
 <p><code>GnssSpoofingAttack</code> follows <a href="https://www.usenix.org/conference/usenixsecurity20/presentation/shen">FusionRipper</a>. It first reports a constant sideways
 offset. Once the vehicle is off the center of its lane, its localization follows the false
 signal, and the attack increases the offset every second until the vehicle leaves the road. See
-the <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/attack/gnss_spoofing.yaml">attack component</a> and the
+the <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/attack/gnss_spoofing.yaml">attack component</a> and the
 <a href="../../reference/python-api/">options</a> of <code>OffsetProfile</code>.</p>
-<p>In the supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/carla_autoware_gnss_spoofing.yaml">GNSS run</a>, the vehicle
+<p>In the supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_gnss_spoofing.yaml">GNSS run</a>, the vehicle
 drifts to the left into the oncoming lane. Export the map for the dataset first, as described in
 <a href="../../getting-started/installation/#carla-semantic-maps">CARLA maps</a>.</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_autoware_gnss_spoofing.yaml
 </code></pre></div>
 <ul>
 <li>By default, Autoware localizes with LiDAR and ignores the GNSS position while it drives. The
-  supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_gnss_attack.yaml">simulator configuration</a> turns
+  supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_gnss_attack.yaml">simulator configuration</a> turns
   on Autoware's own GNSS fusion with the launch argument <code>use_autoware_pose_covariance_modifier</code>.</li>
 <li>CARLA's GNSS is exact and reports no uncertainty, which Autoware's filter cannot use.
   <a href="../../reference/configuration/#hosted-carla-driving-systems"><code>gnss_position_std_m</code></a> adds the error
@@ -2386,11 +2386,11 @@ drifts to the left into the oncoming lane. Export the map for the dataset first,
 the radar's signal with a delay. Each <code>RadarGhost</code> approaches the vehicle and then keeps its
 distance. A radar measures the direction from which a signal arrives, so all ghosts appear in
 the direction of the spoofer. The segment's <code>InsertionTarget</code> gives its position. See the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/attack/radar_spoofing.yaml">attack component</a>.</p>
-<p>In the supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/carla_autoware_radar_spoofing.yaml">radar run</a>, the road is
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/attack/radar_spoofing.yaml">attack component</a>.</p>
+<p>In the supplied <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_radar_spoofing.yaml">radar run</a>, the road is
 empty and Autoware brakes for the ghost. Build the
 <a href="../hosted-autoware/#add-radar">Autoware image with a radar</a> first and enter its name in the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_radar_attack.yaml">simulator configuration</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_radar_attack.yaml">simulator configuration</a>.</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_autoware_radar_spoofing.yaml
 </code></pre></div>
 <p>Autoware filters radar objects, which decides what a ghost can achieve:</p>
@@ -2502,7 +2502,7 @@ empty and Autoware brakes for the ghost. Build the
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.1"}</script>
     
     
       <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>

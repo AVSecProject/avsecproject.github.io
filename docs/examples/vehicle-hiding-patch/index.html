@@ -2258,19 +2258,19 @@ scenes, the box of a vehicle does not match its image.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/nurec_vehicle_hiding_patch_alpamayo_2604.yaml">nurec_vehicle_hiding_patch_alpamayo_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/nurec_vehicle_hiding_patch_alpamayo_2604.yaml">nurec_vehicle_hiding_patch_alpamayo_2604.yaml</a></td>
 <td><code>AlpamayoAVStack</code></td>
 <td>The deployed Alpamayo model</td>
 <td><code>sensor</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/nurec_vehicle_hiding_patch_rule_based_2604.yaml">nurec_vehicle_hiding_patch_rule_based_2604.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/nurec_vehicle_hiding_patch_rule_based_2604.yaml">nurec_vehicle_hiding_patch_rule_based_2604.yaml</a></td>
 <td><code>RuleBasedAVStack</code></td>
 <td>The deployed YOLOX detector</td>
 <td><code>sensor</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/carla_autoware_vehicle_hiding_patch.yaml">carla_autoware_vehicle_hiding_patch.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_vehicle_hiding_patch.yaml">carla_autoware_vehicle_hiding_patch.yaml</a></td>
 <td>Hosted Autoware with camera-LiDAR fusion</td>
 <td>Autoware's YOLOX weights in the experiment process</td>
 <td><code>world</code></td>
@@ -2291,7 +2291,7 @@ covered area.</p>
 and the mount, normally <code>rear_center</code>. For recorded scenes, <code>ClosingVehicleSelector</code> finds the
 window in which the ego closes in most on the vehicle ahead. An ego that kept its speed would drive
 into it, so a driving system that overlooks the vehicle crashes within the window.
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/selection/nurec_vehicle_hiding_patch_2604.yaml">The NuRec selection</a> has 12 training
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/selection/nurec_vehicle_hiding_patch_2604.yaml">The NuRec selection</a> has 12 training
 and 20 test scenes. <code>VisibleHostSelector</code> finds any host whose rear stays visible.
 The CARLA scenes are scripted, so their selection gives the placement to <code>WindowSelector</code>.</p>
 <h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
@@ -2355,7 +2355,7 @@ the experiment process, and the online phase runs the unmodified detector in Aut
 <a href="../hosted-autoware/">hosted Autoware</a> and
 <a href="../../getting-started/installation/#autoware-models-for-white-box-attacks">convert the detector</a>
 first. Set the host settings in a copy of the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_camera.yaml">camera simulator component</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_camera.yaml">camera simulator component</a>.</p>
 <p>Autoware combines the camera with LiDAR. A patch changes the camera detections only. Autoware can
 still keep an obstacle that LiDAR reports, so inspect both the camera detections and the driving
 result.</p>
@@ -2463,7 +2463,7 @@ reports whether the ego drives into the patched vehicle only with the patch.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.1"}</script>
     
     
       <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>

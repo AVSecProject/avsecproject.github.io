@@ -2599,7 +2599,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied rule-based stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2822,9 +2822,9 @@ and <a href="../simulators/#hosted-external-driving-systems">Simulators</a> for 
 the <code>AutowareDrivingSystem</code> options to use its neural network instead. The framework changes the
 launch files in the run container, checks that the model exists and waits until the network
 publishes. The first start builds a TensorRT engine, which takes a few minutes.
-The <a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/simulator/carla_autoware_simpl.yaml">simulator component</a> contains this setting.</p>
+The <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_simpl.yaml">simulator component</a> contains this setting.</p>
 <p>To attack this predictor, also select
-<a href="https://github.com/AVSecProject/AVSecTester/blob/abf13b33d8fd73f2c65eca5fbd3929d848bb1bb2/configs/avstack/external_autoware_simpl.yaml">external_autoware_simpl.yaml</a>. It binds a copy
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/avstack/external_autoware_simpl.yaml">external_autoware_simpl.yaml</a>. It binds a copy
 of the network to the driving system, prepared with
 <a href="../../getting-started/installation/#autoware-models-for-white-box-attacks">this command</a>.
 Attacks find the predictor through the adapter's <code>motion_prediction</code> record. A custom driving
@@ -3015,7 +3015,7 @@ trajectory policy returns the timed rig-frame waypoints defined in
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.1"}</script>
     
     
       <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
