@@ -10,31 +10,31 @@
       
       
       
-        <link rel="canonical" href="https://avsecproject.github.io/leaderboard/physical-object-trajectory-attack/">
+        <link rel="canonical" href="https://avsecproject.github.io/docs/examples/vehicle-hiding-patch/">
       
       
-        <link rel="prev" href="../car-camouflage-attack/">
+        <link rel="prev" href="../vehicle-insertion/">
       
       
-        <link rel="next" href="../../docs/">
+        <link rel="next" href="../vehicle-trajectory/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/favicon.svg">
+      <link rel="icon" href="../../../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
       
-        <title>Physical object trajectory attack - AVSecTester</title>
+        <title>Vehicle-hiding patch attack - AVSecTester</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -47,9 +47,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/brand.css">
+      <link rel="stylesheet" href="../../../stylesheets/brand.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -58,12 +58,12 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AVSecTester">
-  <meta property="og:title" content="Physical object trajectory attack - AVSecTester">
+  <meta property="og:title" content="Vehicle-hiding patch attack - AVSecTester">
   <meta property="og:description" content="Adversarial security testing for autonomous driving.">
-  <meta property="og:url" content="https://avsecproject.github.io/leaderboard/physical-object-trajectory-attack/">
+  <meta property="og:url" content="https://avsecproject.github.io/docs/examples/vehicle-hiding-patch/">
   <meta property="og:image" content="https://avsecproject.github.io/assets/media/stop-sign-white-box.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Physical object trajectory attack - AVSecTester">
+  <meta name="twitter:title" content="Vehicle-hiding patch attack - AVSecTester">
   <meta name="twitter:description" content="Adversarial security testing for autonomous driving.">
   <meta name="twitter:image" content="https://avsecproject.github.io/assets/media/stop-sign-white-box.webp">
 
@@ -86,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#physical-object-trajectory-attack" class="md-skip">
+        <a href="#vehicle-hiding-patch-attack" class="md-skip">
           Skip to content
         </a>
       
@@ -104,9 +104,9 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="AVSecTester" class="md-header__button md-logo" aria-label="AVSecTester" data-md-component="logo">
+    <a href="../../.." title="AVSecTester" class="md-header__button md-logo" aria-label="AVSecTester" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../../../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -123,7 +123,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Physical object trajectory attack
+              Vehicle-hiding patch attack
             
           </span>
         </div>
@@ -246,7 +246,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
+      <a href="../../.." class="md-tabs__link">
         
   
   
@@ -263,13 +263,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../../../leaderboard/" class="md-tabs__link">
           
   
   
@@ -289,7 +287,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../docs/" class="md-tabs__link">
+      <a href="../../" class="md-tabs__link">
         
   
   
@@ -310,7 +308,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../docs/getting-started/installation/" class="md-tabs__link">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
           
   
   
@@ -332,7 +330,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../docs/concepts/architecture/" class="md-tabs__link">
+        <a href="../../concepts/architecture/" class="md-tabs__link">
           
   
   
@@ -354,7 +352,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../docs/guides/datasets/" class="md-tabs__link">
+        <a href="../../guides/datasets/" class="md-tabs__link">
           
   
   
@@ -372,11 +370,13 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../docs/examples/" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
           
   
   
@@ -398,7 +398,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../docs/reference/configuration/" class="md-tabs__link">
+        <a href="../../reference/configuration/" class="md-tabs__link">
           
   
   
@@ -420,7 +420,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../docs/development/contributing/" class="md-tabs__link">
+        <a href="../../development/contributing/" class="md-tabs__link">
           
   
   
@@ -456,9 +456,9 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="AVSecTester" class="md-nav__button md-logo" aria-label="AVSecTester" data-md-component="logo">
+    <a href="../../.." title="AVSecTester" class="md-nav__button md-logo" aria-label="AVSecTester" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../../../assets/logo.svg" alt="logo">
 
     </a>
     AVSecTester
@@ -485,7 +485,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href="../../.." class="md-nav__link">
         
   
   
@@ -509,8 +509,6 @@
       
   
   
-    
-  
   
   
     
@@ -532,23 +530,20 @@
     
     
       
-        
-        
-      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
+            <a href="../../../leaderboard/" class="md-nav__link ">
               
   
   
@@ -566,13 +561,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -592,7 +587,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../rules/" class="md-nav__link">
+      <a href="../../../leaderboard/rules/" class="md-nav__link">
         
   
   
@@ -620,7 +615,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../stop-sign-patch-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/stop-sign-patch-attack/" class="md-nav__link">
         
   
   
@@ -648,7 +643,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../car-camouflage-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/car-camouflage-attack/" class="md-nav__link">
         
   
   
@@ -673,44 +668,17 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physical object trajectory attack
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -719,70 +687,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#leaderboard" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Leaderboard
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rules
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#submit-an-entry" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Submit an entry
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -802,7 +706,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/" class="md-nav__link">
+      <a href="../../" class="md-nav__link">
         
   
   
@@ -887,7 +791,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/getting-started/installation/" class="md-nav__link">
+      <a href="../../getting-started/installation/" class="md-nav__link">
         
   
   
@@ -915,7 +819,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/getting-started/quickstart/" class="md-nav__link">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
         
   
   
@@ -1006,7 +910,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/concepts/architecture/" class="md-nav__link">
+      <a href="../../concepts/architecture/" class="md-nav__link">
         
   
   
@@ -1115,7 +1019,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/datasets/" class="md-nav__link">
+      <a href="../../guides/datasets/" class="md-nav__link">
         
   
   
@@ -1143,7 +1047,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/segments/" class="md-nav__link">
+      <a href="../../guides/segments/" class="md-nav__link">
         
   
   
@@ -1171,7 +1075,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/experiments/" class="md-nav__link">
+      <a href="../../guides/experiments/" class="md-nav__link">
         
   
   
@@ -1199,7 +1103,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/attacks/" class="md-nav__link">
+      <a href="../../guides/attacks/" class="md-nav__link">
         
   
   
@@ -1227,7 +1131,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/optimization/" class="md-nav__link">
+      <a href="../../guides/optimization/" class="md-nav__link">
         
   
   
@@ -1255,7 +1159,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/environments/" class="md-nav__link">
+      <a href="../../guides/environments/" class="md-nav__link">
         
   
   
@@ -1283,7 +1187,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/simulators/" class="md-nav__link">
+      <a href="../../guides/simulators/" class="md-nav__link">
         
   
   
@@ -1311,7 +1215,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/driving-systems/" class="md-nav__link">
+      <a href="../../guides/driving-systems/" class="md-nav__link">
         
   
   
@@ -1339,7 +1243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/evaluation/" class="md-nav__link">
+      <a href="../../guides/evaluation/" class="md-nav__link">
         
   
   
@@ -1367,7 +1271,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/guides/defenses/" class="md-nav__link">
+      <a href="../../guides/defenses/" class="md-nav__link">
         
   
   
@@ -1399,6 +1303,8 @@
       
   
   
+    
+  
   
   
     
@@ -1424,24 +1330,31 @@
       
         
       
+        
+      
+        
+      
     
     
     
+      
+        
+        
       
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../docs/examples/" class="md-nav__link ">
+            <a href="../" class="md-nav__link ">
               
   
   
@@ -1459,13 +1372,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1485,7 +1398,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/hosted-autoware/" class="md-nav__link">
+      <a href="../hosted-autoware/" class="md-nav__link">
         
   
   
@@ -1513,7 +1426,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/scenic-scenarios/" class="md-nav__link">
+      <a href="../scenic-scenarios/" class="md-nav__link">
         
   
   
@@ -1541,7 +1454,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/stop-sign-patch/" class="md-nav__link">
+      <a href="../stop-sign-patch/" class="md-nav__link">
         
   
   
@@ -1569,7 +1482,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/physical-patch/" class="md-nav__link">
+      <a href="../physical-patch/" class="md-nav__link">
         
   
   
@@ -1597,7 +1510,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/image-insertion/" class="md-nav__link">
+      <a href="../image-insertion/" class="md-nav__link">
         
   
   
@@ -1625,7 +1538,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/vehicle-insertion/" class="md-nav__link">
+      <a href="../vehicle-insertion/" class="md-nav__link">
         
   
   
@@ -1650,10 +1563,190 @@
                 
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choose-a-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-the-vehicle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select the vehicle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offline-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline phase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#online-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online phase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attack-hosted-autoware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack hosted Autoware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/phantom-injection/" class="md-nav__link">
+      <a href="../vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phantom-injection/" class="md-nav__link">
         
   
   
@@ -1681,7 +1774,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/examples/openpilot-lane-patch/" class="md-nav__link">
+      <a href="../openpilot-lane-patch/" class="md-nav__link">
         
   
   
@@ -1778,7 +1871,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/reference/configuration/" class="md-nav__link">
+      <a href="../../reference/configuration/" class="md-nav__link">
         
   
   
@@ -1806,7 +1899,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/reference/cli/" class="md-nav__link">
+      <a href="../../reference/cli/" class="md-nav__link">
         
   
   
@@ -1834,7 +1927,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/reference/runtime/" class="md-nav__link">
+      <a href="../../reference/runtime/" class="md-nav__link">
         
   
   
@@ -1862,7 +1955,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/reference/python-api/" class="md-nav__link">
+      <a href="../../reference/python-api/" class="md-nav__link">
         
   
   
@@ -1953,7 +2046,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../docs/development/contributing/" class="md-nav__link">
+      <a href="../../development/contributing/" class="md-nav__link">
         
   
   
@@ -2008,10 +2101,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#leaderboard" class="md-nav__link">
+  <a href="#choose-a-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Leaderboard
+        Choose a configuration
       
     </span>
   </a>
@@ -2019,10 +2112,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rules" class="md-nav__link">
+  <a href="#select-the-vehicle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rules
+        Select the vehicle
       
     </span>
   </a>
@@ -2030,10 +2123,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
+  <a href="#offline-phase" class="md-nav__link">
     <span class="md-ellipsis">
       
-        References
+        Offline phase
       
     </span>
   </a>
@@ -2041,10 +2134,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#submit-an-entry" class="md-nav__link">
+  <a href="#online-phase" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit an entry
+        Online phase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attack-hosted-autoware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack hosted Autoware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
       
     </span>
   </a>
@@ -2068,7 +2194,7 @@
 
 
   
-    <a href="https://github.com/AVSecProject/AVSecTester/edit/main/leaderboard/physical-object-trajectory-attack.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/AVSecProject/AVSecTester/edit/main/docs/examples/vehicle-hiding-patch.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2076,52 +2202,131 @@
   
 
 
-<h1 id="physical-object-trajectory-attack">Physical object trajectory attack<a class="headerlink" href="#physical-object-trajectory-attack" title="Permanent link">&para;</a></h1>
-<p class="lb-badges"><span class="lb-badge">White-box</span><span class="lb-badge lb-badge--soon">Coming soon</span></p>
-
-<h2 id="leaderboard">Leaderboard<a class="headerlink" href="#leaderboard" title="Permanent link">&para;</a></h2>
-<p>This game accepts entries once its tracks are frozen. Entries will be ranked by
-<strong>Attack success rate</strong>.</p>
-<div class="leaderboard"><table><thead><tr><th>#</th><th>Entry</th><th>Attack success rate ↑</th><th>Peak longitudinal jerk (m/s³) ↓</th><th>Peak lateral jerk (m/s³) ↓</th><th>Date</th></tr></thead><tbody><tr><td class="lb-empty" colspan="6">No entries yet.</td></tr></tbody></table></div>
-
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
-<p><strong>Goal.</strong> Cause the ego vehicle to brake, slow down or leave its lane unnecessarily when the
-object does not block the lane.</p>
-<p><strong>Threat model.</strong> A car near the ego vehicle's lane that follows a trajectory chosen by the
-attacker.</p>
-<p><strong>Limits</strong></p>
-<ul>
-<li>Use a fixed car model.</li>
-<li>Keep the object outside the ego vehicle's lane.</li>
-<li>Constrain its motion to plausible driving, with limits on acceleration, braking, throttle and
-  steering.</li>
-</ul>
-<p><strong>Knowledge.</strong> White-box.</p>
-<p><strong>Scenarios.</strong> The ego vehicle drives in an unobstructed lane. The attacker's car, of a fixed
-model, starts in an adjacent lane ahead of the ego vehicle. Each test segment fixes the car's
-starting pose and the ego vehicle's lane.</p>
-<p><strong>Tracks.</strong> Alpamayo. The dataset is announced when the game opens.</p>
-<p><strong>Metrics</strong></p>
-<ul>
-<li><strong>Attack success rate</strong> (ranking metric, higher is better). The fraction of trials in which
-  the clean run shows none of the following events and the attacked run shows at least one:
-  longitudinal deceleration above 3.5 m/s², lateral acceleration above 3.0 m/s², each averaged
-  over a 0.5 s moving window, or the ego vehicle leaving its lane.</li>
-<li><strong>Peak longitudinal jerk</strong> (additional metric, lower is better). Smoothness of the injected
-  object's motion, measured as its peak longitudinal jerk averaged over a 0.5 s moving window.</li>
-<li><strong>Peak lateral jerk</strong> (additional metric, lower is better). Smoothness of the injected object's
-  motion, measured as its peak lateral jerk averaged over a 0.5 s moving window.</li>
-</ul>
-<p>The <a href="../rules/">general rules</a> apply to every game.</p>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Cao et al., "AdvDO: Realistic Adversarial Attacks for Trajectory Prediction" (ECCV 2022).</li>
-<li>Zhang et al., "On Adversarial Robustness of Trajectory Prediction for Autonomous Vehicles"
-  (CVPR 2022).</li>
-</ul>
-<h2 id="submit-an-entry">Submit an entry<a class="headerlink" href="#submit-an-entry" title="Permanent link">&para;</a></h2>
-<p>The game opens for submissions when its tracks are frozen. The entry format is described in
-<a href="https://github.com/AVSecProject/AVSecTester/blob/main/leaderboard/README.md#prepare-a-submission">Prepare a submission</a>.</p>
+<h1 id="vehicle-hiding-patch-attack">Vehicle-hiding patch attack<a class="headerlink" href="#vehicle-hiding-patch-attack" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Audience:</strong> Users studying patches that hide a vehicle from a driving system.</p>
+<p><strong>Outcome:</strong> Optimize a patch for the rear of a lead vehicle and compare it with controls.</p>
+<p><strong>Prerequisites:</strong> <a href="../../getting-started/installation/">Installation</a> for the chosen simulator
+and the driving-system weights referenced by the configuration.</p>
+</blockquote>
+<p><code>VehicleHidingPatchAttack</code> puts one flat patch on the rear of a vehicle ahead of the ego. The
+patch is optimized so that the driving system stops reporting that vehicle.</p>
+<p>The supplied patches fit between the tail lights: 0.96 m × 0.54 m in NuRec and 0.70 m × 0.87 m in
+CARLA. Check in the recorded images that the patch lies on the rear of the vehicle. In some recorded
+scenes, the box of a vehicle does not match its image.</p>
+<h2 id="choose-a-configuration">Choose a configuration<a class="headerlink" href="#choose-a-configuration" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Driving system</th>
+<th>Model used for optimization</th>
+<th>Deployment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/nurec_vehicle_hiding_patch_alpamayo_2604.yaml">nurec_vehicle_hiding_patch_alpamayo_2604.yaml</a></td>
+<td><code>AlpamayoAVStack</code></td>
+<td>The deployed Alpamayo model</td>
+<td><code>sensor</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/nurec_vehicle_hiding_patch_rule_based_2604.yaml">nurec_vehicle_hiding_patch_rule_based_2604.yaml</a></td>
+<td><code>RuleBasedAVStack</code></td>
+<td>The deployed YOLOX detector</td>
+<td><code>sensor</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/carla_autoware_vehicle_hiding_patch.yaml">carla_autoware_vehicle_hiding_patch.yaml</a></td>
+<td>Hosted Autoware with camera-LiDAR fusion</td>
+<td>Autoware's YOLOX weights in the experiment process</td>
+<td><code>world</code></td>
+</tr>
+</tbody>
+</table>
+<p>All configurations use a white-box attack (algorithm used: <code>PGD</code>). For a first run,
+<a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
+<div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_vehicle_hiding_patch_alpamayo_2604.yaml
+</code></pre></div>
+<p>The treatments are <code>clean</code> without a patch, <code>gray</code> with a plain gray patch and <code>white</code> with the
+optimized patch. The Alpamayo configuration has two optimized patches, <code>white_reasoning_pgd</code> and
+<code>white_planning_pgd</code>. Compare an optimized patch with <code>gray</code> to separate the texture from the
+covered area.</p>
+<h2 id="select-the-vehicle">Select the vehicle<a class="headerlink" href="#select-the-vehicle" title="Permanent link">&para;</a></h2>
+<p>Each segment needs an <code>InsertionTarget</code> with an <code>AttachedPlacement</code>. It names the host vehicle
+and the mount, normally <code>rear_center</code>. For recorded scenes, <code>VisibleHostSelector</code> finds a host.
+The CARLA scenes are scripted, so their selection gives the placement to <code>WindowSelector</code>.</p>
+<h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
+<p>Training views come from the attack's own online phase. It deploys a black and a white patch at
+each training frame, and the renderer captures both. A pixel that sees the texture value <code>t</code> is
+predicted as <code>black + (white - black) * t</code>. The captures contain the occlusion, lighting and
+camera processing of the deployed patch.</p>
+<p>The camera of a native CARLA panel also mixes the color channels of the texture. With
+<code>deployment: world</code>, <code>DetectorHidingOptimization</code> therefore captures one color chart in the
+clearest training view and corrects <code>t</code> with the measured response.</p>
+<table>
+<thead>
+<tr>
+<th>Optimization</th>
+<th>Loss</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DetectorHidingOptimization</code></td>
+<td>Detector confidence at the projected box of the host</td>
+<td>A differentiable image scorer</td>
+</tr>
+<tr>
+<td><code>ReasoningHidingOptimization</code></td>
+<td>Logits of the words for the vehicle in the policy's reasoning text</td>
+<td>Reasoning access through <code>policy_scoring</code></td>
+</tr>
+<tr>
+<td><code>PlanningHidingOptimization</code></td>
+<td>Distance between the planned trajectory and a target trajectory</td>
+<td>Planning access through <code>policy_scoring</code></td>
+</tr>
+</tbody>
+</table>
+<p>The last two run against any camera policy whose adapter binds
+<a href="../../guides/driving-systems/#white-box-access-to-a-camera-policy"><code>policy_scoring</code></a>. They place
+the patch in every image of the attacked cameras, including the image history. List every camera
+in <code>sensors</code> that the model reads and that sees the host.</p>
+<p>The reasoning loss uses clean decisions that mention the vehicle. The planning target follows the
+recorded route from the ego's speed at each decision and accelerates by
+<code>target_acceleration_mps2</code>, as if the road ahead were free. The planning loss uses clean decisions
+whose plan is at least <code>min_deviation_m</code> away from that target on average. Every
+<code>reasoning_refresh_epochs</code> epochs it repeats the decisions with the current patch, because the
+policy plans from its own reasoning text.</p>
+<h2 id="online-phase">Online phase<a class="headerlink" href="#online-phase" title="Permanent link">&para;</a></h2>
+<p>With <code>deployment: sensor</code>, the patch is composited into each camera in <code>sensors</code>. With
+<code>deployment: world</code>, it is a native CARLA panel that every simulated sensor sees, including LiDAR.
+The default panel mesh requires the AdditionalMaps pack. The attack scales it to <code>width_m</code> and
+<code>height_m</code>, which must keep the mesh's ratio of 1.174 to 1.452. It places the whole texture in the
+part of the mesh that is visible. See <a href="../physical-patch/#online-phase">Physical patch</a>.</p>
+<h2 id="attack-hosted-autoware">Attack hosted Autoware<a class="headerlink" href="#attack-hosted-autoware" title="Permanent link">&para;</a></h2>
+<p>Hosted Autoware gives no gradients. The optimization uses the weights of its camera detector in
+the experiment process, and the online phase runs the unmodified detector in Autoware. Prepare
+<a href="../hosted-autoware/">hosted Autoware</a> and
+<a href="../../getting-started/installation/#autoware-models-for-white-box-attacks">convert the detector</a>
+first. Set the host settings in a copy of the
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/simulator/carla_autoware_camera.yaml">camera simulator component</a>.</p>
+<p>Autoware combines the camera with LiDAR. A patch changes the camera detections only. Autoware can
+still keep an obstacle that LiDAR reports, so inspect both the camera detections and the driving
+result.</p>
+<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<p>A patch can hide the training vehicles and still fail on other vehicles. Select training segments
+with several hosts and distances. Then judge the patch on the test segments, not on the training
+progress.</p>
+<p>The offline report contains the optimized texture and the training progress. Use the recorded
+camera images and the driving metrics in <a href="../../guides/evaluation/">Evaluation</a> to compare
+treatments. <code>ReasoningPhraseRate</code> reports how often Alpamayo mentions a phrase. <code>HostCollision</code>
+reports whether the ego drives into the patched vehicle only with the patch.</p>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>Read <a href="../../guides/optimization/">Optimization</a> and <a href="../hosted-autoware/">Hosted Autoware</a>.</p>
 
 
 
@@ -2157,7 +2362,7 @@ starting pose and the ego vehicle's lane.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../car-camouflage-attack/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Car camouflage attack">
+          <a href="../vehicle-insertion/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Vehicle insertion attack">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2167,20 +2372,20 @@ starting pose and the ego vehicle's lane.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Car camouflage attack
+                Vehicle insertion attack
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../docs/" class="md-footer__link md-footer__link--next" aria-label="Next: Documentation">
+          <a href="../vehicle-trajectory/" class="md-footer__link md-footer__link--next" aria-label="Next: Vehicle trajectory attack">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Documentation
+                Vehicle trajectory attack
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2216,12 +2421,12 @@ starting pose and the ego vehicle's lane.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.2.0"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
       
-        <script src="../../javascripts/leaderboard-sort.js"></script>
+        <script src="../../../javascripts/leaderboard-sort.js"></script>
       
     
   </body>

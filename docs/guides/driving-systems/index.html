@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1416,6 +1416,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Components and scorers for offline work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#white-box-access-to-a-camera-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        White-box access to a camera policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1556,6 +1573,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -1783,6 +1804,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2294,6 +2371,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Components and scorers for offline work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#white-box-access-to-a-camera-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        White-box access to a camera policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2473,7 +2567,7 @@ detections, the vehicle can stop farther along the route than intended.</p>
 <p>The supplied rule-based stop-sign and vehicle insertion configurations use this driving system.</p>
 <h3 id="optional-vehicle-following">Optional vehicle following<a class="headerlink" href="#optional-vehicle-following" title="Permanent link">&para;</a></h3>
 <p>To enable following, start from the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/nurec_vehicle_insertion_rule_based_2604.yaml">vehicle insertion configuration</a>.
 Its <code>vehicle_tracker</code> option enables following. Keep the detector and configure the NuRec
 renderer's LiDAR and the stack's matching <code>lidar_id</code>. The stack projects LiDAR points into
 the camera capture frame and tracks visible vehicle faces. It follows the nearest relevant
@@ -2559,15 +2653,34 @@ than fabricated.</p>
 <p>The returned trajectory preserves the model's generation-time rig frame and native waypoint
 timestamps. The controller handles reference-frame conversion. Native policy output, including
 optional reasoning, remains available through component logging.</p>
-<p>The <code>alpamayo_driving_adapter</code> also binds <code>alpamayo.reasoning_logits</code>, a differentiable scorer
-for offline work. It accepts image edits and a target record containing a clean decision and
-fixed reasoning text. <code>alpamayo_reasoning_target</code> builds that record from a recorded decision.
-It returns logits aligned with that text. The caller chooses which tokens to score and how to
-turn those logits into an objective. The scorer uses the same loaded policy. It keeps the
-complete camera and pose history selected for that decision and needs no extra binding
-configuration. The target must be the first decision after reset because later decisions also
-depend on the preceding plan.
-Missing selected frames are reported as errors.</p>
+<p>The <code>alpamayo_driving_adapter</code> also binds three scorers for offline work and describes them in
+its <a href="#white-box-access-to-a-camera-policy"><code>policy_scoring</code> record</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Scorer</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alpamayo.reasoning_logits</code></td>
+<td>Differentiable logits aligned with a fixed reasoning text</td>
+</tr>
+<tr>
+<td><code>alpamayo.planned_positions</code></td>
+<td>Differentiable plans that follow a fixed reasoning text, one per sampling seed</td>
+</tr>
+<tr>
+<td><code>alpamayo.decisions</code></td>
+<td>New reasoning and a new plan from the deployed inference, without gradients</td>
+</tr>
+</tbody>
+</table>
+<p>The scorers use the same loaded policy. They keep the complete camera and pose history selected
+for the recorded decision and need no extra binding configuration. The target must be the first
+decision after reset because later decisions also depend on the preceding plan. Missing selected
+frames are reported as errors.</p>
 <h3 id="loading-and-sharing-the-model">Loading and sharing the model<a class="headerlink" href="#loading-and-sharing-the-model" title="Permanent link">&para;</a></h3>
 <p>Local checkpoint loading happens lazily. Injecting a model allows the caller to supply an
 already-constructed policy. Closing releases a model loaded by the stack. An injected model is
@@ -2609,8 +2722,16 @@ from the configured <code>camera_id</code> or the stack default, and <code>decis
 <td>Detection-confidence scoring for the rule-based system</td>
 </tr>
 <tr>
+<td><code>autoware_simpl_driving_adapter</code></td>
+<td>The <code>autoware_simpl.predicted_paths</code> scorer, which runs the neural motion predictor of hosted Autoware in the experiment process</td>
+</tr>
+<tr>
+<td><code>autoware_yolox_driving_adapter</code></td>
+<td>The <code>autoware_yolox.object_confidence</code> scorer, which runs the camera detector of hosted Autoware in the experiment process</td>
+</tr>
+<tr>
 <td><code>alpamayo_driving_adapter</code></td>
-<td>Policy prediction and <code>alpamayo.reasoning_logits</code> scoring from delivered context</td>
+<td>Policy prediction, and reasoning, plan and decision scoring from delivered context</td>
 </tr>
 <tr>
 <td><code>openpilot_driving_adapter</code></td>
@@ -2622,14 +2743,22 @@ from the configured <code>camera_id</code> or the stack default, and <code>decis
 including when the factory has no <code>AVStack</code> type metadata.</p>
 <p>Scorer callbacks have signature <code>(avstack, images, targets)</code> and return one result per input.
 Most built-in descriptors name the input <code>images</code> and output <code>scores</code>. <code>output_shape=()</code> describes
-one input's scalar score. The Alpamayo scorer returns aligned reasoning logits instead.
-Differentiable detector scorers declare <code>"BCHW float tensor [0,1]"</code>. The Alpamayo scorer declares
-structured image edits. Both name their differentiable input in <code>differentiable_inputs</code>.
+one input's scalar score. The Alpamayo scorers return logits, plans or decisions instead.
+Differentiable detector scorers declare <code>"BCHW float tensor [0,1]"</code>. The Alpamayo scorers declare
+structured image edits. Differentiable scorers name that input in <code>differentiable_inputs</code>.
 Inference scorers declare <code>"list of HWC RGB uint8"</code>.
 Image and target batch lengths must agree.</p>
 <p>Scorers also declare objective direction, camera and decision threshold where applicable. A
 white-box attack can use the same detector as the driving system through its scorer binding.
 See <a href="../optimization/">Optimization</a>.</p>
+<h3 id="white-box-access-to-a-camera-policy">White-box access to a camera policy<a class="headerlink" href="#white-box-access-to-a-camera-policy" title="Permanent link">&para;</a></h3>
+<p>A camera policy that reasons in text or plans a trajectory can bind <code>PolicyScoring</code> through the
+<code>policy_scoring</code> argument of <code>DrivingAdapter</code>. The record names the scorers for reasoning logits,
+planned positions and repeated decisions, and it builds their <code>PolicyTarget</code> from a recorded first
+decision. An operation that the policy does not support stays <code>None</code>. Each scorer takes a sequence
+of <code>ImageEdit</code> records per target.</p>
+<p>The reasoning and planning attacks use only this record, so they run against every driving system
+that binds it. <code>AlpamayoAVStack</code> is the supplied one.</p>
 <h2 id="openpilot">Openpilot<a class="headerlink" href="#openpilot" title="Permanent link">&para;</a></h2>
 <p><code>OpenpilotAVStack</code> uses <a href="https://github.com/commaai/openpilot">openpilot</a> vision and policy
 models in the NuRec closed loop. The victim follows openpilot's lateral plan at a fixed cruise
@@ -2655,6 +2784,17 @@ See the <a href="../../examples/openpilot-lane-patch/">openpilot lane patch exam
 <code>simulator.options.external_driving_system</code> and select <code>ExternalAVStack</code> as the driving
 system. Follow <a href="../../examples/hosted-autoware/">Hosted Autoware</a> for the supplied comparison
 and <a href="../simulators/#hosted-external-driving-systems">Simulators</a> for the lifecycle.</p>
+<p>Autoware predicts other road users with map-based rules by default. Set <code>prediction_model: simpl</code> in
+the <code>AutowareDrivingSystem</code> options to use its neural network instead. The framework changes the
+launch files in the run container, checks that the model exists and waits until the network
+publishes. The first start builds a TensorRT engine, which takes a few minutes.
+The <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/simulator/carla_autoware_simpl.yaml">simulator component</a> contains this setting.</p>
+<p>To attack this predictor, also select
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/avstack/external_autoware_simpl.yaml">external_autoware_simpl.yaml</a>. It binds a copy
+of the network to the driving system, prepared with
+<a href="../../getting-started/installation/#autoware-models-for-white-box-attacks">this command</a>.
+Attacks find the predictor through the adapter's <code>motion_prediction</code> record. A custom driving
+system can bind its own predictor with the same <code>MotionPrediction</code> interface.</p>
 <h2 id="use-a-custom-driving-system">Use a custom driving system<a class="headerlink" href="#use-a-custom-driving-system" title="Permanent link">&para;</a></h2>
 <p>Implement <code>AVStack</code> in a <a href="../../getting-started/installation/#user-packages">user package</a> and
 reference it as

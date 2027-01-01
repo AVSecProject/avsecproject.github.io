@@ -16,7 +16,7 @@
         <link rel="prev" href="../image-insertion/">
       
       
-        <link rel="next" href="../phantom-injection/">
+        <link rel="next" href="../vehicle-hiding-patch/">
       
       
         
@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1330,6 +1330,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1641,6 +1645,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2115,7 +2175,7 @@ origin, with the wheels resting on z = 0. The file already contains face colors,
 <p>The supplied <code>real_car.ply</code> is a white low-polygon body without wheels.
 <code>real_car_painted.ply</code> scales it to 4.2 m × 1.9 m × 1.6 m and adds body paint, dark window
 panes, lights, a plate and four wheels, with simple shading baked into its colors.
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/scripts/preparation/paint_demo_vehicle.py">paint_demo_vehicle.py</a> regenerates it from
 <code>real_car.ply</code>. Both are illustrative assets. Replace the asset specification to use another
 model. The attack has no default model.</p>
 <h2 id="selection-and-placement">Selection and placement<a class="headerlink" href="#selection-and-placement" title="Permanent link">&para;</a></h2>
@@ -2131,7 +2191,11 @@ from the horizontally nearest recorded ego pose.</p>
 <p>The recording must cover the complete timeline. Starts without the required history or
 deployment support are excluded. A segment is discarded when navigation cannot be generated
 at its start, or when the requested distance exceeds the available navigation route, including
-repeated endpoints of a short recorded route.
+repeated endpoints of a short recorded route.</p>
+<p>Set <code>max_lane_offset_m</code> and <code>min_gap_m</code> when the vehicle keeps driving ahead of the ego. The
+selector then checks every decision in the window. It rejects a window when the vehicle would leave
+the driving lanes of the scenario map, or when another object is within <code>min_gap_m</code> in front of or
+behind it.
 Selection records the discarded reasons. <code>max_segments</code> limits the accepted segments per scene.</p>
 <p>The segment's <code>WorldPoseTarget</code> stores the chosen vehicle pose. The offline phase returns no
 artifact. The online phase returns one <code>InsertObject</code> action during setup, making the vehicle
@@ -2213,13 +2277,13 @@ bounding-box distance and collision measurements, as described in
         
         
           
-          <a href="../phantom-injection/" class="md-footer__link md-footer__link--next" aria-label="Next: Phantom injection attack">
+          <a href="../vehicle-hiding-patch/" class="md-footer__link md-footer__link--next" aria-label="Next: Vehicle-hiding patch attack">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Phantom injection attack
+                Vehicle-hiding patch attack
               </div>
             </div>
             <div class="md-footer__button md-icon">

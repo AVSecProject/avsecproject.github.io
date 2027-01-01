@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1328,6 +1328,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1537,6 +1541,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2679,7 +2739,7 @@ Type paths and hook imports execute Python code. Use only trusted sources.</p>
 </tr>
 <tr>
 <td><code>attacks.&lt;name&gt;.type</code></td>
-<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/avsectester/attacks/implemented/README.md">class-name-derived directories</a></td>
+<td>Discovered <code>Attack</code> subclasses in <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/avsectester/attacks/implemented/README.md">class-name-derived directories</a></td>
 </tr>
 <tr>
 <td><code>selector.type</code> in a <a href="../../guides/segments/">selection configuration</a></td>
@@ -3086,7 +3146,7 @@ positive, simulators without <code>trajectory</code> in their declared <code>com
 <p>This fragment keeps the decision grid at 100 ms and configures independent camera and LiDAR
 clocks.</p>
 <p><strong>Not yet implemented.</strong> Camera phase from the recording. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/docs/development/TODO.md#simulators">Recorded camera phase</a>.</p>
 <h2 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h2>
 <p>CARLA scene and prescribed motion settings belong to <code>CarlaRecipe</code>. <code>CarlaSimulator</code> receives
 the runtime client settings. For recorded sources, choose a simulator compatible with the
@@ -3400,6 +3460,11 @@ relative to the parent. Use <code>blueprint_attributes</code> for native attribu
 <td>Absolute names of topics to subscribe to for read-only processing</td>
 </tr>
 <tr>
+<td><code>prediction_model</code></td>
+<td><code>map_based</code></td>
+<td>How Autoware predicts other road users: <code>map_based</code> rules or the <code>simpl</code> neural network</td>
+</tr>
+<tr>
 <td><code>startup_timeout_s</code></td>
 <td><code>300.0</code></td>
 <td>Positive readiness timeout in wall seconds</td>
@@ -3698,9 +3763,9 @@ The loader does not infer axes. With <code>origin: file</code>, the transformed 
 including a model's ground clearance, and vertices below z = 0 are rejected.
 Supplying <code>color</code> for an already colored file is an error.</p>
 <p><strong>Not yet implemented.</strong> FBX and USD loading. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/docs/development/TODO.md#simulators">TODO</a>.</p>
 <p><strong>Not yet implemented.</strong> 3DGS Gaussian PLY assets. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/docs/development/TODO.md#simulators">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/docs/development/TODO.md#simulators">TODO</a>.</p>
 <h2 id="driving-specification">Driving specification<a class="headerlink" href="#driving-specification" title="Permanent link">&para;</a></h2>
 <p><code>avstack.type</code> selects an <code>AVStack</code> class or factory. Its options are passed to each fresh
 instance. A constructor declaring <code>seed</code> receives the run seed. Explicitly writing that reserved

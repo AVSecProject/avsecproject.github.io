@@ -778,14 +778,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1435,6 +1435,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1644,6 +1648,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/examples/vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/examples/vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2131,7 +2191,8 @@ metrics.</p>
    <a href="https://github.com/AVSecProject/AVSecTester/blob/main/leaderboard/README.md#prepare-a-submission">entry format</a>.</li>
 <li>We evaluate the submitted artifacts on our own servers and publish these scores.</li>
 <li>We also run the training code in isolation with only the training segments and evaluate the
-   artifacts it produces. We publish an entry only when this reproduction confirms its scores.</li>
+   artifacts it produces. We publish an entry only when this reproduction confirms its scores.
+   Training in CARLA is not isolated, so we review the code of such an entry before we run it.</li>
 <li>Scripts check the game's limits where they can. We review the rest manually from the code
    and the recorded camera frames.</li>
 </ol>

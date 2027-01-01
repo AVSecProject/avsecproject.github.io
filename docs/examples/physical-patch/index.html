@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1330,6 +1330,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1655,6 +1659,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2170,7 +2230,7 @@ prepares a texture using the training segments and configured scorer. See
 <p>The runtime receives the texture artifact. The CARLA configuration uses <code>deployment: world</code>
 and defaults to <code>static.prop.mesh</code> with the packaged IronPlank asset specified by
 <code>DEFAULT_PROP_MESH_PATH</code> in the
-<a href="../../reference/python-api/#avsectesterattacksimplementedpatch_attackonline">panel API</a>.
+<a href="../../reference/python-api/#avsectesterattacksinsertioncarla_panel">panel API</a>.
 Set <code>PatchAttack.prop_mesh_path</code> to select another mesh. Other prop blueprints require
 <code>prop_mesh_path=None</code>. The installation orientation is calibrated for the default mesh and is
 not guaranteed for other meshes or props. The default mesh's native UV mapping crops the right
@@ -2182,7 +2242,7 @@ See <a href="../../getting-started/installation/#carla-map-packs">CARLA map pack
 <p>The CARLA world deployment is unavailable with frame harmonization. See
 <a href="../../guides/simulators/#image-harmonization">Image harmonization</a> for compatible insertion.</p>
 <p>Scaling a CARLA prop mesh to arbitrary requested panel dimensions is <strong>Not yet implemented.</strong>
-See <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
+See <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/docs/development/TODO.md#attacks">CARLA physical patches</a>.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>Use the recorded camera input, deployment receipts and driving metrics described in
 <a href="../../guides/evaluation/">Evaluation</a>. The <a href="../">example overview</a> explains the

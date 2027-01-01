@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1248,6 +1248,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Supplied optimization paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attack-a-camera-policys-reasoning-or-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack a camera policy's reasoning or plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1428,6 +1445,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -1655,6 +1676,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2082,6 +2159,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Supplied optimization paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attack-a-camera-policys-reasoning-or-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack a camera policy's reasoning or plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2233,7 +2327,8 @@ physical response. For <code>NES</code>, implement a <code>Scorer</code> whose <
 each candidate on each training segment, passes the candidate as the request's <code>artifacts</code> and
 returns one number per candidate computed from its run logs. The stop-sign
 <a href="../../examples/stop-sign-patch/#prepare-the-black-box-attack">black-box attack</a> follows this
-pattern.</p>
+pattern. The <a href="../../examples/vehicle-trajectory/#offline-phase">vehicle trajectory attack</a> does the
+same for the motion of a vehicle.</p>
 <h2 id="optimize-a-world-objects-texture">Optimize a world object's texture<a class="headerlink" href="#optimize-a-world-objects-texture" title="Permanent link">&para;</a></h2>
 <p>Capture a view with the object inserted. Pass its camera, <code>cam_from_world</code>, the placed object
 sequence and <code>object_masks[object_id]</code> as <code>scene_visibility</code> to <code>plan_composite</code>. Composite
@@ -2243,7 +2338,7 @@ In geometry occlusion mode, a clean view can build a plan through <code>composit
 The <a href="../simulators/#inserted-world-objects">Simulator guide</a> describes these views.</p>
 <p>Plans fix object geometry, so gradients reach surface colors only.</p>
 <p><strong>Not yet implemented.</strong> Shape optimization. See
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/docs/development/TODO.md#attacks">TODO</a>.</p>
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/docs/development/TODO.md#attacks">TODO</a>.</p>
 <p>With a frame harmonizer, <code>SensorView.composition.background</code> is the harmonized nominal frame
 on which deployment and differentiable composition overlay the editable texels. See
 <a href="../simulators/#image-harmonization">Image harmonization</a>.</p>
@@ -2327,6 +2422,16 @@ values and name validation.</p>
 black-box attacks. Their supplied settings and uses are in
 <a href="../../examples/physical-patch/">Physical patch</a> and
 <a href="../../examples/stop-sign-patch/">Stop-sign patch</a>.</p>
+<h3 id="attack-a-camera-policys-reasoning-or-plan">Attack a camera policy's reasoning or plan<a class="headerlink" href="#attack-a-camera-policys-reasoning-or-plan" title="Permanent link">&para;</a></h3>
+<p><code>avsectester.attacks.optimization.policy</code> holds the parts that such attacks share. An attack
+supplies its training decisions as <code>PolicySample</code> records. Each has a differentiable rendering of
+the patch for every image that shows it. <code>ReasoningObjective</code> suppresses words in the reasoning
+text. <code>PlanningObjective</code> pulls the planned trajectory toward <code>route_target</code>.
+<code>optimize_policy_patch</code> then runs <code>PGD</code> and reports the training. The settings come from
+<code>ReasoningGoal</code> and <code>PlanningGoal</code>, which an attack's options class inherits. The driving system
+must bind <a href="../driving-systems/#white-box-access-to-a-camera-policy"><code>policy_scoring</code></a>.</p>
+<p>The <a href="../../examples/stop-sign-patch/">stop-sign patch</a> and the
+<a href="../../examples/vehicle-hiding-patch/">vehicle-hiding patch</a> use both objectives.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>Read <a href="../driving-systems/">Driving-system bindings</a>, <a href="../evaluation/">Evaluation</a>
 and <a href="../../examples/">Examples</a>.</p>

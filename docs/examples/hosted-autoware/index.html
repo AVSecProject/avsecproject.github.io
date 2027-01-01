@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../leaderboard/physical-object-trajectory-attack/" class="md-nav__link">
+      <a href="../../../leaderboard/vehicle-trajectory-attack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Physical object trajectory attack
+    Vehicle trajectory attack
   
 
     
@@ -1330,6 +1330,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1491,6 +1495,17 @@
     <span class="md-ellipsis">
       
         Add radar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-the-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the camera
       
     </span>
   </a>
@@ -1666,6 +1681,62 @@
     
   
     Vehicle insertion attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-hiding-patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-hiding patch attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle trajectory attack
   
 
     
@@ -2085,6 +2156,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#use-the-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the camera
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#add-sensor-noise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2173,7 +2255,7 @@ mounts include <code>/dds/fastdds_profile.xml</code> and the <code>autoware_demo
 Autoware</a> in Installation. This configuration
 uses <code>Town10HD_Opt</code> only, so it does not need the AdditionalMaps package.</p>
 <h2 id="run-the-supplied-comparison">Run the supplied comparison<a class="headerlink" href="#run-the-supplied-comparison" title="Permanent link">&para;</a></h2>
-<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
+<p>Copy <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/carla_autoware.yaml">carla_autoware.yaml</a> and edit the copy.</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>configs/runs/carla_autoware.yaml<span class="w"> </span>configs/runs/my_autoware.yaml
 </code></pre></div>
 <p>Set the host GPU, ROS domain and model data path in the referenced simulator component file
@@ -2304,22 +2386,22 @@ Modification is available for the <a href="../../guides/simulators/#hosted-ros-t
 Forwarding adds latency, so compare treatments with the same forwarding settings.</p>
 <h2 id="add-radar">Add radar<a class="headerlink" href="#add-radar" title="Permanent link">&para;</a></h2>
 <p>Build the <a href="../../getting-started/installation/#hosted-autoware">derived Autoware image</a>.
-Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
+Copy the <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/runs/carla_autoware_radar.yaml">radar run configuration</a>
 within <code>configs/runs/</code> so its component paths resolve.
-In the <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
+In the <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/simulator/carla_autoware_radar.yaml">radar simulator component</a>, set the
 host paths, GPU and ROS domain under <code>options.external_driving_system.options</code>. Replace <code>UID</code>
 in its <code>image</code> tag with the user ID used to build the image. The same component selects
 the <code>avsectester_sensor_kit</code> sensor model and <code>lidar_radar_fusion</code> perception mode.
 Check a reduced copy and run the full copy as in
 <a href="#run-the-supplied-comparison">Run the supplied comparison</a>.</p>
-<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/dataset/carla_autoware_radar_town10.yaml">radar dataset component</a> defines
 <code>radar_front_center</code> under <code>ego.ros_rig</code>. Its blueprint attributes set range, field of view,
 points per second and the capture interval. Point your run copy at any component copies you edit.
 Autoware takes the radar transform from <code>radar_front_center_link</code> in the kit's
-<a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
+<a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/ros/avsectester_sensor_kit_description/config/sensors_calibration.yaml">calibration</a>,
 so the mounting pose in the configuration must equal it. To move the radar, change both and
 rebuild the image. Clustering thresholds, the minimum target size and track covariances are in
-the <a href="https://github.com/AVSecProject/AVSecTester/blob/dd219be796c919fe00fda7167ae5e439f8605e4f/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
+the <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/ros/avsectester_sensor_kit_launch/config/radar_driver.param.yaml">driver parameters</a>.
 Rebuild the image after changing them.</p>
 <p>Engagement waits for both the raw LiDAR topic and <code>/sensing/radar/detected_objects</code>.
 An empty detection array also establishes radar readiness. The default AWSIM kit waits for
@@ -2360,6 +2442,19 @@ frame. The driver sets <code>classification</code> to <code>0</code> and uses fi
 and <code>detected_objects</code> are modified, the <code>detected_objects</code> hook receives the detections converted
 from the modified tracks. The default radar sorter passes only targets farther than 80 m and
 faster than 5.5 m/s into the next perception stage.</p>
+<h2 id="use-the-camera">Use the camera<a class="headerlink" href="#use-the-camera" title="Permanent link">&para;</a></h2>
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/319d65d9c410423e80563549e80bf0c72302e85f/configs/simulator/carla_autoware_camera.yaml">camera simulator component</a> launches
+Autoware with <code>perception_mode: camera_lidar_fusion</code> and the PointPainting detector. It reads the
+camera of the supplied rig. Set the same host settings as in the LiDAR component. The first launch
+builds more TensorRT engines, so keep <code>startup_timeout_s: 1200</code>.</p>
+<p><code>parameters</code> changes values in Autoware's configuration files:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">perception/object_recognition/detection/image_projection_based_fusion/fusion_common.param.yaml</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rois_timestamp_offsets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>Paths are relative to <code>autoware_launch/config</code>. A file or parameter that does not exist fails
+startup. See <a href="../vehicle-hiding-patch/#attack-hosted-autoware">Vehicle-hiding patch</a> for an attack
+on this setup.</p>
 <h2 id="add-sensor-noise">Add sensor noise<a class="headerlink" href="#add-sensor-noise" title="Permanent link">&para;</a></h2>
 <p>The supplied IMU, GNSS and LiDAR are noise-free, and camera noise follows each camera's
 post-process profile. Sensor noise is part of the environment that every treatment shares, so
