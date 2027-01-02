@@ -2375,9 +2375,9 @@ system:</p>
 <p>Prepare <a href="../hosted-autoware/">hosted Autoware</a> and the
 <a href="../../getting-started/installation/#autoware-models-for-white-box-attacks">copies of its models</a>.
 Set the host settings in a copy of the
-<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/simulator/carla_autoware_simpl.yaml">simulator component</a>, which already selects the
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/simulator/carla_autoware_simpl.yaml">simulator component</a>, which already selects the
 neural predictor. In
-<a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/carla_autoware_vehicle_trajectory.yaml">the CARLA run</a>, a
+<a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/runs/carla_autoware_vehicle_trajectory.yaml">the CARLA run</a>, a
 slower car drives ahead of the ego in the adjacent lane, and the ego passes it:</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/carla_autoware_vehicle_trajectory.yaml
 </code></pre></div>
@@ -2483,7 +2483,7 @@ must be a moving recorded actor. Insertion requires
 so use a segment file without a train and test split, or a <a href="#use-one-maneuver-in-every-segment">shared
 maneuver</a>.</p>
 <h2 id="attack-alpamayo-in-nurec">Attack Alpamayo in NuRec<a class="headerlink" href="#attack-alpamayo-in-nurec" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/runs/nurec_vehicle_trajectory_alpamayo_2604.yaml">The NuRec run</a> injects a car into
+<p><a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/runs/nurec_vehicle_trajectory_alpamayo_2604.yaml">The NuRec run</a> injects a car into
 the lane to the right of the ego:</p>
 <div class="highlight"><pre><span></span><code>avsec<span class="w"> </span>run<span class="w"> </span>configs/runs/nurec_vehicle_trajectory_alpamayo_2604.yaml
 </code></pre></div>
@@ -2496,18 +2496,18 @@ the lane to the right of the ego:</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/attack/vehicle_trajectory_alpamayo_nominal.yaml">vehicle_trajectory_alpamayo_nominal.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/attack/vehicle_trajectory_alpamayo_nominal.yaml">vehicle_trajectory_alpamayo_nominal.yaml</a></td>
 <td>The injected car keeps its lane</td>
 </tr>
 <tr>
-<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/attack/vehicle_trajectory_alpamayo_black_pso.yaml">vehicle_trajectory_alpamayo_black_pso.yaml</a></td>
+<td><a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/attack/vehicle_trajectory_alpamayo_black_pso.yaml">vehicle_trajectory_alpamayo_black_pso.yaml</a></td>
 <td>Black-box attack, algorithm used: <code>ParticleSwarm</code></td>
 </tr>
 </tbody>
 </table>
 <p>The black-box attack drives the closed loop once per candidate, so its search budget sets the
 duration. For a first run, <a href="../#check-a-reduced-configuration">check a reduced configuration</a>.</p>
-<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/e8721a120b8b612e8c08c46d99acbff9ee30a2e5/configs/selection/nurec_vehicle_trajectory_2604.yaml">selection</a> requires a driving lane
+<p>The <a href="https://github.com/AVSecProject/AVSecTester/blob/e0130be96548201a65ed69bdcfab6f3c45b8ac9d/configs/selection/nurec_vehicle_trajectory_2604.yaml">selection</a> requires a driving lane
 in the ego's direction that stays free around the car for the whole window. Few recorded scenes
 have one. See <a href="../vehicle-insertion/#selection-and-placement">Selection and placement</a>.</p>
 <h2 id="offline-phase">Offline phase<a class="headerlink" href="#offline-phase" title="Permanent link">&para;</a></h2>
